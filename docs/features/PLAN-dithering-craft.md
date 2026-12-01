@@ -1,6 +1,6 @@
 # PLAN — Un tramage de graphiste
 
-**Date** : 2026-12-01 · **Statut** : cadrage clos, D0 livrée, D1 à D3 à livrer · **Branches** : une par tranche, `feat/dithering-d<n>`
+**Date** : 2026-12-01 · **Statut** : cadrage clos, D0 et D1 livrées, D1b à D3 à livrer · **Branches** : une par tranche, `feat/dithering-d<n>`
 
 > Le tramage actuel applique la même règle partout : même matrice, même
 > diffusion, que le pixel soit dans un aplat ou sur un contour, en mode 0 ou en
@@ -52,11 +52,11 @@
 - **D1 validée** par l'utilisateur dans l'app (facteur 0,5 et matrice
   Bayer gardés) ; `code-review` faite, corrections appliquées, suites notées
   dans la section D1.
-- **PR #355 ouverte** (D1, puis filtre et banc), après `code-review` et
-  `simplify`.
-- **Prochaine action** : après le merge de #355, garder `widePixels` quand le
-  raster remplace la config de tramage (D-Q6, voir les suites de D1) ; puis
-  D1b.
+- **D1 mergée** par la PR #355 (D1, puis filtre et banc).
+- **Raster corrigé** sur `fix/raster-keeps-dithering-settings` : activer le
+  raster garde `widePixels` et les corrections (D-Q6), et remplace aussi
+  Ostromoukhov par Bayer 2×2.
+- **Prochaine action** : D1b, débruitage dans le pipeline (voir la tranche).
 
 ## Constat de départ
 
@@ -174,10 +174,9 @@ Relevé du 2026-12-01 sur `main` (`5afa10a`).
   règlent au banc. Seul le voisin de la même ligne compte comme horizontal :
   les diagonales gardent leur poids.
 - Suites relevées à la revue de D1, hors tranche :
-  - activer le raster remplace la config de tramage par
-    `{ mode: 'bayer2x2', intensity: 0.25 }` (`src/app/store/config/config.ts:243-246`) :
-    `widePixels` est perdu au retour, contre D-Q6. Code antérieur à D1, à
-    traiter avec le raster ;
+  - ~~activer le raster remplace la config de tramage et perd `widePixels`~~ :
+    corrigé après D1, `setRasterEnabledAtom` ne change plus que le mode et
+    l'intensité, et remplace aussi Ostromoukhov qu'il oubliait ;
   - avec le seuil « loin » unique, `isolated` vaut 0 sur le Plus : la mesure
     de D3 n'y dit rien. Seuil à revoir en D3 ;
   - le banc reprend le chemin CPU (`cpu-processor.ts`) ; l'app en `auto`
