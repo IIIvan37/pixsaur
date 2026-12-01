@@ -14,8 +14,8 @@
 
 ## Où on en est
 
-- **Branche** : `feat/dithering-craft`, créée depuis `main` après le merge de
-  la PR #353.
+- **Branche** : `feat/dithering-d1`, créée depuis `main` après le merge de
+  la PR #354 (D0).
 - **Cadrage clos** le 2026-12-01 (D-Q1 à D-Q9).
 - **D0 livrée** le 2026-12-01 : le banc générique vit dans
   `src/libs/pixsaur-color/src/map/bench/`. Les faits CPC (tailles d'écran,
@@ -29,10 +29,10 @@
   de référence avant D1.
 - **Revue de D0 close** le 2026-12-01 (`code-review` puis `simplify`) :
   contour marqué des deux côtés, faits CPC passés en paramètres, disque en
-  image propre, photos locales sorties de D0. PR #354 ouverte.
-- **Prochaine action** : après le merge de #354, créer la branche de D1
-  depuis `main`, puis lancer `pnpm bench:dither main` pour la référence avant
-  D1.
+  image propre, photos locales sorties de D0. PR #354 mergée le 2026-12-01.
+- **Référence du banc** : `.bench/dither/main/`, générée sur le code de D0.
+- **Prochaine action** : D1 (ratio 2:1 en mode 0) sur `feat/dithering-d1`,
+  outside-in avec `new-feature-hexa`.
 
 ## Constat de départ
 
@@ -97,7 +97,11 @@ Relevé du 2026-12-01 sur `main` (`5afa10a`).
 - **D-Q8 — OKLab pour le seuil de contraste.** Ajouté dans `pixsaur-color` et
   exposé par `getDistanceFn`. CIEDE2000 coûte trop cher sur 32 000 pixels à
   chaque aperçu.
-- **D-Q9 — Une PR vers `main` par tranche.** Chaque tranche est utile seule.
+- **D-Q9 — Une PR par tranche, empilées.** Chaque tranche est utile seule.
+  La branche d'une tranche part de celle de la tranche précédente, et sa PR
+  la vise ; on n'attend pas le merge pour avancer. Après le merge (squash)
+  d'une PR, rebaser la suivante sur `main` avec `git rebase --onto main
+  <ancienne base>` et changer la base de sa PR.
 
 
 ## Tranches
