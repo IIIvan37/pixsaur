@@ -23,7 +23,8 @@
   `src/domain/cpc/dither-bench-screens.ts`. `src/domain/cpc/dither-bench.spec.ts`
   fige, pour 6 images × 2 modes × 11 algorithmes, une empreinte du rendu et
   trois mesures : pixels tramés, tramés sur contour (des deux côtés du
-  contour), isolés. `pnpm bench:dither
+  contour), isolés, en un test par image et par écran. La spec est exclue de
+  la passe Stryker (trop lente sous instrumentation). `pnpm bench:dither
   <label>` écrit les rendus dans `.bench/dither/<label>/` et une page qui
   compare tous les labels (`.bench/dither/index.html`). Le label `main` sert
   de référence avant D1.
@@ -31,6 +32,7 @@
   contour marqué des deux côtés, faits CPC passés en paramètres, disque en
   image propre, photos locales sorties de D0. PR #354 mergée le 2026-12-01.
 - **Référence du banc** : `.bench/dither/main/`, générée sur le code de D0.
+- **Rapports de session** : `docs/features/sessions/` (hors git).
 - **Prochaine action** : D1 (ratio 2:1 en mode 0) sur `feat/dithering-d1`,
   outside-in avec `new-feature-hexa`.
 
