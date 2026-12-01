@@ -1,3 +1,4 @@
+import { denoiseBilateral } from '../../filter/bilateral'
 import { redmeanDistance } from '../../metric/distance'
 import type { Vector } from '../../type'
 
@@ -110,7 +111,14 @@ function paint(
       data[at * 4 + 3] = 255
     }
   }
-  return { name, width, height, data, edges: contourMask(clean, width, height) }
+  return {
+    name,
+    width,
+    height,
+    // Mirrors the denoise the app gains in D1b (D-Q10).
+    data: denoiseBilateral(data, width, height),
+    edges: contourMask(clean, width, height)
+  }
 }
 
 export function benchImages(width: number, height: number): BenchImage[] {

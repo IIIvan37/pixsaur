@@ -1,29 +1,49 @@
 import type { BenchScreen } from '@/libs/pixsaur-color/src/map/bench/run-bench'
-import { cpcFullPalette } from './cpc-palette'
-import { CPC_MODE_CONFIG } from './mode-config'
+import { createQuantizer } from '@/libs/pixsaur-color/src/quant/quantize'
+import type { CPCHardware } from '@/libs/types'
+import { getPaletteForHardware } from './cpc-palette'
+import { CPC_MODE_CONFIG, hasWidePixels } from './mode-config'
 
 /**
- * Channels sit on 0, 128 and 255. Neighbours one level apart on a single
- * channel are close (green, the widest, gives at most 4 × 128² = 65 536);
- * any wider gap is far.
+ * Two neighbours further apart than one classic level on green (the widest
+ * channel: 4 × 128²) jar the eye, on either machine. Plus levels are only 17
+ * apart, so a Plus-sized threshold would flag every dithered pixel.
  */
-const FAR_APART = 65_536
+const FAR_APART = 4 * 128 ** 2
 
-function screen(mode: '0' | '1', inks: number[]): BenchScreen {
-  const { width, height, scaleX, scaleY } = CPC_MODE_CONFIG[mode]
+/**
+ * A screen picks each image's palette the way the app does, so the bench
+ * shows what the user would see: the settings of
+ * `cpu-processor.ts#quantizePalette` and the default `paletteStrategyAtom`.
+ */
+function screen(hardware: CPCHardware, mode: '0' | '1'): BenchScreen {
+  const { width, height, scaleX, scaleY, nColors } = CPC_MODE_CONFIG[mode]
+  const basePalette = getPaletteForHardware(hardware)
   return {
-    name: `mode ${mode}`,
+    name: `${hardware} mode ${mode}`,
     width,
     height,
     scaleX,
     scaleY,
-    palette: inks.map((ink) => cpcFullPalette[ink].vector),
-    farApart: FAR_APART
+    paletteFor: (data) =>
+      createQuantizer({
+        buf: data,
+        basePalette,
+        preselected: [],
+        quantConfig: {
+          distanceMetric: 'euclidean',
+          paletteStrategy: 'exhaustive-contrast'
+        }
+      }).quantize(nColors),
+    farApart: FAR_APART,
+    widePixels: hasWidePixels({ scaleX, scaleY })
   }
 }
 
-/** The dithering bench screens: modes 0 and 1, each with a typical palette. */
+/** The dithering bench screens: modes 0 and 1, on the classic CPC and the Plus. */
 export const DITHER_BENCH_SCREENS: BenchScreen[] = [
-  screen('0', [0, 1, 2, 3, 6, 4, 9, 18, 13, 16, 15, 24, 11, 23, 25, 26]),
-  screen('1', [0, 2, 16, 26])
+  screen('classic', '0'),
+  screen('classic', '1'),
+  screen('plus', '0'),
+  screen('plus', '1')
 ]
