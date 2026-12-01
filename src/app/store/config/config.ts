@@ -232,6 +232,7 @@ export const setRasterEnabledAtom = atom(null, (get, set, payload: boolean) => {
     const currentDithering = get(ditheringAtomImport)
     const errorDiffusionModes = [
       'floydSteinberg',
+      'ostromoukhov',
       'atkinson',
       'ylioluma1',
       'ylioluma2'
@@ -240,7 +241,9 @@ export const setRasterEnabledAtom = atom(null, (get, set, payload: boolean) => {
       currentDithering.mode !== 'none' &&
       errorDiffusionModes.includes(currentDithering.mode)
     ) {
+      // Keep wide pixels and corrections: they must outlive rasters (D-Q6).
       set(ditheringAtomImport, {
+        ...currentDithering,
         mode: 'bayer2x2',
         intensity: 0.25
       })

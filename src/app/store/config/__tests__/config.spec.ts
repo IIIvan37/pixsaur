@@ -33,6 +33,7 @@ import {
   // Setter atoms
   setPixelModeAtom,
   setProcessorTypeAtom,
+  setRasterEnabledAtom,
   setResizeModeAtom,
   // Processing atoms
   smoothingAtom,
@@ -265,6 +266,41 @@ describe('Config Store', () => {
     it('should set color space with setColorSpaceAtom', () => {
       store.set(setColorSpaceAtom, 'RGB')
       expect(store.get(colorSpaceAtom)).toBe('RGB')
+    })
+  })
+
+  describe('Raster toggle and dithering', () => {
+    it('swaps an error diffusion for Bayer 2×2 at 0.25', () => {
+      store.set(setRasterEnabledAtom, true)
+
+      expect(store.get(ditheringAtom)).toMatchObject({
+        mode: 'bayer2x2',
+        intensity: 0.25
+      })
+    })
+
+    it('swaps Ostromoukhov for Bayer 2×2 too', () => {
+      store.set(setDitheringAtom, { mode: 'ostromoukhov' })
+
+      store.set(setRasterEnabledAtom, true)
+
+      expect(store.get(ditheringAtom).mode).toBe('bayer2x2')
+    })
+
+    it('keeps wide pixels through the swap', () => {
+      store.set(setDitheringAtom, { mode: 'floydSteinberg', widePixels: true })
+
+      store.set(setRasterEnabledAtom, true)
+
+      expect(store.get(ditheringAtom).widePixels).toBe(true)
+    })
+
+    it('keeps a correction the user turned off', () => {
+      store.set(setDitheringAtom, { useOrderedCorrection: false })
+
+      store.set(setRasterEnabledAtom, true)
+
+      expect(store.get(ditheringAtom).useOrderedCorrection).toBe(false)
     })
   })
 
