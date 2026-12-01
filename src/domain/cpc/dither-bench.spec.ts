@@ -1,4 +1,5 @@
-import { runDitherBench } from './run-bench'
+import { runDitherBench } from '@/libs/pixsaur-color/src/map/bench/run-bench'
+import { DITHER_BENCH_SCREENS } from './dither-bench-screens'
 
 /** FNV-1a: a short, stable fingerprint of a rendered image. */
 function fingerprint(bytes: Uint8ClampedArray): string {
@@ -15,11 +16,12 @@ function fingerprint(bytes: Uint8ClampedArray): string {
 // diff shows how each measure moved.
 describe('dithering bench', () => {
   it('renders every bench image as recorded', () => {
-    const report = runDitherBench().map(
-      ({ image, mode, algorithm, output, ...measures }) =>
-        `${image.name} · mode ${mode} · ${algorithm} → ${fingerprint(output)} ` +
-        `dithered=${measures.dithered} onEdges=${measures.ditheredOnEdges} ` +
-        `isolated=${measures.isolated}`
+    const report = runDitherBench(DITHER_BENCH_SCREENS).map(
+      ({ image, screen, algorithm, output, measures }) =>
+        `${image.name} · ${screen.name} · ${algorithm} → ${fingerprint(output)} ` +
+        Object.entries(measures)
+          .map(([name, value]) => `${name}=${value}`)
+          .join(' ')
     )
 
     expect(report).toMatchSnapshot()

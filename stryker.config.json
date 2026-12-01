@@ -18,7 +18,8 @@
     "!src/**/*.spec.ts",
     "!src/**/index.ts",
     "!src/domain/cpc/mode-config.ts",
-    "!src/domain/cpc/cpc-palette.ts"
+    "!src/domain/cpc/cpc-palette.ts",
+    "!src/domain/cpc/dither-bench-screens.ts"
   ],
   "thresholds": {
     "high": 90,

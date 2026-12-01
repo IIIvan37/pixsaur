@@ -1,5 +1,9 @@
 import type { Vector } from '../../type'
-import { countDitheredPixels, countIsolatedPixels } from './metrics'
+import {
+  countDitheredPixels,
+  countIsolatedPixels,
+  nearestColours
+} from './metrics'
 
 const BLACK_WHITE: Vector[] = [
   [0, 0, 0],
@@ -14,14 +18,18 @@ describe('countDitheredPixels', () => {
     const source = rgba([40, 40, 40])
     const output = rgba([0, 0, 0])
 
-    expect(countDitheredPixels(source, output, BLACK_WHITE)).toBe(0)
+    expect(
+      countDitheredPixels(nearestColours(source, BLACK_WHITE), output)
+    ).toBe(0)
   })
 
   it('counts a pixel rendered with another colour than the nearest', () => {
     const source = rgba([40, 40, 40], [40, 40, 40])
     const output = rgba([0, 0, 0], [255, 255, 255])
 
-    expect(countDitheredPixels(source, output, BLACK_WHITE)).toBe(1)
+    expect(
+      countDitheredPixels(nearestColours(source, BLACK_WHITE), output)
+    ).toBe(1)
   })
 
   it('counts only the pixels the mask keeps', () => {
@@ -29,7 +37,9 @@ describe('countDitheredPixels', () => {
     const output = rgba([255, 255, 255], [255, 255, 255])
     const mask = new Uint8Array([0, 1])
 
-    expect(countDitheredPixels(source, output, BLACK_WHITE, mask)).toBe(1)
+    expect(
+      countDitheredPixels(nearestColours(source, BLACK_WHITE), output, mask)
+    ).toBe(1)
   })
 })
 

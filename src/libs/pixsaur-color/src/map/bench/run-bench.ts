@@ -1,63 +1,47 @@
-import type { DitheringConfig } from '../../quant/quantize'
+import {
+  DEFAULT_DITHERING_CONFIG,
+  type DitheringConfig
+} from '../../quant/quantize'
 import type { Vector } from '../../type'
 import { mapAndDither } from '../map-and-dither'
 import { type BenchImage, benchImages } from './fixtures'
-import { countDitheredPixels, countIsolatedPixels } from './metrics'
+import {
+  countDitheredPixels,
+  countIsolatedPixels,
+  nearestColours
+} from './metrics'
 
-/** Apart by more than one 128 step on green (squared redmean). */
-const FAR_APART = 65_536
+/** A target screen: its size and the palette every bench image is mapped to. */
+export interface BenchScreen {
+  name: string
+  width: number
+  height: number
+  /** Display size of one pixel, to show it at the screen's aspect. */
+  scaleX: number
+  scaleY: number
+  palette: Vector[]
+  /** Squared redmean distance above which two neighbours are far apart. */
+  farApart: number
+}
 
-/** CPC hardware levels: every channel is 0, 128 or 255. */
-const MODE_0_PALETTE: Vector[] = [
-  [0, 0, 0],
-  [0, 0, 128],
-  [0, 0, 255],
-  [128, 0, 0],
-  [255, 0, 0],
-  [128, 0, 128],
-  [0, 128, 0],
-  [0, 255, 0],
-  [128, 128, 128],
-  [255, 128, 128],
-  [255, 128, 0],
-  [255, 255, 0],
-  [0, 128, 255],
-  [128, 255, 255],
-  [255, 255, 128],
-  [255, 255, 255]
-]
+type Algorithm = DitheringConfig['mode']
 
-const MODE_1_PALETTE: Vector[] = [
-  [0, 0, 0],
-  [0, 0, 255],
-  [255, 128, 128],
-  [255, 255, 255]
-]
+// A record, so the compiler flags a dithering mode missing from the bench.
+const ALGORITHMS = Object.keys({
+  none: true,
+  floydSteinberg: true,
+  atkinson: true,
+  ostromoukhov: true,
+  blueNoise: true,
+  bayer2x2: true,
+  bayer4x4: true,
+  bayer8x8: true,
+  ylioluma1: true,
+  ylioluma2: true,
+  halftone4x4: true
+} satisfies Record<Algorithm, true>) as Algorithm[]
 
-const SCREENS = [
-  { mode: 0, width: 160, height: 200, palette: MODE_0_PALETTE },
-  { mode: 1, width: 320, height: 200, palette: MODE_1_PALETTE }
-] as const
-
-export const BENCH_ALGORITHMS: DitheringConfig['mode'][] = [
-  'none',
-  'floydSteinberg',
-  'atkinson',
-  'ostromoukhov',
-  'blueNoise',
-  'bayer2x2',
-  'bayer4x4',
-  'bayer8x8',
-  'ylioluma1',
-  'ylioluma2',
-  'halftone4x4'
-]
-
-export interface BenchRun {
-  image: BenchImage
-  mode: 0 | 1
-  algorithm: DitheringConfig['mode']
-  output: Uint8ClampedArray
+export interface BenchMeasures {
   /** Pixels moved off their nearest colour, over the whole image. */
   dithered: number
   /** The same count on contour pixels only. */
@@ -66,38 +50,40 @@ export interface BenchRun {
   isolated: number
 }
 
-/** Every bench image, on both screens, through every algorithm, with the app's default settings. */
-export function runDitherBench(): BenchRun[] {
+export interface BenchRun {
+  image: BenchImage
+  screen: BenchScreen
+  algorithm: Algorithm
+  output: Uint8ClampedArray
+  measures: BenchMeasures
+}
+
+/** Every bench image, on every screen, through every algorithm, with the app's default settings. */
+export function runDitherBench(screens: BenchScreen[]): BenchRun[] {
   const runs: BenchRun[] = []
-  for (const { mode, width, height, palette } of SCREENS) {
+  for (const screen of screens) {
+    const { width, height, palette, farApart } = screen
     for (const image of benchImages(width, height)) {
-      for (const algorithm of BENCH_ALGORITHMS) {
+      const nearest = nearestColours(image.data, palette)
+      for (const algorithm of ALGORITHMS) {
         const output = mapAndDither(
           image.data,
           width,
           height,
           palette,
-          {
-            mode: algorithm,
-            intensity: 0.5,
-            useDiffusionCorrection: true,
-            useOrderedCorrection: true
-          },
+          { ...DEFAULT_DITHERING_CONFIG, mode: algorithm },
           'RGB'
         )
         runs.push({
           image,
-          mode,
+          screen,
           algorithm,
           output,
-          dithered: countDitheredPixels(image.data, output, palette),
-          ditheredOnEdges: countDitheredPixels(
-            image.data,
-            output,
-            palette,
-            image.edges
-          ),
-          isolated: countIsolatedPixels(output, width, height, FAR_APART)
+          measures: {
+            dithered: countDitheredPixels(nearest, output),
+            ditheredOnEdges: countDitheredPixels(nearest, output, image.edges),
+            isolated: countIsolatedPixels(output, width, height, farApart)
+          }
         })
       }
     }

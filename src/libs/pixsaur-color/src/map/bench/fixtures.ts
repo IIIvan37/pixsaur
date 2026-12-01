@@ -10,7 +10,7 @@ export interface BenchImage {
   width: number
   height: number
   data: Uint8ClampedArray
-  /** 1 where the clean image has a sharp contour: the ground truth for D2. */
+  /** 1 on both sides of every sharp contour of the clean image. */
   edges: Uint8Array
 }
 
@@ -29,6 +29,9 @@ function lerp(a: Vector, b: Vector, t: number): Vector {
   ]
 }
 
+const softGround = (y: number, h: number) =>
+  lerp([90, 120, 90], [140, 170, 120], y / (h - 1))
+
 const painters: Record<string, Painter> = {
   // A sky: the case a graphist solves with flat bands, not noise.
   'gradient-vertical': (_x, y, _w, h) =>
@@ -37,17 +40,20 @@ const painters: Record<string, Painter> = {
     lerp([60, 10, 10], [250, 200, 60], x / (w - 1)),
   // A face: the stray far pixel shows most on a soft flat tone.
   skin: () => SKIN,
-  // Contours and fine detail: a disc, a bar, thin lines, on a soft ground.
-  shapes: (x, y, w, h) => {
-    const ground = lerp([90, 120, 90], [140, 170, 120], y / (h - 1))
-    const dx = (x - w * 0.3) / (w * 0.18)
-    const dy = (y - h * 0.4) / (h * 0.25)
+  // A curved contour, where a round shape turns ragged.
+  disc: (x, y, w, h) => {
+    const dx = (x - w * 0.5) / (w * 0.3)
+    const dy = (y - h * 0.5) / (h * 0.35)
     if (dx * dx + dy * dy <= 1) return [200, 60, 50]
+    return softGround(y, h)
+  },
+  // Straight contours and fine detail: a bar and thin lines.
+  shapes: (x, y, w, h) => {
     if (x > w * 0.6 && x < w * 0.85 && y > h * 0.2 && y < h * 0.8) {
       return [40, 40, 90]
     }
     if (y % 24 === 0 || x % 40 === 0) return [250, 250, 230]
-    return ground
+    return softGround(y, h)
   },
   // Diagonal edges: where square ordered patterns turn into stairs.
   diagonal: (x, y, w) => {
@@ -62,19 +68,23 @@ function noise(seed: number): number {
   return (s - Math.floor(s) - 0.5) * 12
 }
 
-function contours(clean: Vector[], width: number, height: number): Uint8Array {
+export function contourMask(
+  clean: Vector[],
+  width: number,
+  height: number
+): Uint8Array {
   const edges = new Uint8Array(width * height)
+  const markIfContour = (at: number, other: number) => {
+    if (redmeanDistance(clean[at], clean[other]) > CONTOUR) {
+      edges[at] = 1
+      edges[other] = 1
+    }
+  }
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
-      const here = clean[y * width + x]
-      const right = x + 1 < width ? clean[y * width + x + 1] : here
-      const below = y + 1 < height ? clean[(y + 1) * width + x] : here
-      if (
-        redmeanDistance(here, right) > CONTOUR ||
-        redmeanDistance(here, below) > CONTOUR
-      ) {
-        edges[y * width + x] = 1
-      }
+      const at = y * width + x
+      if (x + 1 < width) markIfContour(at, at + 1)
+      if (y + 1 < height) markIfContour(at, at + width)
     }
   }
   return edges
@@ -100,7 +110,7 @@ function paint(
       data[at * 4 + 3] = 255
     }
   }
-  return { name, width, height, data, edges: contours(clean, width, height) }
+  return { name, width, height, data, edges: contourMask(clean, width, height) }
 }
 
 export function benchImages(width: number, height: number): BenchImage[] {

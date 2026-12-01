@@ -10,16 +10,23 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { crc32, deflateSync } from 'node:zlib'
 import { runnerImport } from 'vite'
+import type * as Screens from '../src/domain/cpc/dither-bench-screens'
 import type * as Bench from '../src/libs/pixsaur-color/src/map/bench/run-bench'
 
 // Through Vite, not a plain import: the logger reads `import.meta.env`.
-const { module: bench } = await runnerImport<typeof Bench>(
-  '/src/libs/pixsaur-color/src/map/bench/run-bench.ts',
-  {
-    configFile: false,
-    logLevel: 'error',
-    resolve: { alias: { '@': resolve('src') } }
-  }
+const load = async <T>(path: string) =>
+  (
+    await runnerImport<T>(path, {
+      configFile: false,
+      logLevel: 'error',
+      resolve: { alias: { '@': resolve('src') } }
+    })
+  ).module
+const bench = await load<typeof Bench>(
+  '/src/libs/pixsaur-color/src/map/bench/run-bench.ts'
+)
+const { DITHER_BENCH_SCREENS } = await load<typeof Screens>(
+  '/src/domain/cpc/dither-bench-screens.ts'
 )
 
 const ROOT = '.bench/dither'
@@ -33,19 +40,24 @@ function chunk(type: string, data: Buffer): Buffer {
   return Buffer.concat([length, body, crc])
 }
 
-function png(rgba: Uint8ClampedArray, width: number, height: number): Buffer {
+interface Rgba {
+  data: Uint8ClampedArray
+  width: number
+  height: number
+}
+
+function png({ data: rgba, width, height }: Rgba): Buffer {
   const header = Buffer.alloc(13)
   header.writeUInt32BE(width, 0)
   header.writeUInt32BE(height, 4)
   header[8] = 8 // bit depth
   header[9] = 6 // RGBA
-  const rows = Buffer.alloc((width * 4 + 1) * height)
+  const line = width * 4
+  const stride = line + 1 // each row starts with its filter byte
+  const rows = Buffer.alloc(stride * height)
   for (let y = 0; y < height; y++) {
-    rows[y * (width * 4 + 1)] = 0 // no filter
-    Buffer.from(rgba.buffer, y * width * 4, width * 4).copy(
-      rows,
-      y * (width * 4 + 1) + 1
-    )
+    rows[y * stride] = 0 // no filter
+    Buffer.from(rgba.buffer, y * line, line).copy(rows, y * stride + 1)
   }
   return Buffer.concat([
     Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
@@ -57,46 +69,53 @@ function png(rgba: Uint8ClampedArray, width: number, height: number): Buffer {
 
 interface Entry {
   key: string
+  /** The source image file, shared by every algorithm. */
+  source: string
   image: string
-  mode: number
+  screen: string
   algorithm: string
   width: number
   height: number
-  dithered: number
-  ditheredOnEdges: number
-  isolated: number
+  scaleX: number
+  scaleY: number
+  measures: Bench.BenchMeasures
 }
+
+const fileName = (name: string) => name.replace(/\W+/g, '-')
 
 function render(label: string): void {
   const dir = join(ROOT, label)
   mkdirSync(dir, { recursive: true })
   const entries: Entry[] = []
-  for (const run of bench.runDitherBench()) {
-    const { image, mode, algorithm } = run
-    const key = `${image.name}-m${mode}-${algorithm}`
-    writeFileSync(
-      join(dir, `${key}.png`),
-      png(run.output, image.width, image.height)
-    )
-    const source = `${image.name}-m${mode}-source.png`
-    writeFileSync(join(dir, source), png(image.data, image.width, image.height))
+  const sources = new Set<string>()
+  for (const run of bench.runDitherBench(DITHER_BENCH_SCREENS)) {
+    const { image, screen, algorithm } = run
+    const prefix = `${image.name}-${fileName(screen.name)}`
+    const key = `${prefix}-${algorithm}`
+    const source = `${prefix}-source`
+    writeFileSync(join(dir, `${key}.png`), png({ ...image, data: run.output }))
+    if (!sources.has(source)) {
+      sources.add(source)
+      writeFileSync(join(dir, `${source}.png`), png(image))
+    }
     entries.push({
       key,
+      source,
       image: image.name,
-      mode,
+      screen: screen.name,
       algorithm,
       width: image.width,
       height: image.height,
-      dithered: run.dithered,
-      ditheredOnEdges: run.ditheredOnEdges,
-      isolated: run.isolated
+      scaleX: screen.scaleX,
+      scaleY: screen.scaleY,
+      measures: run.measures
     })
   }
   writeFileSync(join(dir, 'runs.json'), JSON.stringify(entries, null, 2))
 }
 
-/** Mode 0 pixels are twice as wide as tall: show them at the CPC's aspect. */
-const scaleOf = (mode: number) => (mode === 0 ? [4, 2] : [2, 2])
+/** Twice the CPC pixel aspect, so mode 0 pixels show twice as wide as tall. */
+const ZOOM = 2
 
 function page(): string {
   const labels = readdirSync(ROOT, { withFileTypes: true })
@@ -113,20 +132,21 @@ function page(): string {
   )
   const first = runs.get(labels[0]) ?? []
   const img = (src: string, entry: Entry) => {
-    const [sx, sy] = scaleOf(entry.mode)
-    return `<img src="${src}" width="${entry.width * sx}" height="${entry.height * sy}">`
+    const width = entry.width * entry.scaleX * ZOOM
+    const height = entry.height * entry.scaleY * ZOOM
+    return `<img src="${src}" width="${width}" height="${height}">`
   }
   const rows = first.map((entry) => {
     const cells = labels.map((label) => {
       const run = runs.get(label)?.find((other) => other.key === entry.key)
       if (!run) return '<td>—</td>'
-      return `<td>${img(`${label}/${run.key}.png`, run)}<p>tramés ${run.dithered} · sur contours ${run.ditheredOnEdges} · isolés ${run.isolated}</p></td>`
+      const measures = Object.entries(run.measures)
+        .map(([name, value]) => `${name} ${value}`)
+        .join(' · ')
+      return `<td>${img(`${label}/${run.key}.png`, run)}<p>${measures}</p></td>`
     })
-    const source = img(
-      `${labels[0]}/${entry.image}-m${entry.mode}-source.png`,
-      entry
-    )
-    return `<tr data-image="${entry.image}" data-mode="${entry.mode}" data-algorithm="${entry.algorithm}"><th>${entry.image}<br>mode ${entry.mode}<br>${entry.algorithm}</th><td>${source}</td>${cells.join('')}</tr>`
+    const source = img(`${labels[0]}/${entry.source}.png`, entry)
+    return `<tr data-search="${entry.image} ${entry.screen} ${entry.algorithm}"><th>${entry.image}<br>${entry.screen}<br>${entry.algorithm}</th><td>${source}</td>${cells.join('')}</tr>`
   })
   return `<!doctype html><meta charset="utf-8"><title>Banc de tramage</title>
 <style>
@@ -140,8 +160,8 @@ p{margin:4px 0 0}
 <script>
 q.oninput = () => {
   const words = q.value.toLowerCase().split(/[ ,]+/).filter(Boolean)
-  for (const row of document.querySelectorAll('tr[data-image]')) {
-    const text = (row.dataset.image + ' mode ' + row.dataset.mode + ' ' + row.dataset.algorithm).toLowerCase()
+  for (const row of document.querySelectorAll('tr[data-search]')) {
+    const text = row.dataset.search.toLowerCase()
     row.hidden = !words.every((word) => text.includes(word))
   }
 }
