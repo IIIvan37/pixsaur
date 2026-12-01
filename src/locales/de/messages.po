@@ -231,7 +231,7 @@ msgstr "Kein verarbeitetes Bild"
 msgid "Aucune tuile entière n'entre dans la grille déclarée."
 msgstr "Keine ganze Kachel passt in das angegebene Raster."
 
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:153
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:154
 msgid "Aucune tuile ne perd de couleur."
 msgstr "Keine Kachel verliert eine Farbe."
 
@@ -719,7 +719,7 @@ msgstr "Vorherige Tinte"
 msgid "Encre suivante"
 msgstr "Nächste Tinte"
 
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:140
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:141
 msgid "Enregistrer le PNG"
 msgstr "PNG speichern"
 
@@ -769,7 +769,7 @@ msgstr "Exportieren"
 msgid "Exporter le projet"
 msgstr "Projekt exportieren"
 
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:143
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:144
 msgid "Exporter pour Tiled"
 msgstr "Für Tiled exportieren"
 
@@ -1010,21 +1010,25 @@ msgstr "Die Anwendung ist auf ein Problem gestoßen. Sie können es erneut versu
 msgid "L'image porte trop de couleurs : elle semble filtrée ou compressée. L'extraction exacte des tuiles peut échouer."
 msgstr "Das Bild enthält zu viele Farben: Es scheint gefiltert oder komprimiert zu sein. Die exakte Extraktion der Kacheln kann fehlschlagen."
 
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:134
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:135
 msgid "La map garde plus de tuiles que son budget."
 msgstr "Die Karte enthält mehr Kacheln als ihr Budget."
 
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:31
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:32
 msgid "La palette gelée dépasse ce que le mode peut tenir."
 msgstr "Die eingefrorene Palette ist breiter als der Modus fassen kann."
 
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:32
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:33
 msgid "La palette gelée ne commence pas par le pen de transparence."
 msgstr "Die eingefrorene Palette beginnt nicht mit dem Transparenzstift."
 
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:30
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:31
 msgid "La réservation ne laisse aucun pen au tileset."
 msgstr "Die Reservierung lässt dem Tileset keinen Stift."
+
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:30
+msgid "La tuile de destination doit mesurer au moins un pixel de côté."
+msgstr "Die Zielkachel muss auf jeder Seite mindestens ein Pixel messen."
 
 #: src/components/export-panel/export-config-dialog.tsx:199
 msgid "Label de la palette"
@@ -1443,8 +1447,8 @@ msgstr "Pen"
 
 #: src/app/components/tileset-workshop/tileset-info-bar.tsx:49
 #: src/app/components/tileset-workshop/tileset-info-bar.tsx:51
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:118
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:120
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:119
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:121
 msgid "Pens"
 msgstr "Stifte"
 
@@ -1486,7 +1490,7 @@ msgstr "Pixelmodus"
 msgid "Planche"
 msgstr "Blatt"
 
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:106
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:107
 msgid "Planche convertie"
 msgstr "Konvertiertes Blatt"
 
@@ -1731,8 +1735,8 @@ msgstr "Größe ändern"
 msgid "Résolution horizontale doublée (Mode 0 uniquement). Utilise 2 images alternées à 50Hz."
 msgstr "Verdoppelte horizontale Auflösung (nur Mode 0). Verwendet 2 abwechselnde Bilder bei 50Hz."
 
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:82
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:96
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:83
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:97
 msgid "Résultat"
 msgstr "Ergebnis"
 
@@ -1903,7 +1907,7 @@ msgstr "Löcher auf den Hintergrund gelegt"
 
 #: src/app/components/tileset-workshop/tileset-edit-panel.tsx:93
 #: src/app/components/tileset-workshop/tileset-map-view.tsx:161
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:164
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:165
 #: src/app/components/tileset-workshop/tileset-settings-dock.tsx:35
 msgid "Tuile"
 msgstr "Kachel"
@@ -1916,12 +1920,12 @@ msgstr "Zielkachel"
 msgid "Tuile vide automatique"
 msgstr "Automatische leere Kachel"
 
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:125
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:127
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:126
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:128
 msgid "Tuiles de la map"
 msgstr "Kacheln der Karte"
 
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:149
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:150
 msgid "Tuiles les plus malmenées par la palette"
 msgstr "Von der Palette am schlechtesten behandelte Kacheln"
 
@@ -1931,8 +1935,8 @@ msgstr "einzigartige Kacheln"
 
 #: src/app/components/tileset-workshop/tileset-info-bar.tsx:35
 #: src/app/components/tileset-workshop/tileset-info-bar.tsx:41
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:112
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:114
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:113
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:115
 msgid "Tuiles uniques"
 msgstr "Einzigartige Kacheln"
 
@@ -1940,7 +1944,7 @@ msgstr "Einzigartige Kacheln"
 msgid "Un pen dépensé pour les trous"
 msgstr "Ein Stift für die Löcher"
 
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:33
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:34
 msgid "Un pen épinglé n'a pas de place dans ce mode."
 msgstr "Ein angehefteter Pen hat in diesem Modus keinen Platz."
 
