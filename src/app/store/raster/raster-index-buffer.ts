@@ -54,7 +54,9 @@ export const rasterIndexBufferAtom = atom((get) => {
   const result = get(rasterOptimizationResultAtom)
   if (!result) return null
 
-  const ditheringConfig = get(ditheringAtom)
+  // Wide pixels belong to the standard path only (D-Q1): rasters keep their
+  // square-pixel dithering.
+  const ditheringConfig = { ...get(ditheringAtom), widePixels: false }
   const modeConfig = get(effectiveModeConfigAtom)
 
   const {

@@ -6,8 +6,13 @@
 
 import { Trans } from '@lingui/react/macro'
 import { useAtom, useAtomValue } from 'jotai'
-import { useEffect, useId } from 'react'
-import { ditheringAtom, egxEnabledAtom } from '@/app/store/config/config'
+import { type ReactNode, useEffect, useId } from 'react'
+import {
+  ditheringAtom,
+  effectiveModeConfigAtom,
+  egxEnabledAtom
+} from '@/app/store/config/config'
+import { activeRenderingPathCapabilitiesAtom } from '@/app/store/preview/rendering-path'
 import { rasterEnabledAtom } from '@/app/store/raster/raster'
 import {
   ALL_DITHERING_MODES,
@@ -16,12 +21,14 @@ import {
   getMaxDitheringIntensity,
   getRasterCompatibleModes,
   isEGXCompatibleMode,
-  isRasterCompatibleMode
+  isRasterCompatibleMode,
+  isWidePixelMode
 } from '@/components/settings-panel/shared/dithering-modes'
 import Flex from '@/components/ui/flex'
 import { Select, SelectItem } from '@/components/ui/select'
 import PixsaurSlider from '@/components/ui/slider'
 import { Switch } from '@/components/ui/switch'
+import { hasWidePixels } from '@/domain/cpc'
 import type { DitheringMode } from '@/libs/pixsaur-color/src'
 
 type DitheringControlsProps = Readonly<{
@@ -34,8 +41,8 @@ export function DitheringControls({
   const [cfg, setCfg] = useAtom(ditheringAtom)
   const rasterEnabled = useAtomValue(rasterEnabledAtom)
   const egxEnabled = useAtomValue(egxEnabledAtom)
-  const correctionSwitchId = useId()
-  const orderedCorrectionSwitchId = useId()
+  const pathCapabilities = useAtomValue(activeRenderingPathCapabilitiesAtom)
+  const modeConfig = useAtomValue(effectiveModeConfigAtom)
 
   // When raster is enabled, switch to a compatible dithering mode if current mode is incompatible
   useEffect(() => {
@@ -76,6 +83,11 @@ export function DitheringControls({
     cfg.mode === 'bayer8x8' ||
     cfg.mode === 'halftone4x4' ||
     cfg.mode === 'blueNoise'
+
+  const showWidePixelsSwitch =
+    hasWidePixels(modeConfig) &&
+    pathCapabilities.widePixels &&
+    isWidePixelMode(cfg.mode)
 
   // Filter modes based on active features
   const getAvailableModes = () => {
@@ -136,40 +148,68 @@ export function DitheringControls({
           />
 
           {showCorrectionSwitch && (
-            <Flex direction='row' gap='0.5rem' align='center'>
-              <Switch
-                checked={cfg.useDiffusionCorrection ?? true}
-                onCheckedChange={(value) =>
-                  setCfg({ ...cfg, useDiffusionCorrection: value })
-                }
-                disabled={disabled}
-                id={correctionSwitchId}
-              />
-              <label htmlFor={correctionSwitchId}>
-                <Trans>Correction diffusion (anti-bavure)</Trans>
-              </label>
-            </Flex>
+            <SettingSwitch
+              checked={cfg.useDiffusionCorrection ?? true}
+              onCheckedChange={(value) =>
+                setCfg({ ...cfg, useDiffusionCorrection: value })
+              }
+              disabled={disabled}
+              label={<Trans>Correction diffusion (anti-bavure)</Trans>}
+            />
           )}
 
           {showOrderedCorrectionSwitch && (
-            <Flex direction='row' gap='0.5rem' align='center'>
-              <Switch
-                checked={cfg.useOrderedCorrection ?? true}
-                onCheckedChange={(value) =>
-                  setCfg({ ...cfg, useOrderedCorrection: value })
-                }
-                disabled={disabled}
-                id={orderedCorrectionSwitchId}
-              />
-              <label htmlFor={orderedCorrectionSwitchId}>
+            <SettingSwitch
+              checked={cfg.useOrderedCorrection ?? true}
+              onCheckedChange={(value) =>
+                setCfg({ ...cfg, useOrderedCorrection: value })
+              }
+              disabled={disabled}
+              label={
                 <Trans>
                   Correction ordonnée (amplitude adaptative + skip exact)
                 </Trans>
-              </label>
-            </Flex>
+              }
+            />
+          )}
+
+          {showWidePixelsSwitch && (
+            <SettingSwitch
+              checked={cfg.widePixels ?? false}
+              onCheckedChange={(value) => setCfg({ ...cfg, widePixels: value })}
+              disabled={disabled}
+              label={<Trans>Pixels larges</Trans>}
+            />
           )}
         </div>
       </Flex>
     </>
+  )
+}
+
+type SettingSwitchProps = Readonly<{
+  checked: boolean
+  onCheckedChange: (value: boolean) => void
+  disabled: boolean
+  label: ReactNode
+}>
+
+function SettingSwitch({
+  checked,
+  onCheckedChange,
+  disabled,
+  label
+}: SettingSwitchProps) {
+  const id = useId()
+  return (
+    <Flex direction='row' gap='0.5rem' align='center'>
+      <Switch
+        checked={checked}
+        onCheckedChange={onCheckedChange}
+        disabled={disabled}
+        id={id}
+      />
+      <label htmlFor={id}>{label}</label>
+    </Flex>
   )
 }

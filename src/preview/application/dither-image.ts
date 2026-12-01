@@ -14,7 +14,11 @@
  * Living registry: see `./README.md`.
  */
 
-import { findDarkestValidColor, replaceIgnoredSlots } from '@/domain/cpc'
+import {
+  findDarkestValidColor,
+  hasWidePixels,
+  replaceIgnoredSlots
+} from '@/domain/cpc'
 import type { ResizeMode } from '@/domain/image-processing'
 import { positionImageForAutoMode } from '@/domain/image-processing'
 import type { DitheringConfig } from '@/libs/pixsaur-color/src'
@@ -29,8 +33,8 @@ export interface DitherImageInput {
   exportPalette: Vector[]
   /** Effective dithering configuration. */
   dithering: DitheringConfig
-  /** Effective CPC mode config — only `width`/`height` are consumed. */
-  modeConfig: { width: number; height: number }
+  /** Effective CPC mode config: canvas size and pixel aspect. */
+  modeConfig: { width: number; height: number; scaleX: number; scaleY: number }
   /** Active resize mode; only `'auto'` triggers canvas positioning. */
   resizeMode: ResizeMode
   centerImage: boolean
@@ -77,10 +81,13 @@ export function ditherImage(
     findDarkestValidColor(exportPalette)
   )
 
+  // The « Pixels larges » setting persists across modes; it applies in mode 0.
+  const widePixels = dithering.widePixels === true && hasWidePixels(modeConfig)
+
   const previewBuffer = deps.ditherer.dither(
     normalized,
     ditheringPalette,
-    dithering,
+    { ...dithering, widePixels },
     sourceColorMapping
   )
 

@@ -1,5 +1,6 @@
 import { createStore } from 'jotai'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { ditheringAtom } from '../config/dithering'
 import { colorDiversityAtom, paletteStrategyAtom } from '../config/processing'
 import { manualPixelEditsAtom } from '../preview/pipeline/manual-edits'
 import {
@@ -81,6 +82,18 @@ describe('restoreSessionAtom', () => {
 
     expect(target.get(paletteStrategyAtom)).toBe('perceptual-balanced')
     expect(target.get(colorDiversityAtom)).toBe(33)
+  })
+
+  it('keeps wide pixels off for a session saved before they existed', async () => {
+    const store = createStore()
+    const snapshot: SessionSnapshot = {
+      ...baseSnapshot(),
+      dithering: { mode: 'bayer4x4', intensity: 0.5 }
+    }
+
+    await store.set(restoreSessionAtom, snapshot)
+
+    expect(store.get(ditheringAtom).widePixels).toBeUndefined()
   })
 })
 

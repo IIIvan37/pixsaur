@@ -237,7 +237,8 @@ describe('Config Store', () => {
         mode: 'floydSteinberg',
         intensity: 0.5,
         useDiffusionCorrection: true,
-        useOrderedCorrection: true
+        useOrderedCorrection: true,
+        widePixels: true
       })
     })
 
@@ -247,7 +248,8 @@ describe('Config Store', () => {
         mode: 'floydSteinberg',
         intensity: 0.8,
         useDiffusionCorrection: true,
-        useOrderedCorrection: true
+        useOrderedCorrection: true,
+        widePixels: true
       })
 
       store.set(setDitheringAtom, { mode: 'bayer4x4' })
@@ -255,7 +257,8 @@ describe('Config Store', () => {
         mode: 'bayer4x4',
         intensity: 0.8,
         useDiffusionCorrection: true,
-        useOrderedCorrection: true
+        useOrderedCorrection: true,
+        widePixels: true
       })
     })
 

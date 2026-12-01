@@ -3,6 +3,11 @@ import {
   type SourceColorMapping
 } from '../quant/color-mapping-cache'
 import { getBlueNoiseThresholdRGB } from './blue-noise-texture'
+import {
+  diffusionWeights,
+  tallBayerMatrix,
+  weighHorizontalLess
+} from './wide-pixels'
 
 const BAYER_MATRICES: Record<
   'bayer2x2' | 'bayer4x4' | 'bayer8x8' | 'atkinson' | 'halftone4x4',
@@ -97,6 +102,8 @@ interface ErrorDiffusionDitherParams {
   distFn: DistanceFn
   intensity: number
   correction: DiffusionCorrectionOptions
+  /** Pixels twice as wide as tall: horizontal neighbours get less error. */
+  widePixels?: boolean
 }
 
 /** Params for the blue-noise ditherer. */
@@ -215,6 +222,13 @@ function applyAtkinsonDither(
     [1, 1],
     [0, 2]
   ]
+  // 1/8 of the error to each neighbour: 2/8 is deliberately lost.
+  const baseWeights = offsets.map(() => 1 / 8)
+  const weights = diffusionWeights(
+    baseWeights,
+    offsets.map(([, dy]) => dy === 0),
+    config.widePixels === true
+  )
 
   const context: AtkinsonContext = {
     width,
@@ -227,6 +241,7 @@ function applyAtkinsonDither(
     distFn,
     intensity,
     offsets,
+    weights,
     bounds: computePaletteBounds([]),
     correction
   }
@@ -276,6 +291,7 @@ interface AtkinsonContext extends LinePaletteHolder {
   distFn: DistanceFn
   intensity: number
   offsets: number[][]
+  weights: number[]
   correction: DiffusionCorrectionOptions
 }
 
@@ -325,7 +341,7 @@ function distributeAtkinsonError(
   paletteColor: Float32Array,
   context: AtkinsonContext
 ): void {
-  const { width, height, errorBuf, intensity, offsets } = context
+  const { width, height, errorBuf, intensity, offsets, weights } = context
 
   // Compute error
   const errR = clampErrorValue(
@@ -341,15 +357,15 @@ function distributeAtkinsonError(
     context.correction
   )
 
-  // Distribute error (1/8 to each neighbor)
-  for (const [dx, dy] of offsets) {
+  for (let k = 0; k < offsets.length; k++) {
+    const [dx, dy] = offsets[k]
     const nx = x + dx
     const ny = y + dy
     if (nx >= 0 && nx < width && ny >= 0 && ny < height) {
       const nIdx = (ny * width + nx) * 3
-      errorBuf[nIdx + 0] += errR / 8
-      errorBuf[nIdx + 1] += errG / 8
-      errorBuf[nIdx + 2] += errB / 8
+      errorBuf[nIdx + 0] += errR * weights[k]
+      errorBuf[nIdx + 1] += errG * weights[k]
+      errorBuf[nIdx + 2] += errB * weights[k]
     }
   }
 }
@@ -477,6 +493,15 @@ export function applyYliluoma2Dither(
   return out
 }
 
+/**
+ * The threshold matrix of an ordered mode. With wide pixels the Bayer
+ * matrices become twice as tall as wide; the halftone keeps its square cell.
+ */
+function bayerMatrix(mode: BayerMode, widePixels: boolean): number[][] {
+  const { matrix } = BAYER_MATRICES[mode]
+  return widePixels && mode !== 'halftone4x4' ? tallBayerMatrix(matrix) : matrix
+}
+
 export function applyBayerDither(
   bufCS: Float32Array,
   width: number,
@@ -488,7 +513,9 @@ export function applyBayerDither(
   const { config, mode } = bayerConfig
   const { intensity } = config
   const out = new Uint8ClampedArray(width * height * 4)
-  const { size, matrix } = BAYER_MATRICES[mode]
+  const matrix = bayerMatrix(mode, config.widePixels === true)
+  const rows = matrix.length
+  const cols = matrix[0].length
   const pixelCS = new Float32Array(3)
   const correction = resolveOrderedCorrectionOptions(config)
 
@@ -525,8 +552,8 @@ export function applyBayerDither(
         }
       }
 
-      const bayerVal = matrix[y % size][x % size]
-      const threshold = (bayerVal / (size * size) - 0.5) * amplitude
+      const bayerVal = matrix[y % rows][x % cols]
+      const threshold = (bayerVal / (rows * cols) - 0.5) * amplitude
 
       pixelCS[0] = Math.max(0, Math.min(255, origR + threshold))
       pixelCS[1] = Math.max(0, Math.min(255, origG + threshold))
@@ -669,7 +696,26 @@ export function applyBlueNoiseDither({
 // Ostromoukhov Error Diffusion
 // ============================================================================
 
-import { getOstromoukhovCoefficients } from './ostromoukhov-coefficients'
+import {
+  getOstromoukhovCoefficients,
+  ostromoukhovLevel
+} from './ostromoukhov-coefficients'
+
+/** Which of Ostromoukhov's [right, down-left, down] neighbours is horizontal. */
+const OSTROMOUKHOV_HORIZONTAL = [true, false, false]
+
+let wideOstromoukhovTable: readonly number[][] | undefined
+
+/** Ostromoukhov's coefficients weighed for wide pixels, built on first use. */
+function wideOstromoukhovCoefficients(intensity: number): readonly number[] {
+  wideOstromoukhovTable ??= Array.from({ length: 256 }, (_, level) =>
+    weighHorizontalLess(
+      getOstromoukhovCoefficients(level),
+      OSTROMOUKHOV_HORIZONTAL
+    )
+  )
+  return wideOstromoukhovTable[ostromoukhovLevel(intensity)]
+}
 
 /**
  * Ostromoukhov error diffusion dithering
@@ -688,12 +734,16 @@ export function applyOstromoukhovDither({
   palettes,
   distFn,
   intensity,
-  correction
+  correction,
+  widePixels = false
 }: ErrorDiffusionDitherParams): Uint8ClampedArray {
   const out = new Uint8ClampedArray(width * height * 4)
   const pixelCS = new Float32Array(3)
   const errorBuf = new Float32Array(bufCS) // working copy
   const w3 = width * 3
+  const coefficientsFor = widePixels
+    ? wideOstromoukhovCoefficients
+    : getOstromoukhovCoefficients
 
   let leftToRight = true
 
@@ -742,8 +792,7 @@ export function applyOstromoukhovDither({
       // Get intensity-dependent coefficients
       // Use average luminance for coefficient lookup
       const avgIntensity = (pixelCS[0] + pixelCS[1] + pixelCS[2]) / 3
-      const [rightCoef, downLeftCoef, downCoef] =
-        getOstromoukhovCoefficients(avgIntensity)
+      const [rightCoef, downLeftCoef, downCoef] = coefficientsFor(avgIntensity)
 
       // Distribute error to neighbors (serpentine pattern)
       // Right (or left if going right-to-left)
@@ -797,7 +846,8 @@ export function applyFloydSteinbergDither({
   palettes,
   distFn,
   intensity,
-  correction
+  correction,
+  widePixels = false
 }: ErrorDiffusionDitherParams): Uint8ClampedArray {
   const out = new Uint8ClampedArray(width * height * 4)
   const pixelCS = new Float32Array(3)
@@ -805,7 +855,12 @@ export function applyFloydSteinbergDither({
 
   // Floyd-Steinberg diffusion pattern: right 7/16, down-left 3/16, down 5/16, down-right 1/16
   const offsets = [3, -3 + w3, w3, 3 + w3]
-  const weights = [7 / 16, 3 / 16, 5 / 16, 1 / 16].map((w) => w * intensity)
+  const baseWeights = [7 / 16, 3 / 16, 5 / 16, 1 / 16]
+  const weights = diffusionWeights(
+    baseWeights,
+    [true, false, false, false],
+    widePixels
+  ).map((w) => w * intensity)
 
   const context: FloydSteinbergContext = {
     bufCS,
@@ -947,7 +1002,8 @@ const DITHER_MODES: Record<string, DitherFn> = {
       palettes,
       distFn,
       intensity: config.intensity,
-      correction: resolveDiffusionCorrectionOptions(config)
+      correction: resolveDiffusionCorrectionOptions(config),
+      widePixels: config.widePixels
     }),
 
   bayer2x2: (bufCS, width, height, palettes, config, distFn) =>
@@ -1018,7 +1074,8 @@ const DITHER_MODES: Record<string, DitherFn> = {
       palettes,
       distFn,
       intensity: config.intensity,
-      correction: resolveDiffusionCorrectionOptions(config)
+      correction: resolveDiffusionCorrectionOptions(config),
+      widePixels: config.widePixels
     })
 }
 

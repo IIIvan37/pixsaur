@@ -22,18 +22,25 @@ const cases = DITHER_BENCH_SCREENS.flatMap((screen) =>
 
 // A rendering change fails here on purpose. Look at it with
 // `pnpm bench:dither`, then accept it with `pnpm test -- -u`: the snapshot
-// diff shows how each measure moved. One test per image and screen keeps each
-// well under the CI timeout and names the image that moved.
-describe('dithering bench', () => {
-  it.each(cases)('renders $name as recorded', ({ image, screen }) => {
-    const report = runBenchImage(image, screen).map(
-      ({ algorithm, output, measures }) =>
-        `${algorithm} → ${fingerprint(output)} ` +
-        Object.entries(measures)
-          .map(([name, value]) => `${name}=${value}`)
-          .join(' ')
-    )
+// diff shows how each measure moved. One test per image and screen names the
+// image that moved. A Plus screen picks its palette among 4096 colours: up to
+// 15 s on a mode 1 image, hence a timeout of its own.
+const PLUS_PALETTE_TIMEOUT = 60_000
 
-    expect(report).toMatchSnapshot()
-  })
+describe('dithering bench', () => {
+  it.each(cases)(
+    'renders $name as recorded',
+    { timeout: PLUS_PALETTE_TIMEOUT },
+    ({ image, screen }) => {
+      const report = runBenchImage(image, screen).map(
+        ({ algorithm, output, measures }) =>
+          `${algorithm} → ${fingerprint(output)} ` +
+          Object.entries(measures)
+            .map(([name, value]) => `${name}=${value}`)
+            .join(' ')
+      )
+
+      expect(report).toMatchSnapshot()
+    }
+  )
 })

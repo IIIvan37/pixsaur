@@ -21,9 +21,13 @@ import type { ColorSpace } from '@/libs/pixsaur-color/src/type'
 export const colorSpaceAtom = atom<ColorSpace>('RGB')
 
 /**
- * Dithering configuration
+ * Dithering configuration. A new project dithers with wide pixels (D1);
+ * `ditherImage` applies them in mode 0 only.
  */
-export const ditheringAtom = atom<DitheringConfig>(DEFAULT_DITHERING_CONFIG)
+export const ditheringAtom = atom<DitheringConfig>({
+  ...DEFAULT_DITHERING_CONFIG,
+  widePixels: true
+})
 
 // ============================================================================
 // SETTERS

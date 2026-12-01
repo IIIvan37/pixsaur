@@ -53,6 +53,7 @@ export {
   type CustomDimensions,
   cpcPixelAspect,
   type DimensionPreset,
+  hasWidePixels,
   type PixelMode,
   parseCpcModeKey
 } from './mode-config'

@@ -61,6 +61,24 @@ export function isRasterCompatibleMode(mode: DitheringMode): boolean {
 }
 
 /**
+ * Modes the « Pixels larges » setting changes: the Bayer matrices and the
+ * error diffusions. The others keep their square-pixel rendering.
+ */
+const WIDE_PIXEL_MODES: readonly DitheringMode[] = [
+  'floydSteinberg',
+  'ostromoukhov',
+  'atkinson',
+  'bayer2x2',
+  'bayer4x4',
+  'bayer8x8'
+] as const
+
+/** Whether the « Pixels larges » setting changes this dithering mode. */
+export function isWidePixelMode(mode: DitheringMode | 'none'): boolean {
+  return mode !== 'none' && WIDE_PIXEL_MODES.includes(mode)
+}
+
+/**
  * Check if a dithering mode is implemented for EGX
  */
 export function isEGXCompatibleMode(mode: DitheringMode): boolean {

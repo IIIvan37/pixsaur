@@ -453,7 +453,7 @@ msgstr "Contraste"
 msgid "Convertisseur d'images Amstrad CPC"
 msgstr "Convertisseur d'images Amstrad CPC"
 
-#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:149
+#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:157
 msgid "Correction diffusion (anti-bavure)"
 msgstr "Correction diffusion (anti-bavure)"
 
@@ -461,7 +461,7 @@ msgstr "Correction diffusion (anti-bavure)"
 msgid "Correction non-linéaire de la luminosité (0.1-3.0, 1.0 = neutre)"
 msgstr "Correction non-linéaire de la luminosité (0.1-3.0, 1.0 = neutre)"
 
-#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:165
+#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:169
 msgid "Correction ordonnée (amplitude adaptative + skip exact)"
 msgstr "Correction ordonnée (amplitude adaptative + skip exact)"
 
@@ -606,7 +606,7 @@ msgstr "Optimisé Tramage"
 #~ msgid "Dithering Error Propagation"
 #~ msgstr "Dithering Error Propagation"
 
-#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:105
+#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:117
 msgid "Dithering final"
 msgstr "Dithering final"
 
@@ -995,7 +995,7 @@ msgstr "Installer la mise à jour"
 msgid "Instances"
 msgstr "Instances"
 
-#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:129
+#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:141
 msgid "Intensité"
 msgstr "Intensité"
 
@@ -1486,6 +1486,10 @@ msgstr "Pixel"
 #: src/components/settings-panel/sections/hardware-settings/hardware-settings-view.tsx:153
 msgid "Pixel Mode"
 msgstr "Mode pixel"
+
+#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:181
+msgid "Pixels larges"
+msgstr "Pixels larges"
 
 #: src/app/components/tileset-workshop/tileset-grid-panel.tsx:59
 msgid "Planche"

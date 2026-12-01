@@ -11,7 +11,7 @@ import {
   nearestColours
 } from './metrics'
 
-/** A target screen: its size and the palette every bench image is mapped to. */
+/** A target screen: its size and how it picks the palette of an image. */
 export interface BenchScreen {
   name: string
   width: number
@@ -19,9 +19,12 @@ export interface BenchScreen {
   /** Display size of one pixel, to show it at the screen's aspect. */
   scaleX: number
   scaleY: number
-  palette: Vector[]
+  /** The palette the image is mapped to, chosen from the image. */
+  paletteFor: (data: Uint8ClampedArray) => Vector[]
   /** Squared redmean distance above which two neighbours are far apart. */
   farApart: number
+  /** Pixels twice as wide as tall, dithered as such. */
+  widePixels: boolean
 }
 
 type Algorithm = DitheringConfig['mode']
@@ -63,7 +66,8 @@ export function runBenchImage(
   image: BenchImage,
   screen: BenchScreen
 ): BenchRun[] {
-  const { width, height, palette, farApart } = screen
+  const { width, height, farApart } = screen
+  const palette = screen.paletteFor(image.data)
   const nearest = nearestColours(image.data, palette)
   return ALGORITHMS.map((algorithm) => {
     const output = mapAndDither(
@@ -71,7 +75,11 @@ export function runBenchImage(
       width,
       height,
       palette,
-      { ...DEFAULT_DITHERING_CONFIG, mode: algorithm },
+      {
+        ...DEFAULT_DITHERING_CONFIG,
+        mode: algorithm,
+        widePixels: screen.widePixels
+      },
       'RGB'
     )
     return {

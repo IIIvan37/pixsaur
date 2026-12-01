@@ -84,27 +84,30 @@ describe('renderingPathCapabilities', () => {
       editor: true,
       indexBuffer: true,
       displayPalette: true,
-      distinctMappingForcesNoDither: true
+      distinctMappingForcesNoDither: true,
+      widePixels: true
     })
   })
 
-  it('denies the raster path a 16-slot palette and the distinct-mapping rule', () => {
+  it('denies the raster path a 16-slot palette, the distinct-mapping rule and wide pixels', () => {
     expect(renderingPathCapabilities('raster')).toEqual({
       manualEdits: true,
       editor: true,
       indexBuffer: true,
       displayPalette: false,
-      distinctMappingForcesNoDither: false
+      distinctMappingForcesNoDither: false,
+      widePixels: false
     })
   })
 
-  it('denies the EGX path only the distinct-mapping rule', () => {
+  it('denies the EGX path the distinct-mapping rule and wide pixels', () => {
     expect(renderingPathCapabilities('egx')).toEqual({
       manualEdits: true,
       editor: true,
       indexBuffer: true,
       displayPalette: true,
-      distinctMappingForcesNoDither: false
+      distinctMappingForcesNoDither: false,
+      widePixels: false
     })
   })
 
@@ -114,7 +117,8 @@ describe('renderingPathCapabilities', () => {
       editor: false,
       indexBuffer: false,
       displayPalette: false,
-      distinctMappingForcesNoDither: false
+      distinctMappingForcesNoDither: false,
+      widePixels: false
     })
   })
 })
