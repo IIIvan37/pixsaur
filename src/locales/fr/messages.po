@@ -231,7 +231,7 @@ msgstr "Aucune image traitée"
 msgid "Aucune tuile entière n'entre dans la grille déclarée."
 msgstr "Aucune tuile entière n'entre dans la grille déclarée."
 
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:153
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:154
 msgid "Aucune tuile ne perd de couleur."
 msgstr "Aucune tuile ne perd de couleur."
 
@@ -720,7 +720,7 @@ msgstr "Encre précédente"
 msgid "Encre suivante"
 msgstr "Encre suivante"
 
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:140
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:141
 msgid "Enregistrer le PNG"
 msgstr "Enregistrer le PNG"
 
@@ -770,7 +770,7 @@ msgstr "Exporter"
 msgid "Exporter le projet"
 msgstr "Exporter le projet"
 
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:143
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:144
 msgid "Exporter pour Tiled"
 msgstr "Exporter pour Tiled"
 
@@ -1011,21 +1011,25 @@ msgstr "L'application a rencontré un problème. Vous pouvez réessayer ; si le 
 msgid "L'image porte trop de couleurs : elle semble filtrée ou compressée. L'extraction exacte des tuiles peut échouer."
 msgstr "L'image porte trop de couleurs : elle semble filtrée ou compressée. L'extraction exacte des tuiles peut échouer."
 
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:134
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:135
 msgid "La map garde plus de tuiles que son budget."
 msgstr "La map garde plus de tuiles que son budget."
 
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:31
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:32
 msgid "La palette gelée dépasse ce que le mode peut tenir."
 msgstr "La palette gelée dépasse ce que le mode peut tenir."
 
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:32
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:33
 msgid "La palette gelée ne commence pas par le pen de transparence."
 msgstr "La palette gelée ne commence pas par le pen de transparence."
 
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:30
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:31
 msgid "La réservation ne laisse aucun pen au tileset."
 msgstr "La réservation ne laisse aucun pen au tileset."
+
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:30
+msgid "La tuile de destination doit mesurer au moins un pixel de côté."
+msgstr "La tuile de destination doit mesurer au moins un pixel de côté."
 
 #: src/components/export-panel/export-config-dialog.tsx:199
 msgid "Label de la palette"
@@ -1444,8 +1448,8 @@ msgstr "Pen"
 
 #: src/app/components/tileset-workshop/tileset-info-bar.tsx:49
 #: src/app/components/tileset-workshop/tileset-info-bar.tsx:51
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:118
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:120
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:119
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:121
 msgid "Pens"
 msgstr "Pens"
 
@@ -1487,7 +1491,7 @@ msgstr "Mode pixel"
 msgid "Planche"
 msgstr "Planche"
 
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:106
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:107
 msgid "Planche convertie"
 msgstr "Planche convertie"
 
@@ -1732,8 +1736,8 @@ msgstr "Resize"
 msgid "Résolution horizontale doublée (Mode 0 uniquement). Utilise 2 images alternées à 50Hz."
 msgstr "Résolution horizontale doublée (Mode 0 uniquement). Utilise 2 images alternées à 50Hz."
 
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:82
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:96
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:83
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:97
 msgid "Résultat"
 msgstr "Résultat"
 
@@ -1904,7 +1908,7 @@ msgstr "Trous aplatis sur le fond"
 
 #: src/app/components/tileset-workshop/tileset-edit-panel.tsx:93
 #: src/app/components/tileset-workshop/tileset-map-view.tsx:161
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:164
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:165
 #: src/app/components/tileset-workshop/tileset-settings-dock.tsx:35
 msgid "Tuile"
 msgstr "Tuile"
@@ -1917,12 +1921,12 @@ msgstr "Tuile de destination"
 msgid "Tuile vide automatique"
 msgstr "Tuile vide automatique"
 
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:125
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:127
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:126
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:128
 msgid "Tuiles de la map"
 msgstr "Tuiles de la map"
 
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:149
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:150
 msgid "Tuiles les plus malmenées par la palette"
 msgstr "Tuiles les plus malmenées par la palette"
 
@@ -1932,8 +1936,8 @@ msgstr "tuiles uniques"
 
 #: src/app/components/tileset-workshop/tileset-info-bar.tsx:35
 #: src/app/components/tileset-workshop/tileset-info-bar.tsx:41
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:112
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:114
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:113
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:115
 msgid "Tuiles uniques"
 msgstr "Tuiles uniques"
 
@@ -1941,7 +1945,7 @@ msgstr "Tuiles uniques"
 msgid "Un pen dépensé pour les trous"
 msgstr "Un pen dépensé pour les trous"
 
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:33
+#: src/app/components/tileset-workshop/tileset-result-panel.tsx:34
 msgid "Un pen épinglé n'a pas de place dans ce mode."
 msgstr "Un pen épinglé n'a pas de place dans ce mode."
 

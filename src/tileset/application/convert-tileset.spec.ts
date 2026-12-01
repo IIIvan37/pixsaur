@@ -290,6 +290,24 @@ describe('convertTileset', () => {
     expect(result.ok && result.tileset.palette.length).toBe(12)
   })
 
+  it('refuses a destination tile of no width', () => {
+    const result = convertTileset({
+      ...input,
+      target: { tileWidth: 0, tileHeight: 8 }
+    })
+
+    expect(result.ok === false && result.error).toBe('empty-target')
+  })
+
+  it('refuses a destination tile of no height', () => {
+    const result = convertTileset({
+      ...input,
+      target: { tileWidth: 4, tileHeight: 0 }
+    })
+
+    expect(result.ok === false && result.error).toBe('empty-target')
+  })
+
   it('refuses a reservation that leaves the tileset no pen at all', () => {
     const result = convertTileset({ ...input, mode: 1, reservedPens: 4 })
 

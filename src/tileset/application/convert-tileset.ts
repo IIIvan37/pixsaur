@@ -180,6 +180,7 @@ export type ConvertTilesetResult =
       ok: false
       error:
         | 'grid-mismatch'
+        | 'empty-target'
         | 'no-pens-left'
         | 'palette-too-wide'
         | 'palette-missing-hole'
@@ -201,6 +202,13 @@ export function convertTileset(
 
   const pinned = checkLockedPens(input)
   if (pinned) return pinned
+
+  // A target size can read 0 (emptied field, saved project) or NaN: the
+  // negated test rejects both, and runs before the sheet is sliced.
+  const { tileWidth, tileHeight } = input.target
+  if (!(tileWidth >= 1 && tileHeight >= 1)) {
+    return { ok: false, error: 'empty-target' }
+  }
 
   const sliced = sliceSheet(input.sheet, input.source)
   if (!sliced) return { ok: false, error: 'grid-mismatch' }
