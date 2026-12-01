@@ -52,8 +52,11 @@
 - **D1 validée** par l'utilisateur dans l'app (facteur 0,5 et matrice
   Bayer gardés) ; `code-review` faite, corrections appliquées, suites notées
   dans la section D1.
-- **Prochaine action** : `simplify`, commits (D1, puis filtre et banc), PR de
-  D1 (base `main`).
+- **PR #355 ouverte** (D1, puis filtre et banc), après `code-review` et
+  `simplify`.
+- **Prochaine action** : après le merge de #355, garder `widePixels` quand le
+  raster remplace la config de tramage (D-Q6, voir les suites de D1) ; puis
+  D1b.
 
 ## Constat de départ
 
