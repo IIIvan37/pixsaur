@@ -4,7 +4,7 @@ import {
 } from '../../quant/quantize'
 import type { Vector } from '../../type'
 import { mapAndDither } from '../map-and-dither'
-import { type BenchImage, benchImages } from './fixtures'
+import type { BenchImage } from './fixtures'
 import {
   countDitheredPixels,
   countIsolatedPixels,
@@ -58,35 +58,32 @@ export interface BenchRun {
   measures: BenchMeasures
 }
 
-/** Every bench image, on every screen, through every algorithm, with the app's default settings. */
-export function runDitherBench(screens: BenchScreen[]): BenchRun[] {
-  const runs: BenchRun[] = []
-  for (const screen of screens) {
-    const { width, height, palette, farApart } = screen
-    for (const image of benchImages(width, height)) {
-      const nearest = nearestColours(image.data, palette)
-      for (const algorithm of ALGORITHMS) {
-        const output = mapAndDither(
-          image.data,
-          width,
-          height,
-          palette,
-          { ...DEFAULT_DITHERING_CONFIG, mode: algorithm },
-          'RGB'
-        )
-        runs.push({
-          image,
-          screen,
-          algorithm,
-          output,
-          measures: {
-            dithered: countDitheredPixels(nearest, output),
-            ditheredOnEdges: countDitheredPixels(nearest, output, image.edges),
-            isolated: countIsolatedPixels(output, width, height, farApart)
-          }
-        })
+/** One bench image on one screen, through every algorithm, with the app's default settings. */
+export function runBenchImage(
+  image: BenchImage,
+  screen: BenchScreen
+): BenchRun[] {
+  const { width, height, palette, farApart } = screen
+  const nearest = nearestColours(image.data, palette)
+  return ALGORITHMS.map((algorithm) => {
+    const output = mapAndDither(
+      image.data,
+      width,
+      height,
+      palette,
+      { ...DEFAULT_DITHERING_CONFIG, mode: algorithm },
+      'RGB'
+    )
+    return {
+      image,
+      screen,
+      algorithm,
+      output,
+      measures: {
+        dithered: countDitheredPixels(nearest, output),
+        ditheredOnEdges: countDitheredPixels(nearest, output, image.edges),
+        isolated: countIsolatedPixels(output, width, height, farApart)
       }
     }
-  }
-  return runs
+  })
 }

@@ -11,6 +11,7 @@ import { join, resolve } from 'node:path'
 import { crc32, deflateSync } from 'node:zlib'
 import { runnerImport } from 'vite'
 import type * as Screens from '../src/domain/cpc/dither-bench-screens'
+import type * as Fixtures from '../src/libs/pixsaur-color/src/map/bench/fixtures'
 import type * as Bench from '../src/libs/pixsaur-color/src/map/bench/run-bench'
 
 // Through Vite, not a plain import: the logger reads `import.meta.env`.
@@ -24,6 +25,9 @@ const load = async <T>(path: string) =>
   ).module
 const bench = await load<typeof Bench>(
   '/src/libs/pixsaur-color/src/map/bench/run-bench.ts'
+)
+const { benchImages } = await load<typeof Fixtures>(
+  '/src/libs/pixsaur-color/src/map/bench/fixtures.ts'
 )
 const { DITHER_BENCH_SCREENS } = await load<typeof Screens>(
   '/src/domain/cpc/dither-bench-screens.ts'
@@ -88,7 +92,12 @@ function render(label: string): void {
   mkdirSync(dir, { recursive: true })
   const entries: Entry[] = []
   const sources = new Set<string>()
-  for (const run of bench.runDitherBench(DITHER_BENCH_SCREENS)) {
+  const runs = DITHER_BENCH_SCREENS.flatMap((screen) =>
+    benchImages(screen.width, screen.height).flatMap((image) =>
+      bench.runBenchImage(image, screen)
+    )
+  )
+  for (const run of runs) {
     const { image, screen, algorithm } = run
     const prefix = `${image.name}-${fileName(screen.name)}`
     const key = `${prefix}-${algorithm}`
