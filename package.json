@@ -11,6 +11,7 @@
     "test": "vitest",
     "test:coverage": "vitest --coverage",
     "test:mutation": "stryker run",
+    "bench:dither": "tsx scripts/dither-bench.ts",
     "dev": "vite",
     "dev:netlify": "netlify dev",
     "build": "tsc -b && vite build",

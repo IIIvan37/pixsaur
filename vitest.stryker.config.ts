@@ -1,5 +1,5 @@
 import path from 'node:path'
-import { defineConfig } from 'vitest/config'
+import { configDefaults, defineConfig } from 'vitest/config'
 
 // Dedicated Vitest config for Stryker mutation runs. Stryker's dry-run executes
 // the WHOLE suite, which would pull in WASM/GPU specs (e.g. export-sna imports
@@ -18,7 +18,10 @@ export default defineConfig({
       'src/libs/pixsaur-color/**/*.spec.ts',
       'src/domain/cpc/**/*.spec.ts',
       'src/preview/application/**/*.spec.ts'
-    ]
+    ],
+    // The dithering bench renders 132 images: a snapshot of the whole
+    // pipeline, too slow under instrumentation and pinning no single mutant.
+    exclude: [...configDefaults.exclude, 'src/domain/cpc/dither-bench.spec.ts']
   },
   resolve: {
     alias: {

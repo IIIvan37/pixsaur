@@ -7,13 +7,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 > the baseline — see `docs/refactor/ADR-001-file-layout.md` and the layering rules
 > below. History is archived in `docs/refactor/STATUS.md`.
 
-> **🧩 Feature under construction — Tileset map & Tiled export.** The Tileset
-> workshop (T1→T9, `docs/features/PLAN-tileset-workshop.md`) is merged. Its
-> follow-up reads a map image, extracts its tileset and exports both to Tiled;
-> the canonical plan is `docs/features/PLAN-tileset-map.md` (slices M1→M6) —
-> read both before touching `src/tileset/`. Build outside-in with the
-> `new-feature-hexa` skill, pure core under `tdd-cycle`, and close every slice
-> with `quality-gate`.
+> **🧩 Feature under construction — Graphist-like dithering.** Edge-aware,
+> mode-0-aware and contrast-gated dithering on the standard `mapAndDither`
+> path; the canonical plan is `docs/features/PLAN-dithering-craft.md` (slices
+> D0→D3, one PR each) — read it before touching
+> `src/libs/pixsaur-color/src/map/` or the dithering settings. Build
+> outside-in with the `new-feature-hexa` skill, pure core under `tdd-cycle`,
+> and close every slice with `quality-gate`.
 
 ## Project
 
