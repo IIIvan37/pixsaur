@@ -23,7 +23,10 @@
   mesures : pixels tramés, tramés sur contour, isolés. `pnpm bench:dither
   <label>` écrit les rendus dans `.bench/dither/<label>/` et une page qui
   compare tous les labels (`.bench/dither/index.html`). Le label `main` sert
-  de référence avant D1. Prochaine action : D1.
+  de référence avant D1.
+- **Prochaine action** : demander s'il faut passer `code-review` puis
+  `simplify` et ouvrir la PR de D0 (D-Q9). Oui → revue, push, PR. Non →
+  D1 sur la même branche.
 
 ## Constat de départ
 
