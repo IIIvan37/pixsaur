@@ -159,11 +159,15 @@ export const OSTROMOUKHOV_COEFFICIENTS: [number, number, number, number][] = [
  * Get the diffusion coefficients for a given intensity level (0-255)
  * Returns normalized coefficients [right, down-left, down]
  */
+/** The table level (0-255) an intensity looks its coefficients up at. */
+export function ostromoukhovLevel(intensity: number): number {
+  return Math.max(0, Math.min(255, Math.round(intensity)))
+}
+
 export function getOstromoukhovCoefficients(
   intensity: number
 ): [number, number, number] {
-  const idx = Math.max(0, Math.min(255, Math.round(intensity)))
-  const coeff = OSTROMOUKHOV_COEFFICIENTS[idx]
+  const coeff = OSTROMOUKHOV_COEFFICIENTS[ostromoukhovLevel(intensity)]
   // Fallback to Floyd-Steinberg-like distribution if coefficient is missing
   if (!coeff) {
     return [7 / 16, 3 / 16, 5 / 16]

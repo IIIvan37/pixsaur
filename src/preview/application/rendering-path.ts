@@ -49,6 +49,8 @@ export type RenderingPathCapabilities = {
    * one-color-per-ink mapping.
    */
   readonly distinctMappingForcesNoDither: boolean
+  /** The path dithers mode-0 pixels as twice as wide as tall (D1). */
+  readonly widePixels: boolean
 }
 
 /**
@@ -65,7 +67,8 @@ export const RENDERING_PATH_CAPABILITIES: Record<
     editor: true,
     indexBuffer: true,
     displayPalette: true,
-    distinctMappingForcesNoDither: true
+    distinctMappingForcesNoDither: true,
+    widePixels: true
   },
   /**
    * Per-scanline palette changes on top of the standard pipeline.
@@ -74,25 +77,29 @@ export const RENDERING_PATH_CAPABILITIES: Record<
    * changes from line to line.
    * `distinctMappingForcesNoDither: false` — the raster buffer dithers from the
    * raw dithering config with per-line palettes.
+   * `widePixels: false` — the raster buffer dithers on its own path (D-Q1).
    */
   raster: {
     manualEdits: true,
     editor: true,
     indexBuffer: true,
     displayPalette: false,
-    distinctMappingForcesNoDither: false
+    distinctMappingForcesNoDither: false,
+    widePixels: false
   },
   /**
    * Line-by-line mode alternation. Carries its own palette and its own
    * quantizer, and applies manual edits like the standard path.
    * `distinctMappingForcesNoDither: false` — EGX reads the raw dithering atom.
+   * `widePixels: false` — EGX has its own ditherer (D-Q1).
    */
   egx: {
     manualEdits: true,
     editor: true,
     indexBuffer: true,
     displayPalette: true,
-    distinctMappingForcesNoDither: false
+    distinctMappingForcesNoDither: false,
+    widePixels: false
   },
   /**
    * Dual-image interlacing. The odd one out: it produces **two** index buffers
@@ -104,13 +111,15 @@ export const RENDERING_PATH_CAPABILITIES: Record<
    * `displayPalette: false` — the color-palette panel has no dual-palette view.
    * `distinctMappingForcesNoDither: false` — Mode R reads the raw dithering
    * atom into its own `ModeRConfig`.
+   * `widePixels: false` — Mode R has its own ditherer (D-Q1).
    */
   'mode-r': {
     manualEdits: false,
     editor: false,
     indexBuffer: false,
     displayPalette: false,
-    distinctMappingForcesNoDither: false
+    distinctMappingForcesNoDither: false,
+    widePixels: false
   }
 }
 

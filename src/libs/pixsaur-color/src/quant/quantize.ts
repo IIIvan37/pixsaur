@@ -33,6 +33,12 @@ export type DitheringConfig = {
   intensity: number // de 0 (off) à 1 (plein)
   useDiffusionCorrection?: boolean
   useOrderedCorrection?: boolean
+  /**
+   * Pixels twice as wide as tall (2:1). Ordered matrices become twice as tall
+   * as wide, and error diffusion weighs horizontal neighbours less. Absent
+   * means square pixels.
+   */
+  widePixels?: boolean
 }
 
 /** The dithering a new project starts with. */

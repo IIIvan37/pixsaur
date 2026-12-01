@@ -156,3 +156,13 @@ export function cpcPixelAspect(mode: PixelMode): { x: number; y: number } {
   const { scaleX, scaleY } = CPC_MODE_CONFIG[`${mode}` as CpcModeKey]
   return { x: scaleX, y: scaleY }
 }
+
+/**
+ * A pixel wider than tall: mode 0. Wide-pixel dithering applies only there.
+ */
+export function hasWidePixels(mode: {
+  scaleX: number
+  scaleY: number
+}): boolean {
+  return mode.scaleX > mode.scaleY
+}

@@ -1,0 +1,93 @@
+import { screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { createStore } from 'jotai'
+import {
+  ditheringAtom,
+  egxEnabledAtom,
+  modeREnabledAtom,
+  pixelModeAtom,
+  setDitheringAtom
+} from '@/app/store/config/config'
+import { rasterChangesAtom, rasterEnabledAtom } from '@/app/store/raster/raster'
+import type { DitheringConfig } from '@/libs/pixsaur-color/src'
+import { renderWithProviders } from '@/test-utils'
+import { DitheringControls } from './dithering-controls'
+
+const WIDE_PIXELS = { name: /pixels larges/i }
+
+function seedStore(pixelMode: 0 | 1 | 2, dithering?: Partial<DitheringConfig>) {
+  const store = createStore()
+  store.set(pixelModeAtom, pixelMode)
+  if (dithering) store.set(setDitheringAtom, dithering)
+  return store
+}
+
+function renderControls(store: ReturnType<typeof createStore>) {
+  renderWithProviders(<DitheringControls />, { store })
+  return store
+}
+
+describe('DitheringControls — wide pixels', () => {
+  // EGX and Mode R flags persist in localStorage.
+  afterEach(() => localStorage.clear())
+
+  it('offers the switch in mode 0', () => {
+    renderControls(seedStore(0))
+
+    expect(screen.getByRole('switch', WIDE_PIXELS)).toBeInTheDocument()
+  })
+
+  it('hides the switch in mode 1', () => {
+    renderControls(seedStore(1))
+
+    expect(screen.queryByRole('switch', WIDE_PIXELS)).not.toBeInTheDocument()
+  })
+
+  it('hides the switch for a dithering it does not change', () => {
+    renderControls(seedStore(0, { mode: 'blueNoise' }))
+
+    expect(screen.queryByRole('switch', WIDE_PIXELS)).not.toBeInTheDocument()
+  })
+
+  it.each([
+    ['EGX', egxEnabledAtom],
+    ['Mode R', modeREnabledAtom]
+  ])('hides the switch with %s on', (_, featureAtom) => {
+    const store = seedStore(0)
+    store.set(featureAtom, true)
+
+    renderControls(store)
+
+    expect(screen.queryByRole('switch', WIDE_PIXELS)).not.toBeInTheDocument()
+  })
+
+  it('hides the switch once rasters carry a change', () => {
+    const store = seedStore(0)
+    store.set(rasterEnabledAtom, true)
+    store.set(rasterChangesAtom, [
+      { id: 'r1', line: 10, inkIndex: 0, color: [255, 0, 0] }
+    ])
+
+    renderControls(store)
+
+    expect(screen.queryByRole('switch', WIDE_PIXELS)).not.toBeInTheDocument()
+  })
+
+  // An empty raster list renders on the standard path, wide pixels included.
+  it('keeps the switch while rasters carry no change', () => {
+    const store = seedStore(0)
+    store.set(rasterEnabledAtom, true)
+
+    renderControls(store)
+
+    expect(screen.getByRole('switch', WIDE_PIXELS)).toBeInTheDocument()
+  })
+
+  it('turns wide pixels off', async () => {
+    const store = renderControls(seedStore(0))
+
+    await userEvent.click(screen.getByRole('switch', WIDE_PIXELS))
+
+    expect(store.get(ditheringAtom).widePixels).toBe(false)
+  })
+})
