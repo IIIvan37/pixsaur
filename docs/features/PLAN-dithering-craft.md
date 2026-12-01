@@ -27,9 +27,12 @@
   <label>` écrit les rendus dans `.bench/dither/<label>/` et une page qui
   compare tous les labels (`.bench/dither/index.html`). Le label `main` sert
   de référence avant D1.
-- **Prochaine action** : demander s'il faut passer `code-review` puis
-  `simplify` et ouvrir la PR de D0 (D-Q9). Oui → revue, push, PR. Non →
-  D1 sur la même branche.
+- **Revue de D0 close** le 2026-12-01 (`code-review` puis `simplify`) :
+  contour marqué des deux côtés, faits CPC passés en paramètres, disque en
+  image propre, photos locales sorties de D0. PR #354 ouverte.
+- **Prochaine action** : après le merge de #354, créer la branche de D1
+  depuis `main`, puis lancer `pnpm bench:dither main` pour la référence avant
+  D1.
 
 ## Constat de départ
 
