@@ -76,6 +76,7 @@
       "!**/.pnpm-store",
       "!**/reports",
       "!**/.stryker-tmp",
+      "!**/.bench",
       "!**/src-tauri/target",
       "!**/src-tauri/gen"
     ],
