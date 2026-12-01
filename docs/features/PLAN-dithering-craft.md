@@ -16,7 +16,14 @@
 
 - **Branche** : `feat/dithering-craft`, créée depuis `main` après le merge de
   la PR #353.
-- **Cadrage clos** le 2026-12-01 (D-Q1 à D-Q9). Prochaine action : D0.
+- **Cadrage clos** le 2026-12-01 (D-Q1 à D-Q9).
+- **D0 livrée** le 2026-12-01 : le banc vit dans
+  `src/libs/pixsaur-color/src/map/bench/`. `dither-bench.spec.ts` fige, pour
+  5 images × 2 modes × 11 algorithmes, une empreinte du rendu et trois
+  mesures : pixels tramés, tramés sur contour, isolés. `pnpm bench:dither
+  <label>` écrit les rendus dans `.bench/dither/<label>/` et une page qui
+  compare tous les labels (`.bench/dither/index.html`). Le label `main` sert
+  de référence avant D1. Prochaine action : D1.
 
 ## Constat de départ
 
