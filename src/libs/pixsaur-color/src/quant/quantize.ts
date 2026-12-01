@@ -35,6 +35,14 @@ export type DitheringConfig = {
   useOrderedCorrection?: boolean
 }
 
+/** The dithering a new project starts with. */
+export const DEFAULT_DITHERING_CONFIG: DitheringConfig = {
+  mode: 'floydSteinberg',
+  intensity: 0.5,
+  useDiffusionCorrection: true,
+  useOrderedCorrection: true
+}
+
 // Re-export PaletteStrategy type from palette-strategies-v2 for external use
 export type PaletteStrategy = PaletteStrategyName
 

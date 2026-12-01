@@ -5,7 +5,10 @@
  */
 
 import { atom } from 'jotai'
-import type { DitheringConfig } from '@/libs/pixsaur-color/src'
+import {
+  DEFAULT_DITHERING_CONFIG,
+  type DitheringConfig
+} from '@/libs/pixsaur-color/src'
 import type { ColorSpace } from '@/libs/pixsaur-color/src/type'
 
 // ============================================================================
@@ -20,12 +23,7 @@ export const colorSpaceAtom = atom<ColorSpace>('RGB')
 /**
  * Dithering configuration
  */
-export const ditheringAtom = atom<DitheringConfig>({
-  mode: 'floydSteinberg',
-  intensity: 0.5,
-  useDiffusionCorrection: true,
-  useOrderedCorrection: true
-})
+export const ditheringAtom = atom<DitheringConfig>(DEFAULT_DITHERING_CONFIG)
 
 // ============================================================================
 // SETTERS
