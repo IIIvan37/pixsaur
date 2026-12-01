@@ -1,6 +1,6 @@
 # PLAN — Un tramage de graphiste
 
-**Date** : 2026-12-01 · **Statut** : cadrage clos, D0 à D3 à livrer · **Branche** : `feat/dithering-craft`
+**Date** : 2026-12-01 · **Statut** : cadrage clos, D0 livrée, D1 à D3 à livrer · **Branches** : une par tranche, `feat/dithering-d<n>`
 
 > Le tramage actuel applique la même règle partout : même matrice, même
 > diffusion, que le pixel soit dans un aplat ou sur un contour, en mode 0 ou en
@@ -14,27 +14,46 @@
 
 ## Où on en est
 
-- **Branche** : `feat/dithering-d1`, créée depuis `main` après le merge de
-  la PR #354 (D0).
-- **Cadrage clos** le 2026-12-01 (D-Q1 à D-Q9).
-- **D0 livrée** le 2026-12-01 : le banc générique vit dans
-  `src/libs/pixsaur-color/src/map/bench/`. Les faits CPC (tailles d'écran,
-  palettes, seuil « loin ») lui arrivent en paramètres depuis
-  `src/domain/cpc/dither-bench-screens.ts`. `src/domain/cpc/dither-bench.spec.ts`
-  fige, pour 6 images × 2 modes × 11 algorithmes, une empreinte du rendu et
-  trois mesures : pixels tramés, tramés sur contour (des deux côtés du
-  contour), isolés, en un test par image et par écran. La spec est exclue de
-  la passe Stryker (trop lente sous instrumentation). `pnpm bench:dither
-  <label>` écrit les rendus dans `.bench/dither/<label>/` et une page qui
-  compare tous les labels (`.bench/dither/index.html`). Le label `main` sert
-  de référence avant D1.
-- **Revue de D0 close** le 2026-12-01 (`code-review` puis `simplify`) :
-  contour marqué des deux côtés, faits CPC passés en paramètres, disque en
-  image propre, photos locales sorties de D0. PR #354 mergée le 2026-12-01.
-- **Référence du banc** : `.bench/dither/main/`, générée sur le code de D0.
-- **Rapports de session** : `docs/features/sessions/` (hors git).
-- **Prochaine action** : D1 (ratio 2:1 en mode 0) sur `feat/dithering-d1`,
-  outside-in avec `new-feature-hexa`.
+- **Cadrage clos** le 2026-12-01 (D-Q1 à D-Q9) ; D-Q10 à D-Q12 ajoutées au
+  premier jugement de D1, le même jour.
+- **D0 livrée** par la PR #354 : banc générique dans
+  `src/libs/pixsaur-color/src/map/bench/`, faits CPC dans
+  `src/domain/cpc/dither-bench-screens.ts`, spec
+  `src/domain/cpc/dither-bench.spec.ts` (une empreinte et trois mesures par
+  image, écran et algorithme ; exclue de Stryker). `pnpm bench:dither <label>`
+  écrit `.bench/dither/<label>/` et la page `.bench/dither/index.html`.
+- **D1 codée**, sur la branche `feat/dithering-d1`, pas encore commitée :
+  `widePixels` dans `DitheringConfig` (actif par défaut, inactif pour une
+  session ancienne), transmis par `ditherImage` en mode 0 seulement
+  (`hasWidePixels`). Cœur : `src/libs/pixsaur-color/src/map/wide-pixels.ts`
+  — Bayer n × 2n, poids horizontaux × 0,5 renormalisés (Floyd-Steinberg,
+  Atkinson, Ostromoukhov). Raster forcé à `false` ; interrupteur « Pixels
+  larges » caché en raster, EGX et Mode R. D1 ne dépend pas du matériel.
+- **Banc revu avec D1** (même branche, commit à part prévu) :
+  - sources passées par `denoiseBilateral`
+    (`src/libs/pixsaur-color/src/filter/bilateral.ts`, 5 × 5, σ spatial 1,
+    σ couleur 25, 5 tests) — D-Q10 ;
+  - quatre écrans, classique et Plus en modes 0 et 1 (D-Q11) ;
+    `BenchScreen.paletteFor` choisit la palette de chaque image comme
+    l'application (`createQuantizer`, `euclidean`, `exhaustive-contrast`) ;
+  - seuil « loin » unique (`4 × 128²`) : `isolated` vaut 0 sur le Plus ;
+  - délai de 60 s pour la spec (un test Plus mode 1 prend jusqu'à 15 s).
+- **Rendus** : `.bench/dither/main/` (code D1 avec `widePixels: false`,
+  vérifié identique à `main`) et `.bench/dither/d1/`, sur le banc revu.
+  Classique mode 0, pixels isolés `main` → `d1` : Bayer 4×4 838 → 252,
+  Floyd-Steinberg 11 694 → 6 566.
+- **Limites connues du rendu** (hors D1) : gris au milieu du dégradé bleu du
+  classique (palette, D4) ; fond du disque cyan et rose en classique mode 1
+  (stratégie `exhaustive-contrast`).
+- **Jugement au banc jugé difficile** par l'utilisateur (images
+  synthétiques). Jugement proposé dans l'app : `pnpm dev`, une vraie photo en
+  mode 0, Bayer 4×4 puis Floyd-Steinberg, interrupteur « Pixels larges »
+  actif puis inactif, en classique puis en Plus.
+- **D1 validée** par l'utilisateur dans l'app (facteur 0,5 et matrice
+  Bayer gardés) ; `code-review` faite, corrections appliquées, suites notées
+  dans la section D1.
+- **Prochaine action** : `simplify`, commits (D1, puis filtre et banc), PR de
+  D1 (base `main`).
 
 ## Constat de départ
 
@@ -104,6 +123,23 @@ Relevé du 2026-12-01 sur `main` (`5afa10a`).
   la vise ; on n'attend pas le merge pour avancer. Après le merge (squash)
   d'une PR, rebaser la suivante sur `main` avec `git rebase --onto main
   <ancienne base>` et changer la base de sa PR.
+- **D-Q10 — Débruitage bilatéral juste avant la quantification.** Décidé le
+  2026-12-01 au jugement de D1 : un graphiste débruite la source avant de
+  choisir ses couleurs, sinon le tramage amplifie le grain. Un filtre
+  bilatéral pur dans `pixsaur-color`, sur le CPU, appliqué à la résolution
+  CPC après le resize. Il lisse le grain et garde les contours ; un médian
+  effacerait les traits d'un pixel. Le réglage `median` existant (avant le
+  crop) ne bouge pas. Le banc passe ses sources par ce filtre dès D1 ;
+  l'étape de l'application est la tranche D1b.
+- **D-Q11 — Chaque tranche vaut pour le CPC et le Plus.** Le banc a quatre
+  écrans (classique et Plus, modes 0 et 1) et choisit la palette de chaque
+  image comme l'application. Une palette fixe ne dit rien du Plus, qui
+  choisit 16 couleurs parmi 4 096 selon l'image.
+- **D-Q12 — Garder la teinte.** Décidé le 2026-12-01 au jugement de D1 : sur
+  le classique, le milieu d'un dégradé bleu tombe sur le gris, plus proche
+  pour toute distance (le classique n'a pas de bleu moyen désaturé). Un
+  graphiste tramerait deux bleus. Le tramage d'une couleur saturée évite les
+  couleurs neutres. Tranche D4, après D1b.
 
 
 ## Tranches
@@ -125,12 +161,45 @@ Relevé du 2026-12-01 sur `main` (`5afa10a`).
 ### D1 — Ratio 2:1 en mode 0
 
 - Le ratio de pixel entre dans `DitheringConfig`, derrière l'interrupteur
-  « Pixels larges » (D-Q6).
+  « Pixels larges » (D-Q6). Livré sous la forme d'un booléen `widePixels` :
+  le ratio 2:1 est fixe (`HORIZONTAL_FACTOR`, `tallBayerMatrix`).
 - Bayer : matrices 2 × 4, 4 × 8 et 8 × 16 (largeur × hauteur) en mode 0 ;
-  `applyBayerDither` accepte une matrice rectangulaire.
+  `applyBayerDither` accepte une matrice rectangulaire. Halftone 4 × 4 garde
+  sa matrice carrée.
 - Diffusion (Floyd-Steinberg, Atkinson, Ostromoukhov) : poids horizontaux
   réduits par rapport aux poids verticaux en mode 0. Les poids exacts se
-  règlent au banc.
+  règlent au banc. Seul le voisin de la même ligne compte comme horizontal :
+  les diagonales gardent leur poids.
+- Suites relevées à la revue de D1, hors tranche :
+  - activer le raster remplace la config de tramage par
+    `{ mode: 'bayer2x2', intensity: 0.25 }` (`src/app/store/config/config.ts:243-246`) :
+    `widePixels` est perdu au retour, contre D-Q6. Code antérieur à D1, à
+    traiter avec le raster ;
+  - avec le seuil « loin » unique, `isolated` vaut 0 sur le Plus : la mesure
+    de D3 n'y dit rien. Seuil à revoir en D3 ;
+  - le banc reprend le chemin CPU (`cpu-processor.ts`) ; l'app en `auto`
+    passe par le GPU, sa palette peut différer ;
+  - `{ scaleX, scaleY }` est déclaré en ligne dans `hasWidePixels` et
+    `DitherImageInput.modeConfig`, à côté du `{ x, y }` de `cpcPixelAspect` ;
+  - la liste des tramages qui tiennent compte de `widePixels` vit à trois
+    endroits : `WIDE_PIXEL_MODES`, `bayerMatrix`, `DITHER_MODES`.
+
+### D1b — Débruitage avant la quantification
+
+- Le filtre bilatéral (D-Q10) devient une étape du pipeline, entre `smooth`
+  et `quantize`, derrière un réglage. Valeur par défaut et éventuel curseur
+  d'intensité à trancher au début de la tranche, comme D-Q6.
+- Le filtre lui-même est livré avec D1, pour le banc. Il y est appliqué dans
+  les fixtures (`fixtures.ts`) : le passer dans `runBenchImage` pour comparer
+  avec et sans débruitage.
+
+### D4 — Garder la teinte (après D1b)
+
+- Une couleur saturée ne se trame pas avec une couleur neutre (gris, blanc,
+  noir) quand deux couleurs de sa teinte l'encadrent. Cible du banc : le
+  dégradé bleu du classique, mode 0, sans gris.
+- À cadrer au début de la tranche : règle dans le choix du couple à tramer,
+  ou pénalité de chroma dans la distance.
 
 ### D2 — Atténuation sur les contours
 
@@ -162,9 +231,9 @@ Relevé du 2026-12-01 sur `main` (`5afa10a`).
   le bas (`src/libs/pixsaur-raster/preprocess-raster.ts:206-228`,
   `palette-selection.ts:56-130`). Gain marginal sur le code le plus délicat
   du dépôt.
-- **Filtre Kuwahara ou bilatéral** : la réduction à 160 × 200 efface déjà
-  beaucoup de micro-texture. À reprendre après D3, comme réglage d'image sur
-  GPU, si le banc montre un besoin.
+- **Filtre Kuwahara** : la réduction à 160 × 200 efface déjà beaucoup de
+  micro-texture. Le filtre bilatéral, écarté avec lui au cadrage, est repris
+  par D-Q10.
 
 ## Annexe — bug possible, hors périmètre
 
