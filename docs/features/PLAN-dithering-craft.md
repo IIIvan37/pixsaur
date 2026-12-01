@@ -17,10 +17,13 @@
 - **Branche** : `feat/dithering-craft`, créée depuis `main` après le merge de
   la PR #353.
 - **Cadrage clos** le 2026-12-01 (D-Q1 à D-Q9).
-- **D0 livrée** le 2026-12-01 : le banc vit dans
-  `src/libs/pixsaur-color/src/map/bench/`. `dither-bench.spec.ts` fige, pour
-  5 images × 2 modes × 11 algorithmes, une empreinte du rendu et trois
-  mesures : pixels tramés, tramés sur contour, isolés. `pnpm bench:dither
+- **D0 livrée** le 2026-12-01 : le banc générique vit dans
+  `src/libs/pixsaur-color/src/map/bench/`. Les faits CPC (tailles d'écran,
+  palettes, seuil « loin ») lui arrivent en paramètres depuis
+  `src/domain/cpc/dither-bench-screens.ts`. `src/domain/cpc/dither-bench.spec.ts`
+  fige, pour 6 images × 2 modes × 11 algorithmes, une empreinte du rendu et
+  trois mesures : pixels tramés, tramés sur contour (des deux côtés du
+  contour), isolés. `pnpm bench:dither
   <label>` écrit les rendus dans `.bench/dither/<label>/` et une page qui
   compare tous les labels (`.bench/dither/index.html`). Le label `main` sert
   de référence avant D1.
@@ -105,8 +108,7 @@ Relevé du 2026-12-01 sur `main` (`5afa10a`).
   les modes 0 et 1. Elle fige une empreinte du buffer d'index en snapshot. Un
   changement de rendu fait échouer la spec. On l'accepte en mettant le
   snapshot à jour, en connaissance de cause.
-- Un script écrit une planche avant/après dans `.bench/` (git-ignoré). Il
-  accepte aussi des photos locales, hors du dépôt, pour un contrôle à l'œil.
+- Un script écrit une planche avant/après dans `.bench/` (git-ignoré).
 - Deux mesures objectives, reprises par les tranches suivantes : le nombre de
   pixels tramés sur un contour (D2), et le nombre de pixels isolés loin de
   tous leurs voisins (D3).
@@ -142,6 +144,8 @@ Relevé du 2026-12-01 sur `main` (`5afa10a`).
 
 ## Écarté pour l'instant
 
+- **Photos locales dans le banc** : sorties de D0 à la revue du 2026-12-01.
+  À reprendre si les images générées ne suffisent pas à juger une tranche.
 - **Diffusion orientée par le tenseur de structure** : coûteuse à mettre au
   point, bénéfice incertain à 160 × 200.
 - **Rasters contre les dégradés verticaux** : le choix des encres par ligne
