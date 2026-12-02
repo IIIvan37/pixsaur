@@ -129,7 +129,7 @@
   - fait : `srgbToOklab` (`space/oklab.ts`), `oklabDistance` dans
     `getDistanceFn` ; `findTwoClosest` (`metric/find-closest.ts`), repris
     par Yliluoma 2 ; `contrastStrengths` (`map/contrast-strength.ts`,
-    rampe `CONTRAST_RAMP` = 0,1) ; `runDither` passe `attenuationMap`, max
+    rampe `CONTRAST_RAMP` = 0,2) ; `runDither` passe `attenuationMap`, max
     des contours et du contraste (paramètre `edges` renommé
     `attenuation`) ; `DitheringConfig.contrastThreshold`, absent = pas de
     seuil ; curseur « Seuil de contraste » (0–100, le haut = pas de seuil) ;
@@ -141,9 +141,20 @@
     session ancienne sans seuil = pas de seuil ; snapshot D3 du banc :
     `shapes` en classique et Plus mode 0, réglages d'un nouveau projet
     (`shapes` classique : isolés 44 610 → 4 715) ;
-  - reste : revue, `simplify`, gate, PR.
-- **Prochaine action** : `mattpocock-skills:code-review` de la branche
-  depuis `main`, puis `simplify`, quality gate et PR.
+  - revue (`code-review`) : `Oklab` et `oklabGap` partagés entre
+    `oklabDistance` et `contrastStrengths` ; borne ±64 fixe (D-Q20) ;
+    `isolated` mesurée sur le Plus (`farApart` = `4 × 34²`) ;
+  - rampe réglée au banc, seuil 0,3 (tramés / isolés, dix modes) : 0,05 →
+    classique mode 0 −55 % / −98 %, mode 1 −82 % / −82 %, frontière nette ;
+    0,1 → −43 % / −91 %, mode 1 −68 % / −72 % ; 0,2 (retenue) → −24 % /
+    −67 %, mode 1 −43 % / −52 %, transition douce ;
+  - le seuil 0,3 ne change aucun pixel sur le Plus : ses 16 couleurs,
+    choisies près de l'image, ne sont presque jamais à plus de 0,3 l'une de
+    l'autre. Il y agit sous 0,2 (Plus mode 0, seuil 0,2 : isolés 4 652 →
+    245). Défaut 0,3 gardé par l'utilisateur en connaissance de cause ;
+  - reste : `simplify`, gate, PR.
+- **Prochaine action** : `simplify` de la branche depuis `main`, puis
+  quality gate et PR.
 - **Après la PR D3, PR à part** (demande de l'utilisateur, 2026-12-02) : un
   bouton ↺ qui remet un curseur à sa valeur par défaut, comme
   `TuningSlider`. Prop optionnelle `defaultValue` sur `PixsaurSlider`, ↺ dans
