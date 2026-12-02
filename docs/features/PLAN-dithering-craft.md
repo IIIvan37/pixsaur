@@ -98,12 +98,17 @@
     dégradés et peau inchangés ; classique mode 0 −65 % / −90 % ;
   - commits : `1292a12` (D2), `9b7874a` (banc), `688b035` (zone morte),
     `8b37619` (défaut 50 %) ;
-  - reste : gate, revue, PR.
+  - revue `code-review` faite : snapshot D2 sur le Plus mode 0, tests des
+    pixels larges, du chemin raster et du curseur à intensité 0, prédicat
+    `keepsHue` partagé par `runDither` et le banc, règle de Yliluoma 2
+    écrite dans D-Q18 ;
+  - sur le Plus, Yliluoma 1 garde un pixel tramé sur le contour de
+    `diagonal` à 100 % (`ditheredOnEdges=1`), zone morte ou non ;
+  - reste : `simplify`, PR.
 - **Floyd-Steinberg, défaut ancien** : le voisin du dessous est testé en
   `x − 1`, la colonne 0 n'envoie jamais d'erreur vers le bas. Correction
   dans une PR à part après D2 (toutes ses empreintes changent).
-- **Prochaine action** : `quality-gate`, `code-review` puis `simplify`, PR
-  de D2.
+- **Prochaine action** : `simplify`, puis PR de D2.
 
 ## Constat de départ
 
@@ -256,6 +261,13 @@ Relevé du 2026-12-01 sur `main` (`5afa10a`).
     n'envoie ni ne reçoit d'erreur, sinon il serait encore tramé ;
   - tramages ordonnés : le seuil est multiplié par `1 − force`, même règle
     que la diffusion, sans frontière franche ;
+  - Yliluoma 2, amendé le 2026-12-02 : décaler son seuil n'atténuait rien,
+    car la moitié des cellules prend la 2e couleur à toute intensité. La
+    barre de la 2e couleur monte donc avec le contour : une cellule la prend
+    à partir de `1 − (1 − force) / 2`, de la moitié des cellules à aucune.
+    La part de la cellule ne couvre que `0,5 ± intensité / 2` : sous une
+    intensité de 1, la 2e couleur disparaît avant la pleine force (à
+    intensité 0,5, dès la force 0,5) ;
   - réglage `DitheringConfig.edgeAttenuation` (0 à 1, absent = 0) : une
     session ancienne garde son rendu. Le défaut d'un nouveau projet se
     choisit au banc (0, 50 % et 100 % comparés) ;

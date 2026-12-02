@@ -75,10 +75,17 @@ describe('dithering bench — keep the hue', () => {
 // The D2 target: a diagonal contour in classic mode 0, left undithered.
 describe('dithering bench — edge attenuation', () => {
   const target = cases.find(({ name }) => name === 'diagonal · classic mode 0')!
+  const plus = cases.find(({ name }) => name === 'diagonal · plus mode 0')!
 
   it('renders the D2 target as recorded', () => {
     expect(
       report(target.image, target.screen, { edgeAttenuation: 1 })
+    ).toMatchSnapshot()
+  })
+
+  it('renders the D2 target on the Plus as recorded', () => {
+    expect(
+      report(plus.image, plus.screen, { edgeAttenuation: 1 })
     ).toMatchSnapshot()
   })
 })

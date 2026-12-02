@@ -157,8 +157,11 @@ describe('DitheringControls — edge attenuation', () => {
     expect(screen.getByRole('slider', EDGE_ATTENUATION)).toBeInTheDocument()
   })
 
-  it('hides the slider with dithering off', () => {
-    renderControls(seedStore(1, { mode: 'none' }))
+  it.each([
+    ['mode none', { mode: 'none' as const }],
+    ['intensity 0', { intensity: 0 }]
+  ])('hides the slider with dithering off (%s)', (_, dithering) => {
+    renderControls(seedStore(1, dithering))
 
     expect(
       screen.queryByRole('slider', EDGE_ATTENUATION)

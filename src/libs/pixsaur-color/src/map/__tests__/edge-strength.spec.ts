@@ -32,10 +32,16 @@ describe('edgeStrengths', () => {
     expect(Array.from(strengths)).toEqual(Array(WIDTH * HEIGHT).fill(0))
   })
 
-  it('is full on both sides of a step of 64', () => {
+  it('is full on the dark side of a step of 64', () => {
     const strengths = edgeStrengths(verticalStep(grey(90), grey(154)), WIDTH)
 
-    expect([at(strengths, 2), at(strengths, 3)]).toEqual([1, 1])
+    expect(at(strengths, 2)).toBe(1)
+  })
+
+  it('is full on the light side of a step of 64', () => {
+    const strengths = edgeStrengths(verticalStep(grey(90), grey(154)), WIDTH)
+
+    expect(at(strengths, 3)).toBe(1)
   })
 
   it('stays full past a step of 64', () => {

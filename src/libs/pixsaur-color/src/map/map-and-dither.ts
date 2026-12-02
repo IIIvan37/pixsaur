@@ -1202,6 +1202,16 @@ export function isDitheringActive(
 }
 
 /**
+ * Whether the ditherers follow the "keep the hue" rule (D4). Without
+ * dithering the rule stays off: it would still change the nearest colour.
+ */
+export function keepsHue(
+  dithering: Pick<DitheringConfig, 'keepHue' | 'mode' | 'intensity'>
+): boolean {
+  return Boolean(dithering.keepHue) && isDitheringActive(dithering)
+}
+
+/**
  * Looks the mode up in the one registry and runs it. Unknown modes produce a
  * transparent image rather than a throw, as they always have.
  */
@@ -1219,11 +1229,9 @@ function runDither(
     logger.warn(`Unsupported dithering mode: ${mode}`)
     return new Uint8ClampedArray(width * height * 4)
   }
-  // Without dithering, the rule would still change the nearest colour.
-  const linePalettes =
-    config.keepHue && isDitheringActive(config)
-      ? hueKeepingPalettes(palettes, bufCS, width, distFn)
-      : palettes
+  const linePalettes = keepsHue(config)
+    ? hueKeepingPalettes(palettes, bufCS, width, distFn)
+    : palettes
   return ditherFn(
     bufCS,
     width,

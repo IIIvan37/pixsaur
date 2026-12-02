@@ -400,6 +400,22 @@ exports[`dithering bench — edge attenuation > renders the D2 target as recorde
 ]
 `;
 
+exports[`dithering bench — edge attenuation > renders the D2 target on the Plus as recorded 1`] = `
+[
+  "none → 23eb538f dithered=0 ditheredOnEdges=0 isolated=0 hueLost=0",
+  "floydSteinberg → 996d2cdc dithered=6775 ditheredOnEdges=0 isolated=0 hueLost=0",
+  "atkinson → ed68d426 dithered=4343 ditheredOnEdges=0 isolated=0 hueLost=0",
+  "ostromoukhov → 6a92cedd dithered=7844 ditheredOnEdges=0 isolated=0 hueLost=0",
+  "blueNoise → 5ddf1afd dithered=18979 ditheredOnEdges=0 isolated=0 hueLost=0",
+  "bayer2x2 → a578ecee dithered=18826 ditheredOnEdges=0 isolated=0 hueLost=0",
+  "bayer4x4 → 031e4a40 dithered=19024 ditheredOnEdges=0 isolated=0 hueLost=0",
+  "bayer8x8 → 6c38e362 dithered=18876 ditheredOnEdges=0 isolated=0 hueLost=0",
+  "ylioluma1 → 7298dd86 dithered=20707 ditheredOnEdges=1 isolated=23 hueLost=0",
+  "ylioluma2 → 0a55b50d dithered=11236 ditheredOnEdges=0 isolated=0 hueLost=0",
+  "halftone4x4 → af9ed041 dithered=19226 ditheredOnEdges=0 isolated=0 hueLost=0",
+]
+`;
+
 exports[`dithering bench — keep the hue > renders the D4 target as recorded 1`] = `
 [
   "none → 2bccefa2 dithered=0 ditheredOnEdges=0 isolated=0 hueLost=7895",
