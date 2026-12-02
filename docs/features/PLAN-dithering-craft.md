@@ -1,6 +1,6 @@
 # PLAN — Un tramage de graphiste
 
-**Date** : 2026-12-01 · **Statut** : cadrage clos, D0, D1, D1b et D4 livrées, D2 terminée (PR à ouvrir), D3 à livrer · **Branches** : une par tranche, `feat/dithering-d<n>`
+**Date** : 2026-12-01 · **Statut** : cadrage clos, D0, D1, D1b et D4 livrées, D2 en revue (PR #360), D3 à livrer · **Branches** : une par tranche, `feat/dithering-d<n>`
 
 > Le tramage actuel applique la même règle partout : même matrice, même
 > diffusion, que le pixel soit dans un aplat ou sur un contour, en mode 0 ou en
@@ -77,7 +77,7 @@
 - **Suites non faites** : le débruitage se recalcule à chaque cran du curseur
   d'intensité (15 à 30 ms ; atome dédié) ; le filtre bilatéral peut
   précalculer ses poids (gain estimé ×3 à ×5).
-- **D2 terminée, PR à ouvrir** (D-Q18), branche `feat/dithering-d2`, partie de
+- **D2 en revue, PR #360** (D-Q18), branche `feat/dithering-d2`, partie de
   `main` après la PR #358 :
   - `edgeStrengths` (Sobel, zone morte sous une marche de 8), `errorPassing`,
     `thresholdKept` dans `pixsaur-color/src/map/edge-strength.ts` ;
@@ -111,13 +111,24 @@
     edges`) en un seul objet ;
   - les contours se recalculent à chaque passe, même quand seule
     l'intensité change (1,8 ms).
-- **Floyd-Steinberg, défaut ancien** : le voisin du dessous est testé en
-  `x − 1`, la colonne 0 n'envoie jamais d'erreur vers le bas. Correction
-  dans une PR à part après D2 (toutes ses empreintes changent).
+- **Floyd-Steinberg corrigé**, branche `fix/floyd-steinberg-column-0`,
+  partie de `feat/dithering-d2` : le voisin du dessous était testé en
+  `x − 1`, la colonne 0 n'envoyait jamais d'erreur vers le bas. Les voisins
+  viennent désormais d'une seule table `FS_KERNEL` (`[dx, dy, poids]`), d'où
+  se déduisent le test de bord, l'index et le masque de ligne. Le voisin
+  bas-gauche était aussi testé sur la ligne `y` : sans effet, l'écriture
+  tombait hors du tableau. 22 empreintes `floydSteinberg` sur 27 changent
+  (dont la cible D4 et les deux cibles D2) ; les 5 autres n'ont pas d'erreur
+  à envoyer depuis la colonne 0.
+- **Suites relevées à la revue de Floyd-Steinberg** :
+  - les boucles de diffusion de Floyd-Steinberg et d'Atkinson sont presque
+    identiques ; les fusionner change le rendu d'Atkinson (il copie le
+    tampon et applique l'intensité avant de borner l'erreur) : PR à part ;
+  - Ostromoukhov écrit encore à la main son test de bord et son index
+    (`idx3 - xStep * 3 + w3`) ; justes aujourd'hui, mais le même piège.
 - **Prochaine action** : demander à l'utilisateur s'il faut pousser
-  `feat/dithering-d2` et ouvrir la PR de D2 (gh avec le token d'IIIvan37).
-  Options : oui, ouvrir la PR ; ou regarder d'abord les planches
-  `.bench/dither/d2-compare.html`. Ensuite, la PR Floyd-Steinberg.
+  `fix/floyd-steinberg-column-0` et ouvrir sa PR, empilée sur #360 (base
+  `feat/dithering-d2`), ou attendre le merge de #360. Ensuite, D3.
 
 ## Constat de départ
 
