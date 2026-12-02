@@ -384,6 +384,38 @@ exports[`dithering bench > renders 'skin · plus mode 1' as recorded 1`] = `
 ]
 `;
 
+exports[`dithering bench — contrast threshold > renders the D3 target as recorded 1`] = `
+[
+  "none → 4baf1b1c dithered=0 ditheredOnEdges=0 isolated=0 hueLost=25464",
+  "floydSteinberg → 27500039 dithered=1388 ditheredOnEdges=150 isolated=836 hueLost=0",
+  "atkinson → 1b7a60b9 dithered=1462 ditheredOnEdges=172 isolated=367 hueLost=0",
+  "ostromoukhov → 742e5119 dithered=2436 ditheredOnEdges=265 isolated=1714 hueLost=0",
+  "blueNoise → cce6756c dithered=495 ditheredOnEdges=79 isolated=164 hueLost=0",
+  "bayer2x2 → 2400484c dithered=839 ditheredOnEdges=91 isolated=318 hueLost=0",
+  "bayer4x4 → ea175a71 dithered=798 ditheredOnEdges=94 isolated=274 hueLost=0",
+  "bayer8x8 → a2965b59 dithered=802 ditheredOnEdges=100 isolated=283 hueLost=0",
+  "ylioluma1 → 5091bb69 dithered=1117 ditheredOnEdges=220 isolated=621 hueLost=0",
+  "ylioluma2 → 14f3a00d dithered=712 ditheredOnEdges=712 isolated=59 hueLost=0",
+  "halftone4x4 → 92aee87c dithered=867 ditheredOnEdges=134 isolated=79 hueLost=0",
+]
+`;
+
+exports[`dithering bench — contrast threshold > renders the D3 target on the Plus as recorded 1`] = `
+[
+  "none → 5488b6e4 dithered=0 ditheredOnEdges=0 isolated=0 hueLost=980",
+  "floydSteinberg → bae8904a dithered=4449 ditheredOnEdges=678 isolated=0 hueLost=0",
+  "atkinson → 4c99a755 dithered=3155 ditheredOnEdges=510 isolated=0 hueLost=0",
+  "ostromoukhov → 8d658637 dithered=4805 ditheredOnEdges=686 isolated=0 hueLost=0",
+  "blueNoise → 9e21cea9 dithered=9423 ditheredOnEdges=1795 isolated=0 hueLost=0",
+  "bayer2x2 → 05b62d5b dithered=10593 ditheredOnEdges=2171 isolated=0 hueLost=0",
+  "bayer4x4 → c3fccc19 dithered=10571 ditheredOnEdges=2180 isolated=0 hueLost=0",
+  "bayer8x8 → 5eceac2f dithered=10572 ditheredOnEdges=2209 isolated=0 hueLost=0",
+  "ylioluma1 → 48d25db4 dithered=10977 ditheredOnEdges=2178 isolated=0 hueLost=0",
+  "ylioluma2 → f031b56f dithered=13863 ditheredOnEdges=756 isolated=0 hueLost=0",
+  "halftone4x4 → ba2fef68 dithered=10313 ditheredOnEdges=1779 isolated=0 hueLost=0",
+]
+`;
+
 exports[`dithering bench — edge attenuation > renders the D2 target as recorded 1`] = `
 [
   "none → 9c461dc5 dithered=0 ditheredOnEdges=0 isolated=0 hueLost=0",
