@@ -522,6 +522,24 @@ describe('Map and Dither', () => {
   })
 
   describe('mapAndDitherWithDynamicPalette', () => {
+    it('leaves the line above alone on an Ostromoukhov right-to-left line', () => {
+      const grey = new Uint8ClampedArray(2 * 2 * 4).fill(128)
+      const whiteThenBlack = (y: number): Vector[] =>
+        y === 0 ? [[255, 255, 255]] : [[0, 0, 0]]
+
+      const result = mapAndDitherWithDynamicPalette(
+        grey,
+        2,
+        2,
+        whiteThenBlack,
+        { mode: 'ostromoukhov', intensity: 1 },
+        'RGB'
+      )
+
+      const lastPixelOfLine0 = (0 * 2 + 1) * 4
+      expect(result[lastPixelOfLine0]).toBe(255)
+    })
+
     it('should apply no dithering with dynamic palette', () => {
       const getPaletteForLine = (_y: number): Vector[] => {
         return [
