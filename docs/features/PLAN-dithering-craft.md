@@ -173,7 +173,10 @@
     `map/attenuation.ts` ;
   - `oklabDistance` convertit les deux couleurs à chaque appel : à revoir
     avant de proposer la métrique à l'utilisateur.
-- **Prochaine action** : pousser `feat/dithering-d3` et ouvrir la PR D3.
+- **Prochaine action** : demander à l'utilisateur s'il faut pousser
+  `feat/dithering-d3` et ouvrir la PR D3 vers `main` avec le compte IIIvan37
+  (options : oui, corps via `mattpocock-skills:pr` ; ou il tape `/ship`
+  lui-même). Rapport : `docs/features/sessions/`.
 - **Après la PR D3, PR à part** (demande de l'utilisateur, 2026-12-02) : un
   bouton ↺ qui remet un curseur à sa valeur par défaut, comme
   `TuningSlider`. Prop optionnelle `defaultValue` sur `PixsaurSlider`, ↺ dans
