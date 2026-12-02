@@ -4,7 +4,7 @@ import {
   type DitheringConfig
 } from '../../quant/quantize'
 import type { Vector } from '../../type'
-import { mapAndDither } from '../map-and-dither'
+import { isDitheringActive, mapAndDither } from '../map-and-dither'
 import type { BenchImage } from './fixtures'
 import {
   countDitheredPixels,
@@ -83,21 +83,21 @@ export function runBenchImage(
     horizontalSpacing: screen.widePixels ? 2 : 1
   })
   const palette = screen.paletteFor(source)
-  const nearest = nearestColours(source, palette)
+  const plainNearest = nearestColours(source, palette)
+  // The reference follows the hue rule only where the ditherer applies it.
+  const hueNearest = settings.keepHue
+    ? nearestColours(source, palette, { keepHue: true })
+    : plainNearest
   return ALGORITHMS.map((algorithm) => {
-    const output = mapAndDither(
-      source,
-      width,
-      height,
-      palette,
-      {
-        ...DEFAULT_DITHERING_CONFIG,
-        mode: algorithm,
-        widePixels: screen.widePixels,
-        ...settings
-      },
-      'RGB'
-    )
+    const config: DitheringConfig = {
+      ...DEFAULT_DITHERING_CONFIG,
+      mode: algorithm,
+      widePixels: screen.widePixels,
+      ...settings
+    }
+    const output = mapAndDither(source, width, height, palette, config, 'RGB')
+    const nearest =
+      config.keepHue && isDitheringActive(config) ? hueNearest : plainNearest
     return {
       image,
       screen,
