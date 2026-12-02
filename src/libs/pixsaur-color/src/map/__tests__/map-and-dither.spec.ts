@@ -536,8 +536,8 @@ describe('Map and Dither', () => {
         'RGB'
       )
 
-      // Last pixel of line 0, drawn from that line's white palette.
-      expect(result[4]).toBe(255)
+      const lastPixelOfLine0 = (0 * 2 + 1) * 4
+      expect(result[lastPixelOfLine0]).toBe(255)
     })
 
     it('should apply no dithering with dynamic palette', () => {

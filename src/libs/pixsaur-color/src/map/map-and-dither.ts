@@ -751,10 +751,10 @@ export function applyOstromoukhovDither({
     const { paletteCS, paletteOut } = palettes(y)
     const bounds = computePaletteBounds(paletteCS)
     const xStart = leftToRight ? 0 : width - 1
-    const xEnd = leftToRight ? width : -1
+    const xEnd = leftToRight ? width : -1 // exclusive on both sides
     const xStep = leftToRight ? 1 : -1
 
-    for (let x = xStart; leftToRight ? x < xEnd : x > xEnd; x += xStep) {
+    for (let x = xStart; x !== xEnd; x += xStep) {
       const idx3 = (y * width + x) * 3
       const idx4 = (y * width + x) * 4
 
