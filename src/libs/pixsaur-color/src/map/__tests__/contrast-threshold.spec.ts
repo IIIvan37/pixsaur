@@ -1,17 +1,15 @@
-import type { DitheringConfig } from '../../quant'
 import type { Vector } from '../../type'
 import { mapAndDither, mapAndDitherWithDynamicPalette } from '../map-and-dither'
-import { DITHERING_MODES } from './dithering-modes'
-
-const WIDTH = 8
-const HEIGHT = 8
+import {
+  blackAndWhite,
+  configWith,
+  DITHERING_MODES,
+  HEIGHT,
+  WIDTH
+} from './dithering-fixtures'
 
 // OKLab distance between the two colours: about 1 for black and white, about
 // 0.2 for the two greys.
-const blackAndWhite: Vector[] = [
-  [0, 0, 0],
-  [255, 255, 255]
-]
 const closeGreys: Vector[] = [
   [96, 96, 96],
   [160, 160, 160]
@@ -27,16 +25,6 @@ function midGrey(): Uint8ClampedArray {
     data[i + 3] = 255
   }
   return data
-}
-
-function configWith(config: Partial<DitheringConfig>): DitheringConfig {
-  return {
-    mode: 'floydSteinberg',
-    intensity: 1,
-    useDiffusionCorrection: false,
-    useOrderedCorrection: false,
-    ...config
-  }
 }
 
 /** Distinct red levels in the output: 1 means undithered. */

@@ -1,15 +1,12 @@
 import type { DitheringConfig } from '../../quant'
-import type { Vector } from '../../type'
 import { mapAndDither, mapAndDitherWithDynamicPalette } from '../map-and-dither'
-import { DITHERING_MODES } from './dithering-modes'
-
-const blackAndWhite: Vector[] = [
-  [0, 0, 0],
-  [255, 255, 255]
-]
-
-const WIDTH = 8
-const HEIGHT = 8
+import {
+  blackAndWhite,
+  configWith,
+  DITHERING_MODES,
+  HEIGHT,
+  WIDTH
+} from './dithering-fixtures'
 
 /** Grey 100 on the left half, `right` on the right: one vertical contour. */
 function twoFlats(right = 200): Uint8ClampedArray {
@@ -30,16 +27,6 @@ function twoFlats(right = 200): Uint8ClampedArray {
 /** Red channel of column `x`: 0 or 255 with a black/white palette. */
 function column(out: Uint8ClampedArray, x: number): number[] {
   return Array.from({ length: HEIGHT }, (_, y) => out[(y * WIDTH + x) * 4])
-}
-
-function configWith(config: Partial<DitheringConfig>): DitheringConfig {
-  return {
-    mode: 'floydSteinberg',
-    intensity: 1,
-    useDiffusionCorrection: false,
-    useOrderedCorrection: false,
-    ...config
-  }
 }
 
 function dither(config: Partial<DitheringConfig>): Uint8ClampedArray {
