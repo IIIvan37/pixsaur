@@ -1,6 +1,6 @@
 # PLAN — Un tramage de graphiste
 
-**Date** : 2026-12-01 · **Statut** : cadrage clos, D0, D1, D1b et D4 livrées, D2 en revue (PR #360), D3 à livrer · **Branches** : une par tranche, `feat/dithering-d<n>`
+**Date** : 2026-12-01 · **Statut** : cadrage clos, D0, D1, D1b, D4 et D2 livrées, D3 en cours · **Branches** : une par tranche, `feat/dithering-d<n>`
 
 > Le tramage actuel applique la même règle partout : même matrice, même
 > diffusion, que le pixel soit dans un aplat ou sur un contour, en mode 0 ou en
@@ -77,8 +77,7 @@
 - **Suites non faites** : le débruitage se recalcule à chaque cran du curseur
   d'intensité (15 à 30 ms ; atome dédié) ; le filtre bilatéral peut
   précalculer ses poids (gain estimé ×3 à ×5).
-- **D2 en revue, PR #360** (D-Q18), branche `feat/dithering-d2`, partie de
-  `main` après la PR #358 :
+- **D2 livrée par la PR #360** (D-Q18) :
   - `edgeStrengths` (Sobel, zone morte sous une marche de 8), `errorPassing`,
     `thresholdKept` dans `pixsaur-color/src/map/edge-strength.ts` ;
     `runDither` passe `edges` aux dix modes qui tramment, raster compris ;
@@ -111,8 +110,7 @@
     edges`) en un seul objet ;
   - les contours se recalculent à chaque passe, même quand seule
     l'intensité change (1,8 ms).
-- **Floyd-Steinberg corrigé**, branche `fix/floyd-steinberg-column-0`,
-  partie de `feat/dithering-d2` : le voisin du dessous était testé en
+- **Floyd-Steinberg corrigé par la PR #361** : le voisin du dessous était testé en
   `x − 1`, la colonne 0 n'envoyait jamais d'erreur vers le bas. Les voisins
   viennent désormais d'une seule table `FS_KERNEL` (`[dx, dy, poids]`), d'où
   se déduisent le test de bord, l'index et le masque de ligne. Le voisin
@@ -126,9 +124,11 @@
     tampon et applique l'intensité avant de borner l'erreur) : PR à part ;
   - Ostromoukhov écrit encore à la main son test de bord et son index
     (`idx3 - xStep * 3 + w3`) ; justes aujourd'hui, mais le même piège.
-- **Prochaine action** : demander à l'utilisateur s'il faut pousser
-  `fix/floyd-steinberg-column-0` et ouvrir sa PR, empilée sur #360 (base
-  `feat/dithering-d2`), ou attendre le merge de #360. Ensuite, D3.
+- **D3 en cours** (D-Q19), branche `feat/dithering-d3`, partie de `main`
+  après la PR #361.
+- **Prochaine action** : D3 outside-in (`new-feature-hexa`) : OKLab dans
+  `getDistanceFn`, puis la carte de contraste en `tdd-cycle`, puis son
+  branchement dans `runDither`, le réglage et le curseur.
 
 ## Constat de départ
 
@@ -292,6 +292,22 @@ Relevé du 2026-12-01 sur `main` (`5afa10a`).
     session ancienne garde son rendu. Le défaut d'un nouveau projet se
     choisit au banc (0, 50 % et 100 % comparés) ;
   - le tileset garde son masque : il est abandonné.
+- **D-Q19 — Seuil de contraste : écart entre les deux couleurs, sur la
+  carte de D2.** Décidé le 2026-12-02 au début de D3 :
+  - contraste d'un pixel : distance OKLab entre les deux couleurs de sa ligne
+    les plus proches du pixel source, parmi celles que « Garder la teinte »
+    autorise. Calculé avant le tramage, comme les masques de D4 ;
+  - transition progressive, comme D-Q7 : la force vaut 0 sous le seuil puis
+    monte en ligne droite jusqu'à 1 ; la largeur de la rampe se règle au
+    banc ;
+  - la force de contraste et celle des contours se combinent par leur
+    maximum dans la carte que `runDither` passe aux dix modes (raster
+    compris) ; Yliluoma 2 garde sa règle de D-Q18. Revient sur le
+    branchement en deux temps prévu en D3 ;
+  - OKLab entre dans `getDistanceFn` en fin de liste : `redmean` reste la
+    distance par défaut ;
+  - réglage absent = pas de seuil pour une session ancienne ; le défaut d'un
+    nouveau projet se choisit au banc.
 
 ## Tranches
 
