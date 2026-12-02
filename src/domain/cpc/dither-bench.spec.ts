@@ -93,3 +93,27 @@ describe('dithering bench — edge attenuation', () => {
     }
   )
 })
+
+// The D3 target: shapes whose two closest colours are far apart, rendered
+// with the settings of a new project.
+describe('dithering bench — contrast threshold', () => {
+  const newProject: BenchSettings = {
+    keepHue: true,
+    edgeAttenuation: 0.5,
+    contrastThreshold: 0.3
+  }
+  const target = cases.find(({ name }) => name === 'shapes · classic mode 0')!
+  const plus = cases.find(({ name }) => name === 'shapes · plus mode 0')!
+
+  it('renders the D3 target as recorded', () => {
+    expect(report(target.image, target.screen, newProject)).toMatchSnapshot()
+  })
+
+  it(
+    'renders the D3 target on the Plus as recorded',
+    { timeout: PLUS_PALETTE_TIMEOUT },
+    () => {
+      expect(report(plus.image, plus.screen, newProject)).toMatchSnapshot()
+    }
+  )
+})

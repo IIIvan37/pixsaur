@@ -1811,6 +1811,10 @@ msgstr "Selecciona colores que se mezclan bien en tramado"
 msgid "Settings"
 msgstr "Configuración"
 
+#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:217
+msgid "Seuil de contraste"
+msgstr "Umbral de contraste"
+
 #: src/app/components/tileset-workshop/tileset-map-view.tsx:201
 msgid "Seuil de fusion"
 msgstr "Umbral de fusión"

@@ -1,6 +1,6 @@
 # PLAN — Un tramage de graphiste
 
-**Date** : 2026-12-01 · **Statut** : cadrage clos, D0, D1, D1b et D4 livrées, D2 en revue (PR #360), D3 à livrer · **Branches** : une par tranche, `feat/dithering-d<n>`
+**Date** : 2026-12-01 · **Statut** : cadrage clos, D0, D1, D1b, D4 et D2 livrées, D3 en cours · **Branches** : une par tranche, `feat/dithering-d<n>`
 
 > Le tramage actuel applique la même règle partout : même matrice, même
 > diffusion, que le pixel soit dans un aplat ou sur un contour, en mode 0 ou en
@@ -77,8 +77,7 @@
 - **Suites non faites** : le débruitage se recalcule à chaque cran du curseur
   d'intensité (15 à 30 ms ; atome dédié) ; le filtre bilatéral peut
   précalculer ses poids (gain estimé ×3 à ×5).
-- **D2 en revue, PR #360** (D-Q18), branche `feat/dithering-d2`, partie de
-  `main` après la PR #358 :
+- **D2 livrée par la PR #360** (D-Q18) :
   - `edgeStrengths` (Sobel, zone morte sous une marche de 8), `errorPassing`,
     `thresholdKept` dans `pixsaur-color/src/map/edge-strength.ts` ;
     `runDither` passe `edges` aux dix modes qui tramment, raster compris ;
@@ -111,8 +110,7 @@
     edges`) en un seul objet ;
   - les contours se recalculent à chaque passe, même quand seule
     l'intensité change (1,8 ms).
-- **Floyd-Steinberg corrigé**, branche `fix/floyd-steinberg-column-0`,
-  partie de `feat/dithering-d2` : le voisin du dessous était testé en
+- **Floyd-Steinberg corrigé par la PR #361** : le voisin du dessous était testé en
   `x − 1`, la colonne 0 n'envoyait jamais d'erreur vers le bas. Les voisins
   viennent désormais d'une seule table `FS_KERNEL` (`[dx, dy, poids]`), d'où
   se déduisent le test de bord, l'index et le masque de ligne. Le voisin
@@ -126,9 +124,65 @@
     tampon et applique l'intensité avant de borner l'erreur) : PR à part ;
   - Ostromoukhov écrit encore à la main son test de bord et son index
     (`idx3 - xStep * 3 + w3`) ; justes aujourd'hui, mais le même piège.
-- **Prochaine action** : demander à l'utilisateur s'il faut pousser
-  `fix/floyd-steinberg-column-0` et ouvrir sa PR, empilée sur #360 (base
-  `feat/dithering-d2`), ou attendre le merge de #360. Ensuite, D3.
+- **D3 en cours** (D-Q19), branche `feat/dithering-d3`, partie de `main`
+  après la PR #361 :
+  - fait : `srgbToOklab` (`space/oklab.ts`), `oklabDistance` dans
+    `getDistanceFn` ; `findTwoClosest` (`metric/find-closest.ts`), repris
+    par Yliluoma 2 ; `contrastStrengths` (`map/contrast-strength.ts`,
+    rampe `CONTRAST_RAMP` = 0,2) ; `runDither` passe `attenuationMap`, max
+    des contours et du contraste (paramètre `edges` renommé
+    `attenuation`) ; `DitheringConfig.contrastThreshold`, absent = pas de
+    seuil ; curseur « Seuil de contraste » (0–100, le haut = pas de seuil) ;
+    banc `contrast=<0..1>` ;
+  - banc (keep-hue, contours 50 %) : seuil 0,3 → tramés −27 %, isolés
+    −74 % (classique mode 0 : −43 % / −91 %) ; seuil 0,4 → −7 % / −23 %,
+    classique mode 0 inchangé ; le Plus ne bouge presque pas ;
+  - défaut d'un nouveau projet : seuil 0,3 (choix de l'utilisateur) ;
+    session ancienne sans seuil = pas de seuil ; snapshot D3 du banc :
+    `shapes` en classique et Plus mode 0, réglages d'un nouveau projet
+    (`shapes` classique : isolés 44 610 → 4 715) ;
+  - revue (`code-review`) : `Oklab` et `oklabGap` partagés entre
+    `oklabDistance` et `contrastStrengths` ; borne ±64 fixe (D-Q20) ;
+    `isolated` mesurée sur le Plus (`farApart` = `4 × 34²`) ;
+  - rampe réglée au banc, seuil 0,3 (tramés / isolés, dix modes) : 0,05 →
+    classique mode 0 −55 % / −98 %, mode 1 −82 % / −82 %, frontière nette ;
+    0,1 → −43 % / −91 %, mode 1 −68 % / −72 % ; 0,2 (retenue) → −24 % /
+    −67 %, mode 1 −43 % / −52 %, transition douce ;
+  - le seuil 0,3 ne change aucun pixel sur le Plus : ses 16 couleurs,
+    choisies près de l'image, ne sont presque jamais à plus de 0,3 l'une de
+    l'autre. Il y agit sous 0,2 (Plus mode 0, seuil 0,2 : isolés 4 652 →
+    245). Défaut 0,3 gardé par l'utilisateur en connaissance de cause ;
+  - `simplify` : cache OKLab par couleurs de ligne (keep-hue crée une ligne
+    par rangée), `findTwoClosest` n'écrit plus que dans `out`, fixtures de
+    tests partagées (`__tests__/dithering-fixtures.ts`) ;
+  - gate verte : 3 254 tests, knip 41 / 18 / 1 et jscpd 29 (= base) ;
+    Stryker 84,36 % (seuil 72), `oklab.ts` 100 %, le mutant survivant de
+    `findTwoClosest` tué (masque vide) ;
+  - PR #362 ouverte vers `main` (2026-12-02).
+- **Suites relevées à la revue de D3, hors tranche** :
+  - la carte de contraste refait une passe des couleurs les plus proches
+    (≈ 11 ms à 160 × 200) à chaque aperçu, même quand seule l'intensité
+    change : la garder en cache avec les contours ;
+  - `isolated` mesure « loin » en redmean, avec un seuil par machine ;
+    l'`oklabGap` de D3 donnerait un seuil unique (refaire les bases du
+    banc) ;
+  - « pas de seuil » vaut `undefined`, pas 1 : un seuil de 1 coupe déjà
+    tout (écart OKLab max ≈ 1), le curseur deviendrait `val / 100` comme
+    les contours, mais une session stockerait 1 ;
+  - `errorPassing`, `thresholdKept` et `attenuationMap` iraient dans un
+    `map/attenuation.ts` ;
+  - `oklabDistance` convertit les deux couleurs à chaque appel : à revoir
+    avant de proposer la métrique à l'utilisateur.
+- **Prochaine action** : suivre la PR #362 (D3) jusqu'au merge, puis
+  commencer le bouton ↺ ci-dessous. Rapport : `docs/features/sessions/`.
+- **Après la PR D3, PR à part** (demande de l'utilisateur, 2026-12-02) : un
+  bouton ↺ qui remet un curseur à sa valeur par défaut, comme
+  `TuningSlider`. Prop optionnelle `defaultValue` sur `PixsaurSlider`, ↺ dans
+  la ligne du libellé, visible seulement hors défaut. Curseurs : Intensité,
+  Atténuation sur les contours, Seuil de contraste (défauts d'un nouveau
+  projet) et chaque réglage de l'image (préréglage Neutre). Pas de bouton
+  sur Ligne, dimensions personnalisées, RVB. Branche partie de
+  `feat/dithering-d3`.
 
 ## Constat de départ
 
@@ -292,6 +346,26 @@ Relevé du 2026-12-01 sur `main` (`5afa10a`).
     session ancienne garde son rendu. Le défaut d'un nouveau projet se
     choisit au banc (0, 50 % et 100 % comparés) ;
   - le tileset garde son masque : il est abandonné.
+- **D-Q19 — Seuil de contraste : écart entre les deux couleurs, sur la
+  carte de D2.** Décidé le 2026-12-02 au début de D3 :
+  - contraste d'un pixel : distance OKLab entre les deux couleurs de sa ligne
+    les plus proches du pixel source, parmi celles que « Garder la teinte »
+    autorise. Calculé avant le tramage, comme les masques de D4 ;
+  - transition progressive, comme D-Q7 : la force vaut 0 sous le seuil puis
+    monte en ligne droite jusqu'à 1 ; la largeur de la rampe se règle au
+    banc ;
+  - la force de contraste et celle des contours se combinent par leur
+    maximum dans la carte que `runDither` passe aux dix modes (raster
+    compris) ; Yliluoma 2 garde sa règle de D-Q18. Revient sur le
+    branchement en deux temps prévu en D3 ;
+  - OKLab entre dans `getDistanceFn` en fin de liste : `redmean` reste la
+    distance par défaut ;
+  - réglage absent = pas de seuil pour une session ancienne ; le défaut d'un
+    nouveau projet se choisit au banc.
+- **D-Q20 — La borne d'erreur de ±64 reste fixe.** Décidé le 2026-12-02 à
+  la revue de D3 : le seuil de contraste traite déjà la bavure entre
+  couleurs éloignées, que la borne devait limiter. Un réglage de plus
+  doublerait ce curseur sans geste de graphiste distinct.
 
 ## Tranches
 
@@ -325,8 +399,9 @@ Relevé du 2026-12-01 sur `main` (`5afa10a`).
   - ~~activer le raster remplace la config de tramage et perd `widePixels`~~ :
     corrigé après D1, `setRasterEnabledAtom` ne change plus que le mode et
     l'intensité, et remplace aussi Ostromoukhov qu'il oubliait ;
-  - avec le seuil « loin » unique, `isolated` vaut 0 sur le Plus : la mesure
-    de D3 n'y dit rien. Seuil à revoir en D3 ;
+  - ~~avec le seuil « loin » unique, `isolated` vaut 0 sur le Plus~~ :
+    corrigé en D3, le Plus compte loin au-delà de deux niveaux sur le vert
+    (`4 × 34²`), le classique au-delà d'un (`4 × 128²`) ;
   - le banc reprend le chemin CPU (`cpu-processor.ts`) ; l'app en `auto`
     passe par le GPU, sa palette peut différer ;
   - `{ scaleX, scaleY }` est déclaré en ligne dans `hasWidePixels` et
@@ -366,10 +441,11 @@ Relevé du 2026-12-01 sur `main` (`5afa10a`).
 ### D3 — Seuil de contraste du tramage
 
 - La distance OKLab exposée par `getDistanceFn` (D-Q8).
-- Un curseur « Seuil de contraste » : au-delà, le pixel prend la couleur la
-  plus proche, sans tramage. Premier branchement dans Yliluoma2, puis la
-  diffusion d'erreur.
-- La borne d'erreur de ±64 devient réglable, si le banc montre que ça aide.
+- Un curseur « Seuil de contraste » : au-delà, le pixel est de moins en
+  moins tramé, jusqu'à prendre la couleur la plus proche. Revu par D-Q19 :
+  rampe plutôt que coupure nette, et les dix modes d'un coup, par la carte
+  de D2, au lieu de Yliluoma 2 puis la diffusion d'erreur.
+- ~~La borne d'erreur de ±64 devient réglable~~ : écarté par D-Q20.
 
 ## Écarté pour l'instant
 

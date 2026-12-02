@@ -5,11 +5,17 @@ import { getPaletteForHardware } from './cpc-palette'
 import { CPC_MODE_CONFIG, hasWidePixels } from './mode-config'
 
 /**
- * Two neighbours further apart than one classic level on green (the widest
- * channel: 4 × 128²) jar the eye, on either machine. Plus levels are only 17
- * apart, so a Plus-sized threshold would flag every dithered pixel.
+ * Squared redmean distance above which two neighbours jar the eye, measured
+ * on green (the widest channel, weight 4). Classic: more than one level
+ * (128). Plus: more than two levels (2 × 17): one level flags a dithered
+ * pixel in five, and the count holds steady from 34 to 64 (4 652 then 4 442
+ * pixels on the mode 0 bench), the specks a graphist would see. With the
+ * classic threshold no Plus pixel would ever count as isolated.
  */
-const FAR_APART = 4 * 128 ** 2
+const FAR_APART: Record<CPCHardware, number> = {
+  classic: 4 * 128 ** 2,
+  plus: 4 * 34 ** 2
+}
 
 /**
  * A screen picks each image's palette the way the app does, so the bench
@@ -35,7 +41,7 @@ function screen(hardware: CPCHardware, mode: '0' | '1'): BenchScreen {
           paletteStrategy: 'exhaustive-contrast'
         }
       }).quantize(nColors),
-    farApart: FAR_APART,
+    farApart: FAR_APART[hardware],
     widePixels: hasWidePixels({ scaleX, scaleY })
   }
 }

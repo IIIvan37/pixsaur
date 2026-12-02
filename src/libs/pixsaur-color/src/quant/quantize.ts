@@ -50,6 +50,12 @@ export type DitheringConfig = {
    * less error and ordered modes a smaller threshold. Absent means 0.
    */
   edgeAttenuation?: number
+  /**
+   * Contrast threshold (D3), in OKLab units: a pixel whose two closest
+   * colours are further apart than this is dithered less, then not at all a
+   * ramp further. Absent means no threshold.
+   */
+  contrastThreshold?: number
 }
 
 /** The dithering a new project starts with. */

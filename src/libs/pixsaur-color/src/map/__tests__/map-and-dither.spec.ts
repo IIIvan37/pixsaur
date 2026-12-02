@@ -13,6 +13,7 @@ import {
   mapAndDither,
   mapAndDitherWithDynamicPalette
 } from '../map-and-dither'
+import { DITHERING_MODES } from './dithering-fixtures'
 
 // Mock logger to avoid console output in tests
 vi.mock('@/core', async (importOriginal) => {
@@ -30,19 +31,7 @@ vi.mock('@/core', async (importOriginal) => {
 })
 
 /** Every mode the registry knows — both entry points must accept all of them. */
-const ALL_DITHERING_MODES = [
-  'none',
-  'floydSteinberg',
-  'bayer2x2',
-  'bayer4x4',
-  'bayer8x8',
-  'atkinson',
-  'halftone4x4',
-  'ylioluma1',
-  'ylioluma2',
-  'blueNoise',
-  'ostromoukhov'
-] as const
+const ALL_DITHERING_MODES = ['none', ...DITHERING_MODES] as const
 
 describe('Map and Dither', () => {
   let testPalette: Vector[]

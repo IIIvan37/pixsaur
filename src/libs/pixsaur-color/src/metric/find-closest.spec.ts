@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Vector } from '../type'
 import { euclideanDistance, weightedRGBDistance } from './distance'
-import { findClosestColorIndex } from './find-closest'
+import { findClosestColorIndex, findTwoClosest } from './find-closest'
 
 describe('findClosestColorIndex', () => {
   it('should find the closest color using euclidean distance', () => {
@@ -102,5 +102,60 @@ describe('findClosestColorIndex', () => {
     expect(
       findClosestColorIndex([10, 0, 0], palette, euclideanDistance, 0b101)
     ).toBe(2)
+  })
+})
+
+describe('findTwoClosest', () => {
+  const greys: Vector[] = [
+    [0, 0, 0],
+    [100, 100, 100],
+    [160, 160, 160],
+    [255, 255, 255]
+  ]
+  const pairFor = (color: Vector, allowed?: number) => {
+    const pair = { best: -1, second: -1 }
+    findTwoClosest(color, greys, euclideanDistance, allowed, pair)
+    return pair
+  }
+
+  it('gives the closest colour then the next one', () => {
+    expect(pairFor([120, 120, 120])).toEqual({ best: 1, second: 2 })
+  })
+
+  it('keeps the order when the closer colour comes later', () => {
+    expect(pairFor([150, 150, 150])).toEqual({ best: 2, second: 1 })
+  })
+
+  it('only looks at the allowed colours', () => {
+    expect(pairFor([120, 120, 120], 0b1001)).toEqual({ best: 0, second: 3 })
+  })
+
+  it('keeps the first of two colours as close as each other', () => {
+    const pair = { best: -1, second: -1 }
+    findTwoClosest(
+      [128, 128, 128],
+      [greys[1], greys[1]],
+      euclideanDistance,
+      undefined,
+      pair
+    )
+
+    expect(pair).toEqual({ best: 0, second: 1 })
+  })
+
+  it('keeps the first of two equally close runners-up', () => {
+    const pair = { best: -1, second: -1 }
+    const palette = [greys[1], greys[0], greys[0]]
+    findTwoClosest([100, 100, 100], palette, euclideanDistance, undefined, pair)
+
+    expect(pair.second).toBe(1)
+  })
+
+  it('has no colour at all when the mask allows none', () => {
+    expect(pairFor([120, 120, 120], 0)).toEqual({ best: -1, second: -1 })
+  })
+
+  it('has no second colour when the mask allows one', () => {
+    expect(pairFor([120, 120, 120], 0b0100)).toEqual({ best: 2, second: -1 })
   })
 })

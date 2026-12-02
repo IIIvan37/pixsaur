@@ -176,3 +176,46 @@ describe('DitheringControls — edge attenuation', () => {
     expect(store.get(ditheringAtom).edgeAttenuation).toBe(1)
   })
 })
+
+describe('DitheringControls — contrast threshold', () => {
+  const CONTRAST_THRESHOLD = { name: /seuil de contraste/i }
+
+  it('hides the slider with dithering off', () => {
+    renderControls(seedStore(1, { mode: 'none' }))
+
+    expect(
+      screen.queryByRole('slider', CONTRAST_THRESHOLD)
+    ).not.toBeInTheDocument()
+  })
+
+  it('shows no threshold as the top of the slider', () => {
+    renderControls(seedStore(1, { contrastThreshold: undefined }))
+
+    expect(screen.getByRole('slider', CONTRAST_THRESHOLD)).toHaveAttribute(
+      'aria-valuenow',
+      '100'
+    )
+  })
+
+  it('sets the threshold', async () => {
+    const store = renderControls(seedStore(1))
+
+    await userEvent.type(
+      screen.getByRole('slider', CONTRAST_THRESHOLD),
+      '{Home}'
+    )
+
+    expect(store.get(ditheringAtom).contrastThreshold).toBe(0)
+  })
+
+  it('drops the threshold at the top of the slider', async () => {
+    const store = renderControls(seedStore(1, { contrastThreshold: 0.3 }))
+
+    await userEvent.type(
+      screen.getByRole('slider', CONTRAST_THRESHOLD),
+      '{End}'
+    )
+
+    expect(store.get(ditheringAtom).contrastThreshold).toBeUndefined()
+  })
+})

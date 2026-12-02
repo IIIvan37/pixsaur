@@ -67,11 +67,15 @@ export interface BenchRun {
 }
 
 /** Settings a bench run adds on top of the app's defaults. */
-export type BenchSettings = Pick<DitheringConfig, 'keepHue' | 'edgeAttenuation'>
+export type BenchSettings = Pick<
+  DitheringConfig,
+  'keepHue' | 'edgeAttenuation' | 'contrastThreshold'
+>
 
 /**
  * One bench image on one screen, through every algorithm, with the app's
- * default settings. `settings` adds the D4 rule or the D2 attenuation.
+ * default settings. `settings` adds the D4 rule, the D2 attenuation or the D3
+ * contrast threshold.
  */
 export function runBenchImage(
   image: BenchImage,

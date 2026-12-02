@@ -1,14 +1,12 @@
 import type { DitheringConfig } from '../../quant'
-import type { Vector } from '../../type'
 import { mapAndDither, mapAndDitherWithDynamicPalette } from '../map-and-dither'
-
-const blackAndWhite: Vector[] = [
-  [0, 0, 0],
-  [255, 255, 255]
-]
-
-const WIDTH = 8
-const HEIGHT = 8
+import {
+  blackAndWhite,
+  configWith,
+  DITHERING_MODES,
+  HEIGHT,
+  WIDTH
+} from './dithering-fixtures'
 
 /** Grey 100 on the left half, `right` on the right: one vertical contour. */
 function twoFlats(right = 200): Uint8ClampedArray {
@@ -31,16 +29,6 @@ function column(out: Uint8ClampedArray, x: number): number[] {
   return Array.from({ length: HEIGHT }, (_, y) => out[(y * WIDTH + x) * 4])
 }
 
-function configWith(config: Partial<DitheringConfig>): DitheringConfig {
-  return {
-    mode: 'floydSteinberg',
-    intensity: 1,
-    useDiffusionCorrection: false,
-    useOrderedCorrection: false,
-    ...config
-  }
-}
-
 function dither(config: Partial<DitheringConfig>): Uint8ClampedArray {
   return mapAndDither(
     twoFlats(),
@@ -55,18 +43,7 @@ function dither(config: Partial<DitheringConfig>): Uint8ClampedArray {
 const LEFT_OF_CONTOUR = WIDTH / 2 - 1
 
 describe('edge attenuation', () => {
-  it.each([
-    'floydSteinberg',
-    'atkinson',
-    'ostromoukhov',
-    'blueNoise',
-    'bayer2x2',
-    'bayer4x4',
-    'bayer8x8',
-    'halftone4x4',
-    'ylioluma1',
-    'ylioluma2'
-  ] as const)(
+  it.each(DITHERING_MODES)(
     'leaves the contour undithered in %s at full strength',
     (mode) => {
       const out = dither({ mode, edgeAttenuation: 1 })
