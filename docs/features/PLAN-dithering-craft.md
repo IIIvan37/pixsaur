@@ -137,13 +137,13 @@
   - banc (keep-hue, contours 50 %) : seuil 0,3 → tramés −27 %, isolés
     −74 % (classique mode 0 : −43 % / −91 %) ; seuil 0,4 → −7 % / −23 %,
     classique mode 0 inchangé ; le Plus ne bouge presque pas ;
-  - reste : le défaut d'un nouveau projet, test de session ancienne,
-    snapshot D3 du banc, `config.spec.ts`, revue, `simplify`, gate, PR.
-- **Prochaine action** : demander à l'utilisateur le défaut du seuil de
-  contraste pour un nouveau projet, après qu'il a comparé `d3-base` et
-  `d3-c02` … `d3-c05` sur `.bench/dither/index.html` et essayé le curseur.
-  Options : 0,3 ; 0,4 ; pas de seuil par défaut (curseur seulement) ; une
-  autre valeur.
+  - défaut d'un nouveau projet : seuil 0,3 (choix de l'utilisateur) ;
+    session ancienne sans seuil = pas de seuil ; snapshot D3 du banc :
+    `shapes` en classique et Plus mode 0, réglages d'un nouveau projet
+    (`shapes` classique : isolés 44 610 → 4 715) ;
+  - reste : revue, `simplify`, gate, PR.
+- **Prochaine action** : `mattpocock-skills:code-review` de la branche
+  depuis `main`, puis `simplify`, quality gate et PR.
 
 ## Constat de départ
 
