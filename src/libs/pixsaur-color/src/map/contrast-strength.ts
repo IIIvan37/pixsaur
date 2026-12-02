@@ -7,7 +7,7 @@ import type { LinePalette, LinePalettes } from './line-palette'
  * OKLab width of the ramp past the threshold: the strength goes from 0 at
  * the threshold to 1 at threshold + ramp, so no hard frontier shows (D-Q19).
  */
-export const CONTRAST_RAMP = 0.1
+export const CONTRAST_RAMP = 0.2
 
 /**
  * How strongly each pixel must not be dithered because the two colours it
