@@ -125,10 +125,25 @@
   - Ostromoukhov écrit encore à la main son test de bord et son index
     (`idx3 - xStep * 3 + w3`) ; justes aujourd'hui, mais le même piège.
 - **D3 en cours** (D-Q19), branche `feat/dithering-d3`, partie de `main`
-  après la PR #361.
-- **Prochaine action** : D3 outside-in (`new-feature-hexa`) : OKLab dans
-  `getDistanceFn`, puis la carte de contraste en `tdd-cycle`, puis son
-  branchement dans `runDither`, le réglage et le curseur.
+  après la PR #361 :
+  - fait : `srgbToOklab` (`space/oklab.ts`), `oklabDistance` dans
+    `getDistanceFn` ; `findTwoClosest` (`metric/find-closest.ts`), repris
+    par Yliluoma 2 ; `contrastStrengths` (`map/contrast-strength.ts`,
+    rampe `CONTRAST_RAMP` = 0,1) ; `runDither` passe `attenuationMap`, max
+    des contours et du contraste (paramètre `edges` renommé
+    `attenuation`) ; `DitheringConfig.contrastThreshold`, absent = pas de
+    seuil ; curseur « Seuil de contraste » (0–100, le haut = pas de seuil) ;
+    banc `contrast=<0..1>` ;
+  - banc (keep-hue, contours 50 %) : seuil 0,3 → tramés −27 %, isolés
+    −74 % (classique mode 0 : −43 % / −91 %) ; seuil 0,4 → −7 % / −23 %,
+    classique mode 0 inchangé ; le Plus ne bouge presque pas ;
+  - reste : le défaut d'un nouveau projet, test de session ancienne,
+    snapshot D3 du banc, `config.spec.ts`, revue, `simplify`, gate, PR.
+- **Prochaine action** : demander à l'utilisateur le défaut du seuil de
+  contraste pour un nouveau projet, après qu'il a comparé `d3-base` et
+  `d3-c02` … `d3-c05` sur `.bench/dither/index.html` et essayé le curseur.
+  Options : 0,3 ; 0,4 ; pas de seuil par défaut (curseur seulement) ; une
+  autre valeur.
 
 ## Constat de départ
 
