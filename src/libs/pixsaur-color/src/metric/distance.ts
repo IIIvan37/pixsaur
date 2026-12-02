@@ -1,4 +1,4 @@
-import { srgbToOklab } from '../space/oklab'
+import { oklabGap, srgbToOklab } from '../space/oklab'
 import type { ColorSpace, Vector } from '../type'
 
 /**
@@ -149,9 +149,7 @@ export type DistanceFn = (a: Vector, b: Vector) => number
  * reads in OKLab units: black and white are 1 apart.
  */
 export function oklabDistance(a: Vector, b: Vector): number {
-  const p = srgbToOklab(a)
-  const q = srgbToOklab(b)
-  return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2])
+  return oklabGap(srgbToOklab(a), srgbToOklab(b))
 }
 
 export type DistanceMetric =

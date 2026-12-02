@@ -1,6 +1,6 @@
 import type { DistanceFn } from '../metric/distance'
 import { type ClosestPair, findTwoClosest } from '../metric/find-closest'
-import { srgbToOklab } from '../space/oklab'
+import { type Oklab, oklabGap, srgbToOklab } from '../space/oklab'
 import type { LinePalette, LinePalettes } from './line-palette'
 
 /**
@@ -8,8 +8,6 @@ import type { LinePalette, LinePalettes } from './line-palette'
  * the threshold to 1 at threshold + ramp, so no hard frontier shows (D-Q19).
  */
 export const CONTRAST_RAMP = 0.1
-
-type Oklab = [number, number, number]
 
 /**
  * How strongly each pixel must not be dithered because the two colours it
@@ -45,9 +43,7 @@ export function contrastStrengths(
       pixel[2] = bufCS[i * 3 + 2]
       findTwoClosest(pixel, line.paletteCS, distFn, line.allowedAt?.(x), pair)
       if (pair.second < 0) continue
-      const p = oklab[pair.best]
-      const q = oklab[pair.second]
-      const gap = Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2])
+      const gap = oklabGap(oklab[pair.best], oklab[pair.second])
       strengths[i] = Math.min(1, Math.max(0, (gap - threshold) / CONTRAST_RAMP))
     }
   }
