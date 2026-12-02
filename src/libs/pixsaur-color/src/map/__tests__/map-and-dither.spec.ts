@@ -1,13 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { getDistanceFn } from '../../metric/distance'
 import type { Vector } from '../../type'
+import { constantPalettes } from '../line-palette'
 import {
   applyBayerDither,
   applyFloydSteinbergDither,
   applyNoDither,
   applyYliluoma1Dither,
   applyYliluoma2Dither,
-  constantPalettes,
+  isDitheringActive,
   mapAndDither,
   mapAndDitherWithDynamicPalette
 } from '../map-and-dither'
@@ -793,5 +794,15 @@ describe('Map and Dither', () => {
       expect(result[1]).toBe(0)
       expect(result[2]).toBe(0)
     })
+  })
+})
+
+describe('isDitheringActive', () => {
+  it.each([
+    ['bayer4x4', 1, true],
+    ['bayer4x4', 0, false],
+    ['none', 1, false]
+  ] as const)('is %s at intensity %s → %s', (mode, intensity, expected) => {
+    expect(isDitheringActive({ mode, intensity })).toBe(expected)
   })
 })

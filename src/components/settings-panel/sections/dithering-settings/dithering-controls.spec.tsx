@@ -123,3 +123,27 @@ describe('DitheringControls — denoise', () => {
     expect(store.get(denoiseAtom)).toBe(false)
   })
 })
+
+describe('DitheringControls — keep the hue', () => {
+  const KEEP_HUE = { name: /garder la teinte/i }
+
+  it('offers the switch whatever the mode', () => {
+    renderControls(seedStore(1))
+
+    expect(screen.getByRole('switch', KEEP_HUE)).toBeInTheDocument()
+  })
+
+  it('hides the switch with dithering off', () => {
+    renderControls(seedStore(1, { mode: 'none' }))
+
+    expect(screen.queryByRole('switch', KEEP_HUE)).not.toBeInTheDocument()
+  })
+
+  it('turns the rule off', async () => {
+    const store = renderControls(seedStore(1))
+
+    await userEvent.click(screen.getByRole('switch', KEEP_HUE))
+
+    expect(store.get(ditheringAtom).keepHue).toBe(false)
+  })
+})

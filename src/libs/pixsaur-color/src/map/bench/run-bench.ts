@@ -8,6 +8,7 @@ import { mapAndDither } from '../map-and-dither'
 import type { BenchImage } from './fixtures'
 import {
   countDitheredPixels,
+  countHueLost,
   countIsolatedPixels,
   nearestColours
 } from './metrics'
@@ -52,6 +53,8 @@ export interface BenchMeasures {
   ditheredOnEdges: number
   /** Pixels far from every neighbour. */
   isolated: number
+  /** Neutral pixels where two colours of the source's hue bracket it. */
+  hueLost: number
 }
 
 export interface BenchRun {
@@ -62,10 +65,14 @@ export interface BenchRun {
   measures: BenchMeasures
 }
 
-/** One bench image on one screen, through every algorithm, with the app's default settings. */
+/**
+ * One bench image on one screen, through every algorithm, with the app's
+ * default settings. `keepHue` adds the D4 rule on top of them.
+ */
 export function runBenchImage(
   image: BenchImage,
-  screen: BenchScreen
+  screen: BenchScreen,
+  keepHue?: boolean
 ): BenchRun[] {
   const { width, height, farApart } = screen
   // The app's default denoise (D-Q10), wide pixels counted twice as far.
@@ -83,7 +90,8 @@ export function runBenchImage(
       {
         ...DEFAULT_DITHERING_CONFIG,
         mode: algorithm,
-        widePixels: screen.widePixels
+        widePixels: screen.widePixels,
+        keepHue
       },
       'RGB'
     )
@@ -95,7 +103,8 @@ export function runBenchImage(
       measures: {
         dithered: countDitheredPixels(nearest, output),
         ditheredOnEdges: countDitheredPixels(nearest, output, image.edges),
-        isolated: countIsolatedPixels(output, width, height, farApart)
+        isolated: countIsolatedPixels(output, width, height, farApart),
+        hueLost: countHueLost(source, output, palette)
       }
     }
   })

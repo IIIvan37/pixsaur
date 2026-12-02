@@ -2,6 +2,16 @@ import type { Vector } from '../type'
 import type { DistanceFn } from './distance'
 import { euclideanDistance } from './distance'
 
+/** The palette indices a pixel may take: bit `i` allows `palette[i]`. */
+export type CandidateMask = number
+
+/** A candidate mask that allows every color of a palette. */
+export const ALL_COLORS: CandidateMask = -1
+
+export function isAllowed(mask: CandidateMask, index: number): boolean {
+  return ((mask >>> index) & 1) === 1
+}
+
 /**
  * Finds the index of the closest color in a palette to the given color.
  * Uses a specified distance function for comparison.
@@ -9,6 +19,8 @@ import { euclideanDistance } from './distance'
  * @param color - The color to match
  * @param palette - The palette of colors to search
  * @param distFn - The distance function to use for comparison
+ * @param allowed - Bitmask of the candidate indices (bit `i` for
+ *   `palette[i]`); all of them by default. Must allow at least one.
  * @returns The index of the closest color in the palette
  * @throws {Error} If the palette is empty
  *
@@ -25,18 +37,20 @@ import { euclideanDistance } from './distance'
 export function findClosestColorIndex(
   color: Vector | Float32Array,
   palette: readonly Vector[] | readonly Float32Array[],
-  distFn: DistanceFn
+  distFn: DistanceFn,
+  allowed: CandidateMask = ALL_COLORS
 ): number {
   if (palette.length === 0) {
     throw new Error('Palette cannot be empty')
   }
 
-  let bestIndex = 0
-  let bestDistance = distFn(color, palette[0])
+  let bestIndex = -1
+  let bestDistance = 0
 
-  for (let i = 1; i < palette.length; i++) {
+  for (let i = 0; i < palette.length; i++) {
+    if (!isAllowed(allowed, i)) continue
     const distance = distFn(color, palette[i])
-    if (distance < bestDistance) {
+    if (bestIndex < 0 || distance < bestDistance) {
       bestDistance = distance
       bestIndex = i
     }

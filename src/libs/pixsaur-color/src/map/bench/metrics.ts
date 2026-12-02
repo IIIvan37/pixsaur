@@ -1,5 +1,6 @@
 import { redmeanDistance } from '../../metric/distance'
 import type { Vector } from '../../type'
+import { findHueBracket, isNeutral } from '../keep-hue'
 import { mapToNearest } from '../map-to-nearest'
 
 /** The source mapped to its nearest palette colours, without dithering (RGBA). */
@@ -91,6 +92,26 @@ export function countIsolatedPixels(
       }
       if (!close) count++
     }
+  }
+  return count
+}
+
+/**
+ * How many pixels came out neutral (grey, black, white) although two
+ * colours of the source pixel's hue bracket it: the hue a graphist keeps
+ * (D-Q12).
+ */
+export function countHueLost(
+  source: Uint8ClampedArray,
+  output: Uint8ClampedArray,
+  palette: Vector[]
+): number {
+  let count = 0
+  for (let i = 0; i < source.length; i += 4) {
+    const drawn: Vector = [output[i], output[i + 1], output[i + 2]]
+    if (!isNeutral(drawn)) continue
+    const pixel: Vector = [source[i], source[i + 1], source[i + 2]]
+    if (findHueBracket(pixel, palette, redmeanDistance)) count++
   }
   return count
 }

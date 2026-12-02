@@ -1,6 +1,7 @@
 import type { Vector } from '../../type'
 import {
   countDitheredPixels,
+  countHueLost,
   countIsolatedPixels,
   nearestColours
 } from './metrics'
@@ -65,5 +66,30 @@ describe('countIsolatedPixels', () => {
     const output = rgba(B, B, B, B, grey, B, B, B, B)
 
     expect(countIsolatedPixels(output, 3, 3, FAR)).toBe(0)
+  })
+})
+
+describe('countHueLost', () => {
+  const BLUES: Vector[] = [
+    [128, 128, 128],
+    [0, 128, 255],
+    [128, 128, 255]
+  ]
+  const GREYISH_BLUE: Vector = [110, 120, 150]
+
+  it('counts a grey drawn where two blues bracket the source', () => {
+    expect(countHueLost(rgba(GREYISH_BLUE), rgba([128, 128, 128]), BLUES)).toBe(
+      1
+    )
+  })
+
+  it('ignores a blue drawn there', () => {
+    expect(countHueLost(rgba(GREYISH_BLUE), rgba([0, 128, 255]), BLUES)).toBe(0)
+  })
+
+  it('ignores a grey drawn where nothing brackets the source', () => {
+    expect(
+      countHueLost(rgba(GREYISH_BLUE), rgba([128, 128, 128]), BLUES.slice(0, 2))
+    ).toBe(0)
   })
 })

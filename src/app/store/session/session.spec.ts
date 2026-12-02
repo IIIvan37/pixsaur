@@ -100,6 +100,18 @@ describe('restoreSessionAtom', () => {
     expect(store.get(ditheringAtom).widePixels).toBeUndefined()
   })
 
+  it('keeps the hue rule off for a session saved before it existed', async () => {
+    const store = createStore()
+    const snapshot: SessionSnapshot = {
+      ...baseSnapshot(),
+      dithering: { mode: 'bayer4x4', intensity: 0.5 }
+    }
+
+    await store.set(restoreSessionAtom, snapshot)
+
+    expect(store.get(ditheringAtom).keepHue).toBeUndefined()
+  })
+
   it('keeps the denoise off for a session saved before it existed', async () => {
     const store = createStore()
     const { denoise: _, ...saved } = baseSnapshot()
