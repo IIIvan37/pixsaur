@@ -109,9 +109,6 @@ export function hueKeepingPalettes(
   distFn: DistanceFn
 ): LinePalettes {
   const height = source.length / 3 / width
-  // One array for the image: Ostromoukhov's reverse lines also ask for x = -1,
-  // the last pixel of the line above.
-  const masks = new Int32Array(width * height).fill(ALL_COLORS)
   const pixel = new Float32Array(3)
   const huesByPalette = new Map<readonly Vector[], PaletteHues>()
   const lines: LinePalette[] = []
@@ -127,17 +124,19 @@ export function hueKeepingPalettes(
       hues = paletteHues(colours)
       huesByPalette.set(colours, hues)
     }
-    const rowStart = y * width
-    for (let i = rowStart; i < rowStart + width; i++) {
-      pixel[0] = source[i * 3]
-      pixel[1] = source[i * 3 + 1]
-      pixel[2] = source[i * 3 + 2]
+    const masks = new Int32Array(width)
+    const rowStart = y * width * 3
+    for (let x = 0; x < width; x++) {
+      const i = rowStart + x * 3
+      pixel[0] = source[i]
+      pixel[1] = source[i + 1]
+      pixel[2] = source[i + 2]
       const bracket = bracketIn(pixel, colours, hues, distFn)
-      masks[i] = bracket
+      masks[x] = bracket
         ? (1 << bracket.darker) | (1 << bracket.lighter)
         : ALL_COLORS
     }
-    lines.push({ ...line, allowedAt: (x) => masks[rowStart + x] })
+    lines.push({ ...line, allowedAt: (x) => masks[x] })
   }
   return (y) => lines[y]
 }
