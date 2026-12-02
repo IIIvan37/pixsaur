@@ -864,6 +864,14 @@ import {
   type LinePalettes
 } from './line-palette'
 
+/** Floyd-Steinberg neighbours as [dx, dy, weight]. */
+const FS_KERNEL: readonly (readonly [number, number, number])[] = [
+  [1, 0, 7 / 16],
+  [-1, 1, 3 / 16],
+  [0, 1, 5 / 16],
+  [1, 1, 1 / 16]
+]
+
 export function applyFloydSteinbergDither({
   bufCS,
   width,
@@ -877,14 +885,10 @@ export function applyFloydSteinbergDither({
 }: ErrorDiffusionDitherParams): Uint8ClampedArray {
   const out = new Uint8ClampedArray(width * height * 4)
   const pixelCS = new Float32Array(3)
-  const w3 = width * 3
 
-  // Floyd-Steinberg diffusion pattern: right 7/16, down-left 3/16, down 5/16, down-right 1/16
-  const offsets = [3, -3 + w3, w3, 3 + w3]
-  const baseWeights = [7 / 16, 3 / 16, 5 / 16, 1 / 16]
   const weights = diffusionWeights(
-    baseWeights,
-    [true, false, false, false],
+    FS_KERNEL.map(([, , weight]) => weight),
+    FS_KERNEL.map(([, dy]) => dy === 0),
     widePixels
   ).map((w) => w * intensity)
 
@@ -894,11 +898,9 @@ export function applyFloydSteinbergDither({
     height,
     out,
     pixelCS,
-    w3,
     paletteCS: [],
     paletteOut: [],
     distFn,
-    offsets,
     weights,
     bounds: computePaletteBounds([]),
     correction,
@@ -934,9 +936,7 @@ interface FloydSteinbergContext extends LinePaletteHolder {
   height: number
   out: Uint8ClampedArray
   pixelCS: Float32Array
-  w3: number
   distFn: DistanceFn
-  offsets: number[]
   weights: number[]
   correction: DiffusionCorrectionOptions
   edges?: Float32Array
@@ -976,9 +976,6 @@ function processFloydSteinbergPixel(
   distributeFloydSteinbergError(x, y, pixelCS, paletteCS[bestIndex], context)
 }
 
-/** Column step of each Floyd-Steinberg neighbour, in `offsets` order. */
-const FS_DX = [1, -1, 0, 1]
-
 /**
  * Helper function to distribute Floyd-Steinberg dithering error
  * Reduces cognitive complexity by extracting error diffusion logic
@@ -990,10 +987,9 @@ function distributeFloydSteinbergError(
   paletteColor: Float32Array,
   context: FloydSteinbergContext
 ): void {
-  const { bufCS, width, height, offsets, weights } = context
+  const { bufCS, width, height, weights } = context
 
   const at = y * width + x
-  const idx3 = at * 3
 
   // Compute quantization error
   const err0 = clampErrorValue(pixel[0] - paletteColor[0], context.correction)
@@ -1001,12 +997,14 @@ function distributeFloydSteinbergError(
   const err2 = clampErrorValue(pixel[2] - paletteColor[2], context.correction)
 
   // Distribute error to neighboring pixels
-  for (let k = 0; k < 4; k++) {
-    const tx = x + FS_DX[k]
-    const ty = y + (k > 0 ? 1 : 0)
+  for (let k = 0; k < FS_KERNEL.length; k++) {
+    const [dx, dy] = FS_KERNEL[k]
+    const tx = x + dx
+    const ty = y + dy
     if (tx >= 0 && tx < width && ty >= 0 && ty < height) {
-      const t3 = idx3 + offsets[k]
-      const weight = weights[k] * errorPassing(context.edges, at, t3 / 3)
+      const target = ty * width + tx
+      const t3 = target * 3
+      const weight = weights[k] * errorPassing(context.edges, at, target)
       bufCS[t3 + 0] += err0 * weight
       bufCS[t3 + 1] += err1 * weight
       bufCS[t3 + 2] += err2 * weight
