@@ -1,3 +1,4 @@
+import { srgbToOklab } from '../space/oklab'
 import type { ColorSpace, Vector } from '../type'
 
 /**
@@ -142,19 +143,31 @@ export function deltaE2000Distance(a: Vector, b: Vector): number {
 
 export type DistanceFn = (a: Vector, b: Vector) => number
 
+/**
+ * Distance between two sRGB colours in OKLab (D-Q8). Unlike the other
+ * metrics here it is the plain distance, not its square, so a threshold
+ * reads in OKLab units: black and white are 1 apart.
+ */
+export function oklabDistance(a: Vector, b: Vector): number {
+  const p = srgbToOklab(a)
+  const q = srgbToOklab(b)
+  return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2])
+}
+
 export type DistanceMetric =
   | 'euclidean'
   | 'weighted-rgb'
   | 'redmean'
   | 'cie76'
   | 'deltaE2000'
+  | 'oklab'
 
 export const DISTANCE_METRICS_BY_COLORSPACE: Record<
   ColorSpace,
   DistanceMetric[]
 > = {
   // redmean (dithertron) par défaut: perception couleur plus fine que weighted-rgb
-  RGB: ['redmean', 'weighted-rgb', 'euclidean']
+  RGB: ['redmean', 'weighted-rgb', 'euclidean', 'oklab']
 }
 
 const distanceFnFromMetric: Record<DistanceMetric, DistanceFn> = {
@@ -162,7 +175,8 @@ const distanceFnFromMetric: Record<DistanceMetric, DistanceFn> = {
   'weighted-rgb': weightedRGBDistance,
   redmean: redmeanDistance,
   cie76: cie76Distance,
-  deltaE2000: deltaE2000Distance
+  deltaE2000: deltaE2000Distance,
+  oklab: oklabDistance
 }
 
 /**

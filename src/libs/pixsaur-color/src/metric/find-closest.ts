@@ -59,6 +59,45 @@ export function findClosestColorIndex(
   return bestIndex
 }
 
+/** Palette indices of the closest colour and the next one (-1: none). */
+export interface ClosestPair {
+  best: number
+  second: number
+}
+
+/**
+ * Writes into `out` the two allowed palette colours closest to `color`. Takes
+ * `out` from the caller so a per-pixel loop allocates nothing.
+ */
+export function findTwoClosest(
+  color: Vector | Float32Array,
+  palette: readonly Vector[] | readonly Float32Array[],
+  distFn: DistanceFn,
+  allowed: CandidateMask = ALL_COLORS,
+  out: ClosestPair = { best: -1, second: -1 }
+): ClosestPair {
+  let best = -1
+  let second = -1
+  let bestD = Infinity
+  let secondD = Infinity
+  for (let p = 0; p < palette.length; p++) {
+    if (!isAllowed(allowed, p)) continue
+    const d = distFn(color, palette[p])
+    if (d < bestD) {
+      second = best
+      secondD = bestD
+      best = p
+      bestD = d
+    } else if (d < secondD) {
+      second = p
+      secondD = d
+    }
+  }
+  out.best = best
+  out.second = second
+  return out
+}
+
 /**
  * Simple squared Euclidean distance for RGB colors.
  * Optimized inline version for performance-critical code paths.

@@ -1,6 +1,7 @@
 import type { DitheringConfig } from '../../quant'
 import type { Vector } from '../../type'
 import { mapAndDither, mapAndDitherWithDynamicPalette } from '../map-and-dither'
+import { DITHERING_MODES } from './dithering-modes'
 
 const blackAndWhite: Vector[] = [
   [0, 0, 0],
@@ -55,18 +56,7 @@ function dither(config: Partial<DitheringConfig>): Uint8ClampedArray {
 const LEFT_OF_CONTOUR = WIDTH / 2 - 1
 
 describe('edge attenuation', () => {
-  it.each([
-    'floydSteinberg',
-    'atkinson',
-    'ostromoukhov',
-    'blueNoise',
-    'bayer2x2',
-    'bayer4x4',
-    'bayer8x8',
-    'halftone4x4',
-    'ylioluma1',
-    'ylioluma2'
-  ] as const)(
+  it.each(DITHERING_MODES)(
     'leaves the contour undithered in %s at full strength',
     (mode) => {
       const out = dither({ mode, edgeAttenuation: 1 })

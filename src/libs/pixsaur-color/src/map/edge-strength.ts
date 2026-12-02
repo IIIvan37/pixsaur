@@ -68,20 +68,21 @@ export function edgeStrengths(
 
 /**
  * Share of a diffused error that crosses from pixel `from` to pixel `to`: a
- * contour pixel neither sends nor receives, or it would still be dithered.
+ * fully spared pixel (contour or contrast) neither sends nor receives, or it
+ * would still be dithered.
  */
 export function errorPassing(
-  edges: Float32Array | undefined,
+  attenuation: Float32Array | undefined,
   from: number,
   to: number
 ): number {
-  return edges ? 1 - Math.max(edges[from], edges[to]) : 1
+  return attenuation ? 1 - Math.max(attenuation[from], attenuation[to]) : 1
 }
 
 /** Share of an ordered threshold that pixel `at` keeps. */
 export function thresholdKept(
-  edges: Float32Array | undefined,
+  attenuation: Float32Array | undefined,
   at: number
 ): number {
-  return edges ? 1 - edges[at] : 1
+  return attenuation ? 1 - attenuation[at] : 1
 }
