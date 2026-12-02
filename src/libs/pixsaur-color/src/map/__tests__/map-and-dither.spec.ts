@@ -291,6 +291,31 @@ describe('Map and Dither', () => {
       expect(result).toBeInstanceOf(Uint8ClampedArray)
       expect(result).toHaveLength(8)
     })
+
+    it('sends the error of column 0 to the pixel below', () => {
+      // 179 → white, error −76; the pixel below gets 5/16 of it: 140 → 116,
+      // closer to black. Without that error it would stay white.
+      const result = applyFloydSteinbergDither({
+        bufCS: new Float32Array([179, 179, 179, 140, 140, 140]),
+        width: 1,
+        height: 2,
+        palettes: constantPalettes({
+          paletteCS: [
+            new Float32Array([0, 0, 0]),
+            new Float32Array([255, 255, 255])
+          ],
+          paletteOut: [
+            new Uint8ClampedArray([0, 0, 0, 255]),
+            new Uint8ClampedArray([255, 255, 255, 255])
+          ]
+        }),
+        distFn: getDistanceFn('RGB', 'euclidean'),
+        intensity: 1,
+        correction: { enabled: false, errorClamp: 64 }
+      })
+
+      expect(result[4]).toBe(0)
+    })
   })
 
   describe('applyBayerDither', () => {
