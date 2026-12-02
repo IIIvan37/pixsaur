@@ -1,6 +1,6 @@
 # PLAN — Un tramage de graphiste
 
-**Date** : 2026-12-01 · **Statut** : cadrage clos, D0 et D1 livrées, D1b à D3 à livrer · **Branches** : une par tranche, `feat/dithering-d<n>`
+**Date** : 2026-12-01 · **Statut** : cadrage clos, D0, D1 et D1b livrées, D4 en cours, D2 et D3 à livrer · **Branches** : une par tranche, `feat/dithering-d<n>`
 
 > Le tramage actuel applique la même règle partout : même matrice, même
 > diffusion, que le pixel soit dans un aplat ou sur un contour, en mode 0 ou en
@@ -15,7 +15,8 @@
 ## Où on en est
 
 - **Cadrage clos** le 2026-12-01 (D-Q1 à D-Q9) ; D-Q10 à D-Q13 ajoutées en
-  D1 et D1b, D-Q14 et D-Q15 au jugement et à la revue de D1b (2026-12-02).
+  D1 et D1b, D-Q14 et D-Q15 au jugement et à la revue de D1b, D-Q16 au début
+  de D4 et D-Q17 au choix de la règle (2026-12-02).
 - **D0 livrée** par la PR #354 : banc générique dans
   `src/libs/pixsaur-color/src/map/bench/`, faits CPC dans
   `src/domain/cpc/dither-bench-screens.ts`, spec
@@ -27,27 +28,59 @@
   838 → 252, Floyd-Steinberg 11 694 → 6 566.
 - **Raster corrigé** par la PR #356 : activer le raster garde `widePixels`
   et les corrections (D-Q6), et remplace Ostromoukhov par Bayer 2×2.
-- **D1b livrée** par la PR #357, jugée dans l'app (fenêtre 2:1 en mode 0) :
-  - `denoiseAtom` : actif pour un nouveau projet, inactif pour une session
-    ancienne (`denoise ?? false`) ;
-  - `prepareDitherSource` (`src/domain/cpc/dither-source.ts`) porte les
-    pixels larges et le débruitage, sans débruitage hors tramage (D-Q15) ni
-    sous mapping distinct ; `ditherImage` et `ditherRaster`
-    (`src/raster/application/`) l'appellent ;
-  - capacité `sharedDitherSource` (standard et raster, D-Q14), qui remplace
-    `widePixels` de D1 ; l'interrupteur « Débruitage avant tramage » se
-    masque sans tramage ;
-  - banc : le débruitage vit dans `runBenchImage`. Classique mode 0, pixels
-    isolés `d1` → `d1b` : Bayer 4×4 252 → 283, Floyd-Steinberg
-    6 566 → 6 709, Atkinson 913 → 838, Ostromoukhov 5 494 → 5 555.
-- **Limites connues du rendu** : gris au milieu du dégradé bleu du classique
-  (palette, D4) ; fond du disque cyan et rose en classique mode 1 (stratégie
-  `exhaustive-contrast`).
+- **D1b livrée** par la PR #357 : `denoiseAtom` (actif pour un nouveau projet),
+  `prepareDitherSource` (`src/domain/cpc/dither-source.ts`) appelé par
+  `ditherImage` et `ditherRaster`, capacité `sharedDitherSource` (D-Q14,
+  D-Q15).
+- **D4 en cours** (D-Q16, D-Q17), sur `feat/dithering-d4` :
+  - `hueKeepingPalettes` (`src/libs/pixsaur-color/src/map/keep-hue.ts`)
+    donne à chaque ligne un masque `allowedAt(x)`, calculé sur le pixel
+    source avant le tramage ; les modes le passent à `findClosestColorIndex`
+    par `closestIndex` ou `writeClosest`, Yliluoma2 l'applique dans sa
+    propre boucle ;
+  - règle `pair` retenue (D-Q17) : `DitheringConfig.keepHue` est un
+    booléen ; sans lui, le rendu ne change pas ;
+  - interrupteur « Garder la teinte » : actif pour un nouveau projet
+    (`ditheringAtom`), inactif pour une session ancienne, masqué sans
+    tramage ;
+    `runDither` n'applique la règle que si le tramage tourne
+    (`isDitheringActive`, déplacé dans `map-and-dither.ts`) ;
+  - une palette de ligne de plus de 31 couleurs garde la recherche sans
+    masque (masque sur 32 bits) ; sans effet sur CPC (16 couleurs au plus) ;
+  - sous mapping distinct, l'interrupteur reste visible sans effet, comme
+    celui du débruitage ;
+  - banc : mesure `hueLost`, `pnpm bench:dither <label> [keep-hue]`.
+    La spec fige aussi la cible de D4 (dégradé vertical, classique mode 0)
+    avec la règle active. `hueLost` y vaut 0 par construction : il ne mesure
+    pas la bande grisâtre visible au milieu (cause non établie).
+    Pixels isolés en classique mode 0 : sans règle 20 636, `pair` 137 371
+    (`neutrals`, retirée : 192 081) ;
+  - gate : 259 fichiers de test verts, jscpd 29 clones (= base), knip
+    = base, Stryker 83,58 %, sans survivant dans le code de D4 ;
+  - revue `code-review` faite et corrigée (types `LinePalette` dans
+    `line-palette.ts`, `CandidateMask` et `isAllowed` dans
+    `find-closest.ts`, `writeClosest` partagé par Bayer, blue noise et
+    Yliluoma1) ;
+  - `simplify` fait : garde unique dans `runDither`, masques calculés
+    d'avance (plus de copie de l'image ni de cache par ligne), teintes de
+    la palette calculées une fois, `closestIndex` partagé, `ALL_COLORS` ;
+  - reste : commit, PR. La PR signale la hausse des pixels
+    isolés, règle active par défaut.
+- **Limites connues du rendu** : fond du disque cyan et rose en classique
+  mode 1 (stratégie `exhaustive-contrast`) ; avec `pair`, haut du dégradé
+  bleu en aplat marine et bande grisâtre au milieu.
+- **Bug trouvé, non corrigé** : sur les lignes de droite à gauche,
+  Ostromoukhov traite aussi `x = -1` (`map-and-dither.ts`, condition
+  `x >= xEnd` avec `xEnd = -1`) et réécrit le dernier pixel de la ligne du
+  dessus. Antérieur à D4 ; le corriger change les snapshots d'Ostromoukhov.
+  `hueKeepingPalettes` garde un tableau de masques pour toute l'image pour
+  ne pas changer ce rendu.
 - **Suites non faites** : le débruitage se recalcule à chaque cran du curseur
   d'intensité (15 à 30 ms ; atome dédié) ; le filtre bilatéral peut
   précalculer ses poids (gain estimé ×3 à ×5).
-- **Prochaine action** : ouvrir D4 (garder la teinte, D-Q12) sur une branche
-  partie de `main`, en commençant par la relire dans ce plan.
+- **Prochaine action** : commit de D4 et PR (la PR signale la hausse des
+  pixels isolés et le bug d'Ostromoukhov) ; puis proposer la correction du
+  bug dans sa propre PR.
 
 ## Constat de départ
 
@@ -160,6 +193,29 @@ Relevé du 2026-12-01 sur `main` (`5afa10a`).
   de D1b : en mode `none` ou à intensité 0, le chemin standard débruitait
   quand même, le raster non. Les deux chemins ne débruitent plus que si le
   tramage tourne, et l'interrupteur se masque sans tramage.
+- **D-Q16 — Garder la teinte : deux règles comparées au banc.** Décidé le
+  2026-12-02 au début de D4. Aucun mode ne choisit un couple : les onze
+  cherchent la couleur la plus proche du pixel décalé (seuil ou erreur).
+  L'encadrement se calcule sur le pixel source, avant tout décalage : sur le
+  pixel décalé, un seuil Bayer sort la moitié des cellules de l'encadrement
+  et le gris revient (essayé, puis abandonné). `keepHue`
+  (`pixsaur-color/src/map/keep-hue.ts`) donne à chaque `LinePalette` un
+  masque `allowedAt(x)` que les onze modes passent à
+  `findClosestColorIndex`. Quand deux couleurs de la teinte du pixel
+  l'encadrent (une plus sombre, une plus claire), on compare au banc :
+  - `neutrals` : les couleurs neutres sortent des candidats ;
+  - `pair` : seules les deux couleurs qui encadrent restent candidates.
+
+  Exclusion franche, sans pénalité à régler. Si rien n'encadre le pixel, rien
+  ne change. Un interrupteur « Garder la teinte » suit la règle de D-Q6 :
+  actif pour un nouveau projet, inactif pour une session ancienne.
+- **D-Q17 — La règle `pair` est retenue.** Décidé le 2026-12-02 par
+  l'utilisateur, au vu du banc (colonnes `d4-*`). Avec `neutrals`, l'erreur
+  part vers d'autres teintes (orange, sarcelle, magenta sur Floyd-Steinberg
+  classique mode 0) ; `pair` garde la teinte. `neutrals` est retirée et
+  `keepHue` devient un booléen. Comme le débruitage (D-Q15), la règle ne
+  s'applique que si le tramage tourne : sans tramage, elle changerait encore
+  la couleur la plus proche.
 
 
 ## Tranches
