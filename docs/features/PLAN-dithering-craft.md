@@ -1,6 +1,6 @@
 # PLAN — Un tramage de graphiste
 
-**Date** : 2026-12-01 · **Statut** : cadrage clos, D0, D1 et D1b livrées, D4 en cours, D2 et D3 à livrer · **Branches** : une par tranche, `feat/dithering-d<n>`
+**Date** : 2026-12-01 · **Statut** : cadrage clos, D0, D1 et D1b livrées, D4 en revue (PR #358), D2 et D3 à livrer · **Branches** : une par tranche, `feat/dithering-d<n>`
 
 > Le tramage actuel applique la même règle partout : même matrice, même
 > diffusion, que le pixel soit dans un aplat ou sur un contour, en mode 0 ou en
@@ -32,7 +32,7 @@
   `prepareDitherSource` (`src/domain/cpc/dither-source.ts`) appelé par
   `ditherImage` et `ditherRaster`, capacité `sharedDitherSource` (D-Q14,
   D-Q15).
-- **D4 en cours** (D-Q16, D-Q17), sur `feat/dithering-d4` :
+- **D4 livrée par la PR #358** (D-Q16, D-Q17) :
   - `hueKeepingPalettes` (`src/libs/pixsaur-color/src/map/keep-hue.ts`)
     donne à chaque ligne un masque `allowedAt(x)`, calculé sur le pixel
     source avant le tramage ; les modes le passent à `findClosestColorIndex`
@@ -64,23 +64,22 @@
   - `simplify` fait : garde unique dans `runDither`, masques calculés
     d'avance (plus de copie de l'image ni de cache par ligne), teintes de
     la palette calculées une fois, `closestIndex` partagé, `ALL_COLORS` ;
-  - reste : commit, PR. La PR signale la hausse des pixels
-    isolés, règle active par défaut.
+  - la PR signale la hausse des pixels isolés, règle active par défaut.
 - **Limites connues du rendu** : fond du disque cyan et rose en classique
   mode 1 (stratégie `exhaustive-contrast`) ; avec `pair`, haut du dégradé
   bleu en aplat marine et bande grisâtre au milieu.
-- **Bug trouvé, non corrigé** : sur les lignes de droite à gauche,
-  Ostromoukhov traite aussi `x = -1` (`map-and-dither.ts`, condition
-  `x >= xEnd` avec `xEnd = -1`) et réécrit le dernier pixel de la ligne du
-  dessus. Antérieur à D4 ; le corriger change les snapshots d'Ostromoukhov.
-  `hueKeepingPalettes` garde un tableau de masques pour toute l'image pour
-  ne pas changer ce rendu.
+- **Bug d'Ostromoukhov corrigé par la PR #359** : sur les lignes de droite à
+  gauche, la boucle traitait aussi `x = -1` et réécrivait le dernier pixel de
+  la ligne du dessus ; condition `x !== xEnd` désormais. 20 empreintes
+  Ostromoukhov du banc changent. `hueKeepingPalettes` garde encore un tableau
+  de masques pour toute l'image, qui ne servait qu'à figer ce rendu.
 - **Suites non faites** : le débruitage se recalcule à chaque cran du curseur
   d'intensité (15 à 30 ms ; atome dédié) ; le filtre bilatéral peut
   précalculer ses poids (gain estimé ×3 à ×5).
-- **Prochaine action** : commit de D4 et PR (la PR signale la hausse des
-  pixels isolés et le bug d'Ostromoukhov) ; puis proposer la correction du
-  bug dans sa propre PR.
+- **Prochaine action** : après le merge de la PR #359, rebaser
+  `feat/dithering-d4` sur `main`, mettre à jour l'empreinte Ostromoukhov du
+  snapshot D4 et revenir à un tableau de masques par ligne dans
+  `hueKeepingPalettes`.
 
 ## Constat de départ
 
