@@ -9,6 +9,14 @@
 const HORIZONTAL_FACTOR = 0.5
 
 /**
+ * On-screen distance between two horizontal neighbours, a vertical step
+ * being 1: what the denoise and the contour detection measure with.
+ */
+export function horizontalSpacing(widePixels: boolean | undefined): number {
+  return widePixels ? 2 : 1
+}
+
+/**
  * Turns an n × n Bayer matrix into an n × 2n one (width × height), which
  * covers a square on screen. Each row is followed by a copy shifted by n²:
  * this is the 2n × 2n screen-space Bayer sampled once per wide pixel, so the

@@ -5,6 +5,7 @@ import {
 } from '../../quant/quantize'
 import type { Vector } from '../../type'
 import { keepsHue, mapAndDither } from '../map-and-dither'
+import { horizontalSpacing } from '../wide-pixels'
 import type { BenchImage } from './fixtures'
 import {
   countDitheredPixels,
@@ -80,7 +81,7 @@ export function runBenchImage(
   const { width, height, farApart } = screen
   // The app's default denoise (D-Q10), wide pixels counted twice as far.
   const source = denoiseBilateral(image.data, width, height, {
-    horizontalSpacing: screen.widePixels ? 2 : 1
+    horizontalSpacing: horizontalSpacing(screen.widePixels)
   })
   const palette = screen.paletteFor(source)
   const plainNearest = nearestColours(source, palette)

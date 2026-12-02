@@ -5,6 +5,7 @@ import {
 import { getBlueNoiseThresholdRGB } from './blue-noise-texture'
 import {
   diffusionWeights,
+  horizontalSpacing,
   tallBayerMatrix,
   weighHorizontalLess
 } from './wide-pixels'
@@ -371,14 +372,15 @@ function distributeAtkinsonError(
     context.correction
   )
 
+  const at = y * width + x
   for (let k = 0; k < offsets.length; k++) {
     const [dx, dy] = offsets[k]
     const nx = x + dx
     const ny = y + dy
     if (nx >= 0 && nx < width && ny >= 0 && ny < height) {
-      const nIdx = (ny * width + nx) * 3
-      const weight =
-        weights[k] * errorPassing(context.edges, y * width + x, ny * width + nx)
+      const n = ny * width + nx
+      const nIdx = n * 3
+      const weight = weights[k] * errorPassing(context.edges, at, n)
       errorBuf[nIdx + 0] += errR * weight
       errorBuf[nIdx + 1] += errG * weight
       errorBuf[nIdx + 2] += errB * weight
@@ -682,12 +684,12 @@ export function applyBlueNoiseDither({
       // Get decorrelated blue noise thresholds for each RGB channel
       // This prevents pixels from clustering together
       const [tR, tG, tB] = getBlueNoiseThresholdRGB(x, y)
-      const kept = scale * thresholdKept(edges, i)
+      const amplitude = scale * thresholdKept(edges, i)
 
       // Apply per-channel dithering
-      pixelCS[0] = Math.max(0, Math.min(255, origR + tR * kept))
-      pixelCS[1] = Math.max(0, Math.min(255, origG + tG * kept))
-      pixelCS[2] = Math.max(0, Math.min(255, origB + tB * kept))
+      pixelCS[0] = Math.max(0, Math.min(255, origR + tR * amplitude))
+      pixelCS[1] = Math.max(0, Math.min(255, origG + tG * amplitude))
+      pixelCS[2] = Math.max(0, Math.min(255, origB + tB * amplitude))
 
       writeClosest(out, i4, pixelCS, line, x, distFn)
     }
@@ -800,16 +802,13 @@ export function applyOstromoukhovDither({
       // Use average luminance for coefficient lookup
       const avgIntensity = (pixelCS[0] + pixelCS[1] + pixelCS[2]) / 3
       const [right, downLeft, down] = coefficientsFor(avgIntensity)
-      const rightCoef = right * errorPassing(edges, idx, idx + xStep)
-      const downLeftCoef =
-        downLeft * errorPassing(edges, idx, idx + width - xStep)
-      const downCoef = down * errorPassing(edges, idx, idx + width)
 
       // Distribute error to neighbors (serpentine pattern)
       // Right (or left if going right-to-left)
       const rightX = x + xStep
       if (rightX >= 0 && rightX < width) {
         const rightIdx = idx3 + xStep * 3
+        const rightCoef = right * errorPassing(edges, idx, idx + xStep)
         errorBuf[rightIdx + 0] += err0 * rightCoef
         errorBuf[rightIdx + 1] += err1 * rightCoef
         errorBuf[rightIdx + 2] += err2 * rightCoef
@@ -819,6 +818,8 @@ export function applyOstromoukhovDither({
       const downLeftX = x - xStep
       if (y + 1 < height && downLeftX >= 0 && downLeftX < width) {
         const downLeftIdx = idx3 - xStep * 3 + w3
+        const downLeftCoef =
+          downLeft * errorPassing(edges, idx, idx + width - xStep)
         errorBuf[downLeftIdx + 0] += err0 * downLeftCoef
         errorBuf[downLeftIdx + 1] += err1 * downLeftCoef
         errorBuf[downLeftIdx + 2] += err2 * downLeftCoef
@@ -827,6 +828,7 @@ export function applyOstromoukhovDither({
       // Down
       if (y + 1 < height) {
         const downIdx = idx3 + w3
+        const downCoef = down * errorPassing(edges, idx, idx + width)
         errorBuf[downIdx + 0] += err0 * downCoef
         errorBuf[downIdx + 1] += err1 * downCoef
         errorBuf[downIdx + 2] += err2 * downCoef
@@ -987,7 +989,8 @@ function distributeFloydSteinbergError(
 ): void {
   const { bufCS, width, height, offsets, weights } = context
 
-  const idx3 = (y * width + x) * 3
+  const at = y * width + x
+  const idx3 = at * 3
 
   // Compute quantization error
   const err0 = clampErrorValue(pixel[0] - paletteColor[0], context.correction)
@@ -1000,7 +1003,7 @@ function distributeFloydSteinbergError(
     const ty = y + (k > 1 ? 1 : 0)
     if (tx >= 0 && tx < width && ty >= 0 && ty < height) {
       const t3 = idx3 + offsets[k]
-      const weight = weights[k] * errorPassing(context.edges, idx3 / 3, t3 / 3)
+      const weight = weights[k] * errorPassing(context.edges, at, t3 / 3)
       bufCS[t3 + 0] += err0 * weight
       bufCS[t3 + 1] += err1 * weight
       bufCS[t3 + 2] += err2 * weight
@@ -1255,7 +1258,7 @@ function contourStrengths(
   const attenuation = config.edgeAttenuation ?? 0
   if (attenuation <= 0 || !isDitheringActive(config)) return undefined
   const strengths = edgeStrengths(bufCS, width, {
-    horizontalSpacing: config.widePixels ? 2 : 1
+    horizontalSpacing: horizontalSpacing(config.widePixels)
   })
   for (let i = 0; i < strengths.length; i++) strengths[i] *= attenuation
   return strengths
