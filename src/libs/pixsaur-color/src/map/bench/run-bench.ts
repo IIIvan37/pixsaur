@@ -1,3 +1,4 @@
+import { denoiseBilateral } from '../../filter/bilateral'
 import {
   DEFAULT_DITHERING_CONFIG,
   type DitheringConfig
@@ -67,11 +68,15 @@ export function runBenchImage(
   screen: BenchScreen
 ): BenchRun[] {
   const { width, height, farApart } = screen
-  const palette = screen.paletteFor(image.data)
-  const nearest = nearestColours(image.data, palette)
+  // The app's default denoise (D-Q10), wide pixels counted twice as far.
+  const source = denoiseBilateral(image.data, width, height, {
+    horizontalSpacing: screen.widePixels ? 2 : 1
+  })
+  const palette = screen.paletteFor(source)
+  const nearest = nearestColours(source, palette)
   return ALGORITHMS.map((algorithm) => {
     const output = mapAndDither(
-      image.data,
+      source,
       width,
       height,
       palette,
