@@ -130,6 +130,27 @@ describe('findTwoClosest', () => {
     expect(pairFor([120, 120, 120], 0b1001)).toEqual({ best: 0, second: 3 })
   })
 
+  it('keeps the first of two colours as close as each other', () => {
+    const pair = { best: -1, second: -1 }
+    findTwoClosest(
+      [128, 128, 128],
+      [greys[1], greys[1]],
+      euclideanDistance,
+      undefined,
+      pair
+    )
+
+    expect(pair).toEqual({ best: 0, second: 1 })
+  })
+
+  it('keeps the first of two equally close runners-up', () => {
+    const pair = { best: -1, second: -1 }
+    const palette = [greys[1], greys[0], greys[0]]
+    findTwoClosest([100, 100, 100], palette, euclideanDistance, undefined, pair)
+
+    expect(pair.second).toBe(1)
+  })
+
   it('has no second colour when the mask allows one', () => {
     expect(pairFor([120, 120, 120], 0b0100)).toEqual({ best: 2, second: -1 })
   })

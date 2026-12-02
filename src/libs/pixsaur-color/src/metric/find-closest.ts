@@ -73,15 +73,15 @@ export function findTwoClosest(
   color: Vector | Float32Array,
   palette: readonly Vector[] | readonly Float32Array[],
   distFn: DistanceFn,
-  allowed: CandidateMask = ALL_COLORS,
-  out: ClosestPair = { best: -1, second: -1 }
+  allowed: CandidateMask | undefined,
+  out: ClosestPair
 ): ClosestPair {
   let best = -1
   let second = -1
   let bestD = Infinity
   let secondD = Infinity
   for (let p = 0; p < palette.length; p++) {
-    if (!isAllowed(allowed, p)) continue
+    if (!isAllowed(allowed ?? ALL_COLORS, p)) continue
     const d = distFn(color, palette[p])
     if (d < bestD) {
       second = best
