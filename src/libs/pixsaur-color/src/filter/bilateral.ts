@@ -7,14 +7,23 @@ const SPATIAL_SIGMA = 1
  */
 const RANGE_SIGMA = 25
 
+export interface DenoiseOptions {
+  /**
+   * On-screen distance between two horizontal neighbours, a vertical step
+   * being 1. Pixels twice as wide as tall: 2.
+   */
+  horizontalSpacing?: number
+}
+
 /**
- * Smooths the grain of an RGBA image before quantization. Returns a new
- * buffer; the input is left untouched.
+ * Smooths the grain of an RGBA image before dithering. Returns a new buffer;
+ * the input is left untouched.
  */
 export function denoiseBilateral(
   data: Uint8ClampedArray,
   width: number,
-  height: number
+  height: number,
+  { horizontalSpacing = 1 }: DenoiseOptions = {}
 ): Uint8ClampedArray {
   const out = new Uint8ClampedArray(data.length)
   for (let y = 0; y < height; y++) {
@@ -33,8 +42,9 @@ export function denoiseBilateral(
           for (let c = 0; c < 3; c++) {
             colourGap += (data[near + c] - data[at + c]) ** 2
           }
+          const across = dx * horizontalSpacing
           const weight = Math.exp(
-            -(dx * dx + dy * dy) / (2 * SPATIAL_SIGMA * SPATIAL_SIGMA) -
+            -(across * across + dy * dy) / (2 * SPATIAL_SIGMA * SPATIAL_SIGMA) -
               colourGap / (2 * RANGE_SIGMA * RANGE_SIGMA)
           )
           for (let c = 0; c < 3; c++) sum[c] += data[near + c] * weight

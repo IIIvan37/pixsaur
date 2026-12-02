@@ -1,3 +1,4 @@
+import { denoiseBilateral } from '@/libs/pixsaur-color/src/filter/bilateral'
 import type { Vector } from '@/libs/pixsaur-color/src/type'
 import { type DitherImageInput, ditherImage } from './dither-image'
 import type { ImageDitherer } from './ports'
@@ -19,6 +20,7 @@ function baseInput(over: Partial<DitherImageInput> = {}): DitherImageInput {
     modeConfig: { width: 2, height: 2, scaleX: 1, scaleY: 1 },
     resizeMode: 'origin',
     centerImage: false,
+    denoise: false,
     ...over
   }
 }
@@ -145,5 +147,84 @@ describe('ditherImage and wide pixels', () => {
     ditherImage(baseInput({ dithering: wide }), { ditherer })
 
     expect(ditherFn.mock.calls[0][2].widePixels).toBe(false)
+  })
+})
+
+describe('ditherImage and the denoise', () => {
+  /** A grey line with one grainy pixel, so the denoise has work to do. */
+  function grainyLine(): ImageData {
+    const data = new Uint8ClampedArray(3 * 4).fill(255)
+    data.set([100, 100, 100, 255, 112, 112, 112, 255, 100, 100, 100, 255])
+    return new ImageData(data, 3, 1)
+  }
+
+  const BAYER = { mode: 'bayer4x4', intensity: 1 } as const
+
+  it('dithers the denoised image', () => {
+    const normalized = grainyLine()
+    const { ditherer, ditherFn } = fakeDitherer(new Uint8ClampedArray(12))
+
+    ditherImage(baseInput({ normalized, dithering: BAYER, denoise: true }), {
+      ditherer
+    })
+
+    expect(ditherFn.mock.calls[0][0].data).toEqual(
+      denoiseBilateral(normalized.data, 3, 1)
+    )
+  })
+
+  it('dithers the image as is with the denoise off', () => {
+    const normalized = grainyLine()
+    const { ditherer, ditherFn } = fakeDitherer(new Uint8ClampedArray(12))
+
+    ditherImage(baseInput({ normalized, dithering: BAYER }), { ditherer })
+
+    expect(ditherFn.mock.calls[0][0]).toBe(normalized)
+  })
+
+  // The switch reads « before dithering »: no dithering, no denoise.
+  it('maps the image as is with dithering off', () => {
+    const normalized = grainyLine()
+    const { ditherer, ditherFn } = fakeDitherer(new Uint8ClampedArray(12))
+
+    ditherImage(baseInput({ normalized, denoise: true }), { ditherer })
+
+    expect(ditherFn.mock.calls[0][0]).toBe(normalized)
+  })
+
+  it('keeps the source colours under distinct mapping', () => {
+    const normalized = grainyLine()
+    const { ditherer, ditherFn } = fakeDitherer(new Uint8ClampedArray(12))
+
+    ditherImage(
+      baseInput({
+        normalized,
+        dithering: BAYER,
+        denoise: true,
+        sourceColorMapping: new Map([['100,100,100', 0]])
+      }),
+      { ditherer }
+    )
+
+    expect(ditherFn.mock.calls[0][0]).toBe(normalized)
+  })
+
+  it('counts a horizontal neighbour twice as far with wide pixels', () => {
+    const normalized = grainyLine()
+    const { ditherer, ditherFn } = fakeDitherer(new Uint8ClampedArray(12))
+
+    ditherImage(
+      baseInput({
+        normalized,
+        dithering: BAYER,
+        denoise: true,
+        modeConfig: { width: 3, height: 1, scaleX: 2, scaleY: 1 }
+      }),
+      { ditherer }
+    )
+
+    expect(ditherFn.mock.calls[0][0].data).toEqual(
+      denoiseBilateral(normalized.data, 3, 1, { horizontalSpacing: 2 })
+    )
   })
 })

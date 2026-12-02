@@ -104,4 +104,9 @@ export {
   isColorTooClose as isColorTooCloseToLocked,
   perceptualDistance as perceptualColorDistance
 } from './color-distance'
+export {
+  type DitherSourceInput,
+  isDitheringActive,
+  prepareDitherSource
+} from './dither-source'
 export { filterByDistance as filterPaletteByLockedColors } from './palette-filtering'

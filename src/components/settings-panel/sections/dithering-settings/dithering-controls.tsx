@@ -8,6 +8,7 @@ import { Trans } from '@lingui/react/macro'
 import { useAtom, useAtomValue } from 'jotai'
 import { type ReactNode, useEffect, useId } from 'react'
 import {
+  denoiseAtom,
   ditheringAtom,
   effectiveModeConfigAtom,
   egxEnabledAtom
@@ -28,7 +29,7 @@ import Flex from '@/components/ui/flex'
 import { Select, SelectItem } from '@/components/ui/select'
 import PixsaurSlider from '@/components/ui/slider'
 import { Switch } from '@/components/ui/switch'
-import { hasWidePixels } from '@/domain/cpc'
+import { hasWidePixels, isDitheringActive } from '@/domain/cpc'
 import type { DitheringMode } from '@/libs/pixsaur-color/src'
 
 type DitheringControlsProps = Readonly<{
@@ -42,6 +43,7 @@ export function DitheringControls({
   const rasterEnabled = useAtomValue(rasterEnabledAtom)
   const egxEnabled = useAtomValue(egxEnabledAtom)
   const pathCapabilities = useAtomValue(activeRenderingPathCapabilitiesAtom)
+  const [denoise, setDenoise] = useAtom(denoiseAtom)
   const modeConfig = useAtomValue(effectiveModeConfigAtom)
 
   // When raster is enabled, switch to a compatible dithering mode if current mode is incompatible
@@ -86,8 +88,12 @@ export function DitheringControls({
 
   const showWidePixelsSwitch =
     hasWidePixels(modeConfig) &&
-    pathCapabilities.widePixels &&
+    pathCapabilities.sharedDitherSource &&
     isWidePixelMode(cfg.mode)
+
+  // « Débruitage avant tramage »: no dithering, nothing to denoise for.
+  const showDenoiseSwitch =
+    pathCapabilities.sharedDitherSource && isDitheringActive(cfg)
 
   // Filter modes based on active features
   const getAvailableModes = () => {
@@ -179,6 +185,15 @@ export function DitheringControls({
               onCheckedChange={(value) => setCfg({ ...cfg, widePixels: value })}
               disabled={disabled}
               label={<Trans>Pixels larges</Trans>}
+            />
+          )}
+
+          {showDenoiseSwitch && (
+            <SettingSwitch
+              checked={denoise}
+              onCheckedChange={setDenoise}
+              disabled={disabled}
+              label={<Trans>Débruitage avant tramage</Trans>}
             />
           )}
         </div>

@@ -63,4 +63,18 @@ describe('denoiseBilateral', () => {
     denoiseBilateral(input, 4, 4)
     expect(input).toEqual(image(4, 4, grain))
   })
+
+  it('smooths a grain across the row less when horizontal neighbours sit twice as far', () => {
+    // Columns alternate 106 / 94: only horizontal neighbours carry the grain.
+    const columns = (x: number): Rgb =>
+      x % 2 === 0 ? [106, 106, 106] : [94, 94, 94]
+    const input = image(9, 5, columns)
+    const centre = (2 * 9 + 4) * 4
+    const gap = (out: Uint8ClampedArray) => Math.abs(out[centre] - 100)
+
+    const square = gap(denoiseBilateral(input, 9, 5))
+    const wide = gap(denoiseBilateral(input, 9, 5, { horizontalSpacing: 2 }))
+
+    expect(wide).toBeGreaterThan(square)
+  })
 })

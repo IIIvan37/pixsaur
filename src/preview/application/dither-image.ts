@@ -16,7 +16,7 @@
 
 import {
   findDarkestValidColor,
-  hasWidePixels,
+  prepareDitherSource,
   replaceIgnoredSlots
 } from '@/domain/cpc'
 import type { ResizeMode } from '@/domain/image-processing'
@@ -38,6 +38,8 @@ export interface DitherImageInput {
   /** Active resize mode; only `'auto'` triggers canvas positioning. */
   resizeMode: ResizeMode
   centerImage: boolean
+  /** Smooth the grain before dithering (D-Q10). */
+  denoise: boolean
   /**
    * Source-colour → palette-index mapping from `quantizePalette`, when the
    * `distinct-mapping` strategy produced one. Present means "pin every source
@@ -71,6 +73,7 @@ export function ditherImage(
     modeConfig,
     resizeMode,
     centerImage,
+    denoise,
     sourceColorMapping = null
   } = input
 
@@ -81,13 +84,18 @@ export function ditherImage(
     findDarkestValidColor(exportPalette)
   )
 
-  // The « Pixels larges » setting persists across modes; it applies in mode 0.
-  const widePixels = dithering.widePixels === true && hasWidePixels(modeConfig)
+  const prepared = prepareDitherSource({
+    image: normalized,
+    dithering,
+    mode: modeConfig,
+    denoise,
+    pinnedColours: sourceColorMapping !== null
+  })
 
   const previewBuffer = deps.ditherer.dither(
-    normalized,
+    prepared.source,
     ditheringPalette,
-    { ...dithering, widePixels },
+    prepared.dithering,
     sourceColorMapping
   )
 

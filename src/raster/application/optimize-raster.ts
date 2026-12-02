@@ -56,7 +56,7 @@ export type OptimizeRasterDeps = {
 /**
  * Raw optimization result (without final dithering), stored verbatim by the
  * adapter into `rasterOptimizationResultAtom`. The final dithering is applied
- * downstream by `rasterIndexBufferAtom`.
+ * downstream by `ditherRaster`.
  */
 export interface RasterOptimizationResult {
   optimizedIndexBuffer: Uint8Array

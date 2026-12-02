@@ -45,6 +45,8 @@ export interface SessionSnapshot {
   readonly dithering: DitheringConfig
   readonly smoothing: boolean
   readonly horizontalSmoothing: boolean
+  /** Absent from sessions saved before the denoise existed: restored off. */
+  readonly denoise?: boolean
   readonly processorType: ProcessorType
   readonly paletteStrategy: PaletteStrategy
   readonly autoDistinctMapping: boolean

@@ -49,8 +49,11 @@ export type RenderingPathCapabilities = {
    * one-color-per-ink mapping.
    */
   readonly distinctMappingForcesNoDither: boolean
-  /** The path dithers mode-0 pixels as twice as wide as tall (D1). */
-  readonly widePixels: boolean
+  /**
+   * The path dithers through `prepareDitherSource`, so it honours « Pixels
+   * larges » (D1) and « Débruitage avant tramage » (D1b).
+   */
+  readonly sharedDitherSource: boolean
 }
 
 /**
@@ -68,7 +71,7 @@ export const RENDERING_PATH_CAPABILITIES: Record<
     indexBuffer: true,
     displayPalette: true,
     distinctMappingForcesNoDither: true,
-    widePixels: true
+    sharedDitherSource: true
   },
   /**
    * Per-scanline palette changes on top of the standard pipeline.
@@ -77,7 +80,7 @@ export const RENDERING_PATH_CAPABILITIES: Record<
    * changes from line to line.
    * `distinctMappingForcesNoDither: false` — the raster buffer dithers from the
    * raw dithering config with per-line palettes.
-   * `widePixels: false` — the raster buffer dithers on its own path (D-Q1).
+   * `sharedDitherSource` — `ditherRaster` goes through it too (D-Q14).
    */
   raster: {
     manualEdits: true,
@@ -85,13 +88,13 @@ export const RENDERING_PATH_CAPABILITIES: Record<
     indexBuffer: true,
     displayPalette: false,
     distinctMappingForcesNoDither: false,
-    widePixels: false
+    sharedDitherSource: true
   },
   /**
    * Line-by-line mode alternation. Carries its own palette and its own
    * quantizer, and applies manual edits like the standard path.
    * `distinctMappingForcesNoDither: false` — EGX reads the raw dithering atom.
-   * `widePixels: false` — EGX has its own ditherer (D-Q1).
+   * `sharedDitherSource: false` — EGX has its own ditherer (D-Q1).
    */
   egx: {
     manualEdits: true,
@@ -99,7 +102,7 @@ export const RENDERING_PATH_CAPABILITIES: Record<
     indexBuffer: true,
     displayPalette: true,
     distinctMappingForcesNoDither: false,
-    widePixels: false
+    sharedDitherSource: false
   },
   /**
    * Dual-image interlacing. The odd one out: it produces **two** index buffers
@@ -111,7 +114,7 @@ export const RENDERING_PATH_CAPABILITIES: Record<
    * `displayPalette: false` — the color-palette panel has no dual-palette view.
    * `distinctMappingForcesNoDither: false` — Mode R reads the raw dithering
    * atom into its own `ModeRConfig`.
-   * `widePixels: false` — Mode R has its own ditherer (D-Q1).
+   * `sharedDitherSource: false` — Mode R has its own ditherer (D-Q1).
    */
   'mode-r': {
     manualEdits: false,
@@ -119,7 +122,7 @@ export const RENDERING_PATH_CAPABILITIES: Record<
     indexBuffer: false,
     displayPalette: false,
     distinctMappingForcesNoDither: false,
-    widePixels: false
+    sharedDitherSource: false
   }
 }
 
