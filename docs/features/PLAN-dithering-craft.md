@@ -14,49 +14,40 @@
 
 ## Où on en est
 
-- **Cadrage clos** le 2026-12-01 (D-Q1 à D-Q9) ; D-Q10 à D-Q12 ajoutées au
-  premier jugement de D1, le même jour.
+- **Cadrage clos** le 2026-12-01 (D-Q1 à D-Q9) ; D-Q10 à D-Q13 ajoutées en
+  D1 et D1b, D-Q14 et D-Q15 au jugement et à la revue de D1b (2026-12-02).
 - **D0 livrée** par la PR #354 : banc générique dans
   `src/libs/pixsaur-color/src/map/bench/`, faits CPC dans
   `src/domain/cpc/dither-bench-screens.ts`, spec
-  `src/domain/cpc/dither-bench.spec.ts` (une empreinte et trois mesures par
-  image, écran et algorithme ; exclue de Stryker). `pnpm bench:dither <label>`
-  écrit `.bench/dither/<label>/` et la page `.bench/dither/index.html`.
-- **D1 codée**, sur la branche `feat/dithering-d1`, pas encore commitée :
-  `widePixels` dans `DitheringConfig` (actif par défaut, inactif pour une
-  session ancienne), transmis par `ditherImage` en mode 0 seulement
-  (`hasWidePixels`). Cœur : `src/libs/pixsaur-color/src/map/wide-pixels.ts`
-  — Bayer n × 2n, poids horizontaux × 0,5 renormalisés (Floyd-Steinberg,
-  Atkinson, Ostromoukhov). Raster forcé à `false` ; interrupteur « Pixels
-  larges » caché en raster, EGX et Mode R. D1 ne dépend pas du matériel.
-- **Banc revu avec D1** (même branche, commit à part prévu) :
-  - sources passées par `denoiseBilateral`
-    (`src/libs/pixsaur-color/src/filter/bilateral.ts`, 5 × 5, σ spatial 1,
-    σ couleur 25, 5 tests) — D-Q10 ;
-  - quatre écrans, classique et Plus en modes 0 et 1 (D-Q11) ;
-    `BenchScreen.paletteFor` choisit la palette de chaque image comme
-    l'application (`createQuantizer`, `euclidean`, `exhaustive-contrast`) ;
-  - seuil « loin » unique (`4 × 128²`) : `isolated` vaut 0 sur le Plus ;
-  - délai de 60 s pour la spec (un test Plus mode 1 prend jusqu'à 15 s).
-- **Rendus** : `.bench/dither/main/` (code D1 avec `widePixels: false`,
-  vérifié identique à `main`) et `.bench/dither/d1/`, sur le banc revu.
-  Classique mode 0, pixels isolés `main` → `d1` : Bayer 4×4 838 → 252,
-  Floyd-Steinberg 11 694 → 6 566.
-- **Limites connues du rendu** (hors D1) : gris au milieu du dégradé bleu du
-  classique (palette, D4) ; fond du disque cyan et rose en classique mode 1
-  (stratégie `exhaustive-contrast`).
-- **Jugement au banc jugé difficile** par l'utilisateur (images
-  synthétiques). Jugement proposé dans l'app : `pnpm dev`, une vraie photo en
-  mode 0, Bayer 4×4 puis Floyd-Steinberg, interrupteur « Pixels larges »
-  actif puis inactif, en classique puis en Plus.
-- **D1 validée** par l'utilisateur dans l'app (facteur 0,5 et matrice
-  Bayer gardés) ; `code-review` faite, corrections appliquées, suites notées
-  dans la section D1.
-- **D1 mergée** par la PR #355 (D1, puis filtre et banc).
-- **Raster corrigé** sur `fix/raster-keeps-dithering-settings` : activer le
-  raster garde `widePixels` et les corrections (D-Q6), et remplace aussi
-  Ostromoukhov par Bayer 2×2.
-- **Prochaine action** : D1b, débruitage dans le pipeline (voir la tranche).
+  `src/domain/cpc/dither-bench.spec.ts` (exclue de Stryker).
+  `pnpm bench:dither <label>` écrit `.bench/dither/<label>/` et la page
+  `.bench/dither/index.html`.
+- **D1 livrée** par la PR #355 (facteur 0,5, Bayer n × 2n) ; banc à quatre
+  écrans (D-Q11). Classique mode 0, pixels isolés `main` → `d1` : Bayer 4×4
+  838 → 252, Floyd-Steinberg 11 694 → 6 566.
+- **Raster corrigé** par la PR #356 : activer le raster garde `widePixels`
+  et les corrections (D-Q6), et remplace Ostromoukhov par Bayer 2×2.
+- **D1b livrée** par la PR #357, jugée dans l'app (fenêtre 2:1 en mode 0) :
+  - `denoiseAtom` : actif pour un nouveau projet, inactif pour une session
+    ancienne (`denoise ?? false`) ;
+  - `prepareDitherSource` (`src/domain/cpc/dither-source.ts`) porte les
+    pixels larges et le débruitage, sans débruitage hors tramage (D-Q15) ni
+    sous mapping distinct ; `ditherImage` et `ditherRaster`
+    (`src/raster/application/`) l'appellent ;
+  - capacité `sharedDitherSource` (standard et raster, D-Q14), qui remplace
+    `widePixels` de D1 ; l'interrupteur « Débruitage avant tramage » se
+    masque sans tramage ;
+  - banc : le débruitage vit dans `runBenchImage`. Classique mode 0, pixels
+    isolés `d1` → `d1b` : Bayer 4×4 252 → 283, Floyd-Steinberg
+    6 566 → 6 709, Atkinson 913 → 838, Ostromoukhov 5 494 → 5 555.
+- **Limites connues du rendu** : gris au milieu du dégradé bleu du classique
+  (palette, D4) ; fond du disque cyan et rose en classique mode 1 (stratégie
+  `exhaustive-contrast`).
+- **Suites non faites** : le débruitage se recalcule à chaque cran du curseur
+  d'intensité (15 à 30 ms ; atome dédié) ; le filtre bilatéral peut
+  précalculer ses poids (gain estimé ×3 à ×5).
+- **Prochaine action** : ouvrir D4 (garder la teinte, D-Q12) sur une branche
+  partie de `main`, en commençant par la relire dans ce plan.
 
 ## Constat de départ
 
@@ -143,6 +134,32 @@ Relevé du 2026-12-01 sur `main` (`5afa10a`).
   pour toute distance (le classique n'a pas de bleu moyen désaturé). Un
   graphiste tramerait deux bleus. Le tramage d'une couleur saturée évite les
   couleurs neutres. Tranche D4, après D1b.
+- **D-Q13 — Débruitage de D1b.** Décidé le 2026-12-01 au début de D1b :
+  - actif pour un nouveau projet, inactif pour une session ancienne, comme
+    D-Q6 ;
+  - un interrupteur seul, aux réglages du banc (5 × 5, σ spatial 1, σ
+    couleur 25) ;
+  - en mode 0, un voisin horizontal compte deux fois plus loin ;
+  - appliqué dans `ditherImage`, à l'image normalisée (résolution CPC dans
+    tous les modes de resize). EGX et Mode R tramant ailleurs, ils n'en
+    profitent pas (capacité `sharedDitherSource`). Le raster en profite
+    depuis D-Q14 ;
+  - la palette reste choisie sur l'image source recadrée
+    (`quantizationSourceImageAtom`) : le débruitage touche le tramage, pas le
+    choix des couleurs. Le banc, lui, choisit la palette sur l'image
+    débruitée.
+- **D-Q14 — Le raster prend aussi « Pixels larges » et le débruitage.**
+  Décidé le 2026-12-01 au jugement de D1b : les deux interrupteurs
+  disparaissaient dès qu'un raster portait un changement, et le rendu raster
+  les ignorait. Le raster trame par le même `runDither` que le chemin
+  standard ; le use-case `ditherRaster` (`src/raster/application/`) applique
+  donc les deux réglages, avec la même règle du mode 0. Les rasters restent
+  choisis sur l'image non débruitée, comme la palette en D-Q13. Revient sur
+  D-Q1 pour le raster seulement ; EGX et Mode R restent hors périmètre.
+- **D-Q15 — Pas de débruitage sans tramage.** Décidé le 2026-12-02 à la revue
+  de D1b : en mode `none` ou à intensité 0, le chemin standard débruitait
+  quand même, le raster non. Les deux chemins ne débruitent plus que si le
+  tramage tourne, et l'interrupteur se masque sans tramage.
 
 
 ## Tranches
@@ -186,14 +203,15 @@ Relevé du 2026-12-01 sur `main` (`5afa10a`).
   - la liste des tramages qui tiennent compte de `widePixels` vit à trois
     endroits : `WIDE_PIXEL_MODES`, `bayerMatrix`, `DITHER_MODES`.
 
-### D1b — Débruitage avant la quantification
+### D1b — Débruitage avant le tramage
 
-- Le filtre bilatéral (D-Q10) devient une étape du pipeline, entre `smooth`
-  et `quantize`, derrière un réglage. Valeur par défaut et éventuel curseur
-  d'intensité à trancher au début de la tranche, comme D-Q6.
-- Le filtre lui-même est livré avec D1, pour le banc. Il y est appliqué dans
-  les fixtures (`fixtures.ts`) : le passer dans `runBenchImage` pour comparer
-  avec et sans débruitage.
+- Le filtre bilatéral (D-Q10) devient une étape du tramage, derrière un
+  interrupteur (D-Q13). Il s'applique à l'image normalisée, dans
+  `ditherImage`.
+- Le banc débruite dans `runBenchImage` : comparer avec et sans débruitage
+  ne demande plus de toucher aux fixtures.
+- Suite possible : griser l'interrupteur sous mapping distinct, où le
+  débruitage ne s'applique pas.
 
 ### D4 — Garder la teinte (après D1b)
 

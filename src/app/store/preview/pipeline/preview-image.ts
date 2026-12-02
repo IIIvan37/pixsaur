@@ -18,6 +18,7 @@ import {
   autoDistinctMappingAtom,
   centerImageAtom,
   cpcHardwareAtom,
+  denoiseAtom,
   ditheringAtom,
   effectiveModeConfigAtom,
   resampleStrategyAtom,
@@ -123,6 +124,7 @@ export const previewImageAtom = atom(async (get) => {
       modeConfig: get(effectiveModeConfigAtom),
       resizeMode: get(resizeModeAtom),
       centerImage: get(centerImageAtom),
+      denoise: get(denoiseAtom),
       sourceColorMapping
     },
     { ditherer: quantizer }

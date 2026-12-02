@@ -21,6 +21,7 @@ import { modeRPreviewModeAtom } from '../config/mode-r'
 import {
   autoDistinctMappingAtom,
   colorDiversityAtom,
+  denoiseAtom,
   horizontalSmoothingAtom,
   paletteStrategyAtom,
   processorTypeAtom,
@@ -59,6 +60,7 @@ export const captureSessionAtom = atom<SessionSnapshot>((get) => {
     dithering: get(ditheringAtom),
     smoothing: get(smoothingAtom),
     horizontalSmoothing: get(horizontalSmoothingAtom),
+    denoise: get(denoiseAtom),
     processorType: get(processorTypeAtom),
     paletteStrategy: get(paletteStrategyAtom),
     autoDistinctMapping: get(autoDistinctMappingAtom),
@@ -98,6 +100,7 @@ export const restoreSessionAtom = atom(
     set(ditheringAtom, snapshot.dithering)
     set(smoothingAtom, snapshot.smoothing)
     set(horizontalSmoothingAtom, snapshot.horizontalSmoothing)
+    set(denoiseAtom, snapshot.denoise ?? false)
     set(processorTypeAtom, snapshot.processorType)
     set(paletteStrategyAtom, snapshot.paletteStrategy)
     set(autoDistinctMappingAtom, snapshot.autoDistinctMapping)

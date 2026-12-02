@@ -1,7 +1,11 @@
 import { createStore } from 'jotai'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ditheringAtom } from '../config/dithering'
-import { colorDiversityAtom, paletteStrategyAtom } from '../config/processing'
+import {
+  colorDiversityAtom,
+  denoiseAtom,
+  paletteStrategyAtom
+} from '../config/processing'
 import { manualPixelEditsAtom } from '../preview/pipeline/manual-edits'
 import {
   captureSessionAtom,
@@ -94,6 +98,26 @@ describe('restoreSessionAtom', () => {
     await store.set(restoreSessionAtom, snapshot)
 
     expect(store.get(ditheringAtom).widePixels).toBeUndefined()
+  })
+
+  it('keeps the denoise off for a session saved before it existed', async () => {
+    const store = createStore()
+    const { denoise: _, ...saved } = baseSnapshot()
+
+    await store.set(restoreSessionAtom, saved)
+
+    expect(store.get(denoiseAtom)).toBe(false)
+  })
+
+  it('restores the denoise a session saved', async () => {
+    const source = createStore()
+    const snapshot = source.get(captureSessionAtom)
+    const target = createStore()
+    target.set(denoiseAtom, false)
+
+    await target.set(restoreSessionAtom, snapshot)
+
+    expect(target.get(denoiseAtom)).toBe(true)
   })
 })
 

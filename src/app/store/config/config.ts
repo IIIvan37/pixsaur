@@ -111,6 +111,7 @@ export {
 export {
   autoDistinctMappingAtom,
   colorDiversityAtom,
+  denoiseAtom,
   horizontalSmoothingAtom,
   paletteStrategyAtom,
   processorTypeAtom,

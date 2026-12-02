@@ -1,4 +1,3 @@
-import { denoiseBilateral } from '../../filter/bilateral'
 import { redmeanDistance } from '../../metric/distance'
 import type { Vector } from '../../type'
 
@@ -115,8 +114,7 @@ function paint(
     name,
     width,
     height,
-    // Mirrors the denoise the app gains in D1b (D-Q10).
-    data: denoiseBilateral(data, width, height),
+    data,
     edges: contourMask(clean, width, height)
   }
 }

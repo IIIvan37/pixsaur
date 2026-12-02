@@ -452,7 +452,7 @@ msgstr "Contrast"
 msgid "Convertisseur d'images Amstrad CPC"
 msgstr "Amstrad CPC Image Converter"
 
-#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:157
+#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:159
 msgid "Correction diffusion (anti-bavure)"
 msgstr "Diffusion correction (anti-smearing)"
 
@@ -460,7 +460,7 @@ msgstr "Diffusion correction (anti-smearing)"
 msgid "Correction non-linéaire de la luminosité (0.1-3.0, 1.0 = neutre)"
 msgstr "Correction non-linéaire de la luminosité (0.1-3.0, 1.0 = neutre)"
 
-#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:169
+#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:171
 msgid "Correction ordonnée (amplitude adaptative + skip exact)"
 msgstr "Ordered correction (adaptive amplitude + exact-match skip)"
 
@@ -501,6 +501,10 @@ msgstr "CPC Hardware"
 #: src/components/settings-panel/sections/hardware-settings/hardware-settings-view.tsx:165
 msgid "CPC Pixel Mode"
 msgstr "CPC Pixel Mode"
+
+#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:192
+msgid "Débruitage avant tramage"
+msgstr "Denoise before dithering"
 
 #: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:221
 msgid "Débruitage qui préserve les contours (0 = off, 1-3 = force)"
@@ -605,7 +609,7 @@ msgstr "Dithering Aware"
 #~ msgid "Dithering Error Propagation"
 #~ msgstr "Dithering Error Propagation"
 
-#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:117
+#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:119
 msgid "Dithering final"
 msgstr "Final dithering"
 
@@ -994,7 +998,7 @@ msgstr "Install Update"
 msgid "Instances"
 msgstr "Instances"
 
-#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:141
+#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:143
 msgid "Intensité"
 msgstr "Intensity"
 
@@ -1486,7 +1490,7 @@ msgstr "Pixel"
 msgid "Pixel Mode"
 msgstr "Pixel Mode"
 
-#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:181
+#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:183
 msgid "Pixels larges"
 msgstr "Wide pixels"
 

@@ -129,3 +129,22 @@ export function createGradientImageData(
 
   return new ImageData(data, width, height)
 }
+
+/**
+ * Two grey halves with one-pixel columns and grain: a denoise, its horizontal
+ * step and a dithering matrix's shape all change how it renders.
+ */
+export function createStripedImageData(
+  width: number,
+  height: number
+): ImageData {
+  const data = new Uint8ClampedArray(width * height * 4)
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const grey =
+        (x % 2 ? 20 : 0) + (x < width / 2 ? 60 : 180) + ((x * y) % 3) * 8
+      data.set([grey, grey, grey, 255], (y * width + x) * 4)
+    }
+  }
+  return new ImageData(data, width, height)
+}

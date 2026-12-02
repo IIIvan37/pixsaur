@@ -9,9 +9,13 @@
 
 import { atom } from 'jotai'
 import type { Vector } from '@/libs/pixsaur-color/src/type'
-import { applyDitheringWithRaster } from '@/libs/pixsaur-raster'
 import type { RasterChange } from '@/libs/pixsaur-raster/types'
-import { ditheringAtom, effectiveModeConfigAtom } from '../config/config'
+import { ditherRaster } from '@/raster/application/dither-raster'
+import {
+  denoiseAtom,
+  ditheringAtom,
+  effectiveModeConfigAtom
+} from '../config/config'
 import {
   applyManualEditsToBuffer,
   manualPixelEditsAtom
@@ -46,6 +50,7 @@ export const rasterOptimizationResultAtom = atom<{
  * This is a derived atom that:
  * 1. Takes the raw optimization result (without final dithering)
  * 2. Applies the user-configured final dithering respecting per-line palettes
+ *    (`ditherRaster`: wide pixels and denoise included)
  * 3. Returns the final index buffer ready for rendering
  *
  * Automatically recalculates when dithering config changes.
@@ -54,44 +59,18 @@ export const rasterIndexBufferAtom = atom((get) => {
   const result = get(rasterOptimizationResultAtom)
   if (!result) return null
 
-  // Wide pixels belong to the standard path only (D-Q1): rasters keep their
-  // square-pixel dithering.
-  const ditheringConfig = { ...get(ditheringAtom), widePixels: false }
-  const modeConfig = get(effectiveModeConfigAtom)
-
-  const {
-    optimizedIndexBuffer,
-    quantizedGlobalPalette,
-    rasterChanges,
-    preprocessedImage,
-    width,
-    height
-  } = result
-
-  // If no dithering configured, return the optimized buffer as-is
-  if (ditheringConfig.mode === 'none' || ditheringConfig.intensity === 0) {
-    return {
-      buffer: optimizedIndexBuffer,
-      width,
-      height,
-      palette: quantizedGlobalPalette
-    }
-  }
-
-  // Apply final dithering with per-line palettes
-  const finalIndexBuffer = applyDitheringWithRaster(
-    preprocessedImage,
-    quantizedGlobalPalette,
-    rasterChanges,
-    ditheringConfig,
-    modeConfig.nColors
-  )
+  const buffer = ditherRaster({
+    optimization: result,
+    dithering: get(ditheringAtom),
+    modeConfig: get(effectiveModeConfigAtom),
+    denoise: get(denoiseAtom)
+  })
 
   return {
-    buffer: finalIndexBuffer,
-    width,
-    height,
-    palette: quantizedGlobalPalette
+    buffer,
+    width: result.width,
+    height: result.height,
+    palette: result.quantizedGlobalPalette
   }
 })
 

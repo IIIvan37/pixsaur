@@ -2,6 +2,7 @@ import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createStore } from 'jotai'
 import {
+  denoiseAtom,
   ditheringAtom,
   egxEnabledAtom,
   modeREnabledAtom,
@@ -61,22 +62,12 @@ describe('DitheringControls — wide pixels', () => {
     expect(screen.queryByRole('switch', WIDE_PIXELS)).not.toBeInTheDocument()
   })
 
-  it('hides the switch once rasters carry a change', () => {
+  it('keeps the switch once rasters carry a change', () => {
     const store = seedStore(0)
     store.set(rasterEnabledAtom, true)
     store.set(rasterChangesAtom, [
       { id: 'r1', line: 10, inkIndex: 0, color: [255, 0, 0] }
     ])
-
-    renderControls(store)
-
-    expect(screen.queryByRole('switch', WIDE_PIXELS)).not.toBeInTheDocument()
-  })
-
-  // An empty raster list renders on the standard path, wide pixels included.
-  it('keeps the switch while rasters carry no change', () => {
-    const store = seedStore(0)
-    store.set(rasterEnabledAtom, true)
 
     renderControls(store)
 
@@ -89,5 +80,46 @@ describe('DitheringControls — wide pixels', () => {
     await userEvent.click(screen.getByRole('switch', WIDE_PIXELS))
 
     expect(store.get(ditheringAtom).widePixels).toBe(false)
+  })
+})
+
+describe('DitheringControls — denoise', () => {
+  const DENOISE = { name: /débruitage/i }
+
+  afterEach(() => localStorage.clear())
+
+  it('offers the switch whatever the mode', () => {
+    renderControls(seedStore(1))
+
+    expect(screen.getByRole('switch', DENOISE)).toBeInTheDocument()
+  })
+
+  it('keeps the switch once rasters carry a change', () => {
+    const store = seedStore(0)
+    store.set(rasterEnabledAtom, true)
+    store.set(rasterChangesAtom, [
+      { id: 'r1', line: 10, inkIndex: 0, color: [255, 0, 0] }
+    ])
+
+    renderControls(store)
+
+    expect(screen.getByRole('switch', DENOISE)).toBeInTheDocument()
+  })
+
+  it.each([
+    ['mode none', { mode: 'none' as const }],
+    ['intensity 0', { intensity: 0 }]
+  ])('hides the switch with dithering off (%s)', (_, dithering) => {
+    renderControls(seedStore(1, dithering))
+
+    expect(screen.queryByRole('switch', DENOISE)).not.toBeInTheDocument()
+  })
+
+  it('turns the denoise off', async () => {
+    const store = renderControls(seedStore(1))
+
+    await userEvent.click(screen.getByRole('switch', DENOISE))
+
+    expect(store.get(denoiseAtom)).toBe(false)
   })
 })

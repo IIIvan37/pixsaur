@@ -23,6 +23,12 @@ export const smoothingAtom = atom<boolean>(false)
 export const horizontalSmoothingAtom = atom<boolean>(false)
 
 /**
+ * Bilateral denoise of the image right before dithering (D-Q10). On for a new
+ * project; a session saved before it existed restores it off.
+ */
+export const denoiseAtom = atom<boolean>(true)
+
+/**
  * Processor type selection (auto, cpu, gpu)
  * GPU by default for better performance
  */
