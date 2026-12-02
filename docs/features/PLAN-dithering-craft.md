@@ -68,18 +68,17 @@
 - **Limites connues du rendu** : fond du disque cyan et rose en classique
   mode 1 (stratégie `exhaustive-contrast`) ; avec `pair`, haut du dégradé
   bleu en aplat marine et bande grisâtre au milieu.
-- **Bug d'Ostromoukhov corrigé par la PR #359** : sur les lignes de droite à
-  gauche, la boucle traitait aussi `x = -1` et réécrivait le dernier pixel de
-  la ligne du dessus ; condition `x !== xEnd` désormais. 20 empreintes
-  Ostromoukhov du banc changent. `hueKeepingPalettes` garde encore un tableau
-  de masques pour toute l'image, qui ne servait qu'à figer ce rendu.
+- **Bug d'Ostromoukhov corrigé par la PR #359** (mergée le 2026-12-02) : sur
+  les lignes de droite à gauche, la boucle traitait aussi `x = -1` et
+  réécrivait le dernier pixel de la ligne du dessus ; condition `x !== xEnd`
+  désormais. 20 empreintes Ostromoukhov du banc changent, plus celle du
+  snapshot D4. `feat/dithering-d4` est rebasée sur `main` ;
+  `hueKeepingPalettes` est revenu à un tableau de masques par ligne.
 - **Suites non faites** : le débruitage se recalcule à chaque cran du curseur
   d'intensité (15 à 30 ms ; atome dédié) ; le filtre bilatéral peut
   précalculer ses poids (gain estimé ×3 à ×5).
-- **Prochaine action** : après le merge de la PR #359, rebaser
-  `feat/dithering-d4` sur `main`, mettre à jour l'empreinte Ostromoukhov du
-  snapshot D4 et revenir à un tableau de masques par ligne dans
-  `hueKeepingPalettes`.
+- **Prochaine action** : faire relire et merger la PR #358 (D4), puis
+  choisir la tranche suivante.
 
 ## Constat de départ
 
