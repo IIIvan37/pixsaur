@@ -1,6 +1,6 @@
 # PLAN — Un tramage de graphiste
 
-**Date** : 2026-12-01 · **Statut** : cadrage clos, D0, D1, D1b et D4 livrées, D2 en cours, D3 à livrer · **Branches** : une par tranche, `feat/dithering-d<n>`
+**Date** : 2026-12-01 · **Statut** : cadrage clos, D0, D1, D1b et D4 livrées, D2 terminée (PR à ouvrir), D3 à livrer · **Branches** : une par tranche, `feat/dithering-d<n>`
 
 > Le tramage actuel applique la même règle partout : même matrice, même
 > diffusion, que le pixel soit dans un aplat ou sur un contour, en mode 0 ou en
@@ -77,37 +77,26 @@
 - **Suites non faites** : le débruitage se recalcule à chaque cran du curseur
   d'intensité (15 à 30 ms ; atome dédié) ; le filtre bilatéral peut
   précalculer ses poids (gain estimé ×3 à ×5).
-- **D2 en cours** (D-Q18), partie de `main` après le merge de D4 (PR #358) :
-  - `edgeStrengths`, `errorPassing`, `thresholdKept` dans
-    `pixsaur-color/src/map/edge-strength.ts` ; `runDither` passe `edges` aux
-    onze modes ; réglage `DitheringConfig.edgeAttenuation` ;
-  - Yliluoma 2 : la barre de la 2e couleur monte avec le contour (décaler
-    son seuil n'atténuait rien) ;
-  - banc : `pnpm bench:dither <label> [keep-hue] [edges=<0..1>]`, cible D2
-    sur `diagonal · classic mode 0` (`ditheredOnEdges=0` partout) ; colonnes
-    `d2-0`, `d2-50`, `d2-100` rendues ;
-  - curseur « Atténuation sur les contours », masqué sans tramage ;
-  - défaut d'un nouveau projet : 50 % (choisi le 2026-12-02 au banc) ;
-    une session ancienne garde 0 ;
-  - zone morte sous une marche de 8 (voir D-Q18) ;
-  - banc corrigé : avec « garder la teinte », la couleur de référence d'un
-    pixel est la plus proche de sa paire de teinte, comme dans le tramage ;
-    sinon les pixels que la règle déplace comptaient comme tramés ;
+- **D2 terminée, PR à ouvrir** (D-Q18), branche `feat/dithering-d2`, partie de
+  `main` après la PR #358 :
+  - `edgeStrengths` (Sobel, zone morte sous une marche de 8), `errorPassing`,
+    `thresholdKept` dans `pixsaur-color/src/map/edge-strength.ts` ;
+    `runDither` passe `edges` aux dix modes qui tramment, raster compris ;
+    Yliluoma 2 a sa règle à part (D-Q18) ;
+  - réglage `DitheringConfig.edgeAttenuation` : 50 % pour un nouveau projet
+    (choisi au banc le 2026-12-02), absent = 0 pour une session ancienne ;
+    curseur « Atténuation sur les contours », masqué sans tramage, en EGX et
+    en Mode R ;
+  - banc : `pnpm bench:dither <label> [keep-hue] [edges=<0..1>]` ; mesure
+    corrigée (référence selon la règle de teinte, prédicat `keepsHue`) ;
+    snapshots D2 en classique mode 0 et Plus mode 0 ;
   - banc à 50 % / 100 % (264 rendus, keep-hue) : tramage sur les contours
-    −43 % / −92 %, pixels tramés −3 % / −6 %, isolés −4 % / −6 % ;
-    dégradés et peau inchangés ; classique mode 0 −65 % / −90 % ;
-  - commits : `1292a12` (D2), `9b7874a` (banc), `688b035` (zone morte),
-    `8b37619` (défaut 50 %) ;
-  - revue `code-review` faite : snapshot D2 sur le Plus mode 0, tests des
-    pixels larges, du chemin raster et du curseur à intensité 0, prédicat
-    `keepsHue` partagé par `runDither` et le banc, règle de Yliluoma 2
-    écrite dans D-Q18 ;
+    −43 % / −92 %, pixels tramés −3 % / −6 %, isolés −4 % / −6 % ; dégradés
+    et peau inchangés ;
   - sur le Plus, Yliluoma 1 garde un pixel tramé sur le contour de
-    `diagonal` à 100 % (`ditheredOnEdges=1`), zone morte ou non ;
-  - `simplify` fait : Sobel sans fermeture ni `Math.hypot` (16,2 → 1,8 ms
-    en 320 × 200, sortie identique), `horizontalSpacing(widePixels)` dans
-    `wide-pixels.ts` pour le débruitage, les contours et le banc ;
-  - reste : PR.
+    `diagonal` à 100 % (`ditheredOnEdges=1`) : à signaler dans la PR ;
+  - `code-review` et `simplify` faits ; gate : knip 41/18/1 et jscpd 29
+    clones sous la base, Stryker 83,30 % (`dither-source.ts` 100 %).
 - **Suites de D2 non faites** :
   - Yliluoma 2 choisit la 2e couleur selon la seule cellule de Bayer, pas
     selon la place du pixel entre les deux couleurs, et son erreur n'est lue
@@ -125,8 +114,10 @@
 - **Floyd-Steinberg, défaut ancien** : le voisin du dessous est testé en
   `x − 1`, la colonne 0 n'envoie jamais d'erreur vers le bas. Correction
   dans une PR à part après D2 (toutes ses empreintes changent).
-- **Prochaine action** : pousser `feat/dithering-d2` et ouvrir la PR de D2,
-  puis la PR Floyd-Steinberg.
+- **Prochaine action** : demander à l'utilisateur s'il faut pousser
+  `feat/dithering-d2` et ouvrir la PR de D2 (gh avec le token d'IIIvan37).
+  Options : oui, ouvrir la PR ; ou regarder d'abord les planches
+  `.bench/dither/d2-compare.html`. Ensuite, la PR Floyd-Steinberg.
 
 ## Constat de départ
 
