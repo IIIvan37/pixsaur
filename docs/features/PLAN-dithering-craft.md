@@ -331,6 +331,10 @@ Relevé du 2026-12-01 sur `main` (`5afa10a`).
     distance par défaut ;
   - réglage absent = pas de seuil pour une session ancienne ; le défaut d'un
     nouveau projet se choisit au banc.
+- **D-Q20 — La borne d'erreur de ±64 reste fixe.** Décidé le 2026-12-02 à
+  la revue de D3 : le seuil de contraste traite déjà la bavure entre
+  couleurs éloignées, que la borne devait limiter. Un réglage de plus
+  doublerait ce curseur sans geste de graphiste distinct.
 
 ## Tranches
 
@@ -364,8 +368,9 @@ Relevé du 2026-12-01 sur `main` (`5afa10a`).
   - ~~activer le raster remplace la config de tramage et perd `widePixels`~~ :
     corrigé après D1, `setRasterEnabledAtom` ne change plus que le mode et
     l'intensité, et remplace aussi Ostromoukhov qu'il oubliait ;
-  - avec le seuil « loin » unique, `isolated` vaut 0 sur le Plus : la mesure
-    de D3 n'y dit rien. Seuil à revoir en D3 ;
+  - ~~avec le seuil « loin » unique, `isolated` vaut 0 sur le Plus~~ :
+    corrigé en D3, le Plus compte loin au-delà de deux niveaux sur le vert
+    (`4 × 34²`), le classique au-delà d'un (`4 × 128²`) ;
   - le banc reprend le chemin CPU (`cpu-processor.ts`) ; l'app en `auto`
     passe par le GPU, sa palette peut différer ;
   - `{ scaleX, scaleY }` est déclaré en ligne dans `hasWidePixels` et
@@ -405,10 +410,11 @@ Relevé du 2026-12-01 sur `main` (`5afa10a`).
 ### D3 — Seuil de contraste du tramage
 
 - La distance OKLab exposée par `getDistanceFn` (D-Q8).
-- Un curseur « Seuil de contraste » : au-delà, le pixel prend la couleur la
-  plus proche, sans tramage. Premier branchement dans Yliluoma2, puis la
-  diffusion d'erreur.
-- La borne d'erreur de ±64 devient réglable, si le banc montre que ça aide.
+- Un curseur « Seuil de contraste » : au-delà, le pixel est de moins en
+  moins tramé, jusqu'à prendre la couleur la plus proche. Revu par D-Q19 :
+  rampe plutôt que coupure nette, et les dix modes d'un coup, par la carte
+  de D2, au lieu de Yliluoma 2 puis la diffusion d'erreur.
+- ~~La borne d'erreur de ±64 devient réglable~~ : écarté par D-Q20.
 
 ## Écarté pour l'instant
 
