@@ -91,8 +91,8 @@ export function DitheringControls({
     pathCapabilities.sharedDitherSource &&
     isWidePixelMode(cfg.mode)
 
-  // « Débruitage avant tramage » and « Garder la teinte ».
-  const showDitheringOnlySwitches =
+  // « Débruitage avant tramage », « Garder la teinte » and the edge attenuation.
+  const showDitheringOnlySettings =
     pathCapabilities.sharedDitherSource && isDitheringActive(cfg)
 
   // Filter modes based on active features
@@ -188,7 +188,7 @@ export function DitheringControls({
             />
           )}
 
-          {showDitheringOnlySwitches && (
+          {showDitheringOnlySettings && (
             <>
               <SettingSwitch
                 checked={denoise}
@@ -201,6 +201,17 @@ export function DitheringControls({
                 onCheckedChange={(value) => setCfg({ ...cfg, keepHue: value })}
                 disabled={disabled}
                 label={<Trans>Garder la teinte</Trans>}
+              />
+              <PixsaurSlider
+                label={<Trans>Atténuation sur les contours</Trans>}
+                min={0}
+                max={100}
+                value={Math.round((cfg.edgeAttenuation ?? 0) * 100)}
+                onChange={(val) =>
+                  setCfg({ ...cfg, edgeAttenuation: val / 100 })
+                }
+                step={1}
+                disabled={disabled}
               />
             </>
           )}

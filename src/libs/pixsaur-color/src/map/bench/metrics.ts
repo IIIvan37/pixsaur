@@ -3,18 +3,27 @@ import type { Vector } from '../../type'
 import { findHueBracket, isNeutral } from '../keep-hue'
 import { mapToNearest } from '../map-to-nearest'
 
-/** The source mapped to its nearest palette colours, without dithering (RGBA). */
+/**
+ * The source mapped to its nearest palette colours, without dithering (RGBA).
+ * With `keepHue`, a pixel bracketed by two colours of its hue may only take
+ * one of them, as under the D4 rule: otherwise a pixel the rule moves off a
+ * forbidden colour would count as dithered.
+ */
 export function nearestColours(
   source: Uint8ClampedArray,
-  palette: Vector[]
+  palette: Vector[],
+  { keepHue = false }: { keepHue?: boolean } = {}
 ): Uint8ClampedArray {
   const nearest = new Uint8ClampedArray(source.length)
   for (let i = 0; i < source.length; i += 4) {
-    const [r, g, b] = mapToNearest(
-      [source[i], source[i + 1], source[i + 2]],
-      palette,
-      redmeanDistance
-    )
+    const pixel: Vector = [source[i], source[i + 1], source[i + 2]]
+    const bracket = keepHue
+      ? findHueBracket(pixel, palette, redmeanDistance)
+      : null
+    const candidates = bracket
+      ? [palette[bracket.darker], palette[bracket.lighter]]
+      : palette
+    const [r, g, b] = mapToNearest(pixel, candidates, redmeanDistance)
     nearest.set([r, g, b, 255], i)
   }
   return nearest

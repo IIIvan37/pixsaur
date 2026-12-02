@@ -5,6 +5,7 @@ import {
 import { getBlueNoiseThresholdRGB } from './blue-noise-texture'
 import {
   diffusionWeights,
+  horizontalSpacing,
   tallBayerMatrix,
   weighHorizontalLess
 } from './wide-pixels'
@@ -104,6 +105,8 @@ interface ErrorDiffusionDitherParams {
   correction: DiffusionCorrectionOptions
   /** Pixels twice as wide as tall: horizontal neighbours get less error. */
   widePixels?: boolean
+  /** Contour strength per pixel, 0 to 1 (see `edgeStrengths`). */
+  edges?: Float32Array
 }
 
 /** Params for the blue-noise ditherer. */
@@ -115,6 +118,7 @@ interface BlueNoiseDitherParams {
   intensity: number
   distFn: DistanceFn
   correction?: OrderedCorrectionOptions
+  edges?: Float32Array
 }
 
 function resolveDiffusionCorrectionOptions(
@@ -179,7 +183,8 @@ function applyAtkinsonDither(
   height: number,
   palettes: LinePalettes,
   config: DitheringConfig,
-  distFn: DistanceFn
+  distFn: DistanceFn,
+  edges?: Float32Array
 ): Uint8ClampedArray {
   const { intensity } = config
   const out = new Uint8ClampedArray(width * height * 4)
@@ -217,7 +222,8 @@ function applyAtkinsonDither(
     offsets,
     weights,
     bounds: computePaletteBounds([]),
-    correction
+    correction,
+    edges
   }
 
   for (let y = 0; y < height; y++) {
@@ -301,6 +307,7 @@ interface AtkinsonContext extends LinePaletteHolder {
   offsets: number[][]
   weights: number[]
   correction: DiffusionCorrectionOptions
+  edges?: Float32Array
 }
 
 /**
@@ -365,15 +372,18 @@ function distributeAtkinsonError(
     context.correction
   )
 
+  const at = y * width + x
   for (let k = 0; k < offsets.length; k++) {
     const [dx, dy] = offsets[k]
     const nx = x + dx
     const ny = y + dy
     if (nx >= 0 && nx < width && ny >= 0 && ny < height) {
-      const nIdx = (ny * width + nx) * 3
-      errorBuf[nIdx + 0] += errR * weights[k]
-      errorBuf[nIdx + 1] += errG * weights[k]
-      errorBuf[nIdx + 2] += errB * weights[k]
+      const n = ny * width + nx
+      const nIdx = n * 3
+      const weight = weights[k] * errorPassing(context.edges, at, n)
+      errorBuf[nIdx + 0] += errR * weight
+      errorBuf[nIdx + 1] += errG * weight
+      errorBuf[nIdx + 2] += errB * weight
     }
   }
 }
@@ -384,7 +394,8 @@ export function applyYliluoma1Dither(
   height: number,
   palettes: LinePalettes,
   config: DitheringConfig,
-  distFn: DistanceFn
+  distFn: DistanceFn,
+  edges?: Float32Array
 ): Uint8ClampedArray {
   const { intensity } = config
   const { size, matrix } = BAYER_MATRICES.bayer8x8
@@ -403,7 +414,7 @@ export function applyYliluoma1Dither(
 
       const tx = x % size
       const ty = y % size
-      const t = matrix[ty][tx] / (size * size) - 0.5
+      const t = (matrix[ty][tx] / (size * size) - 0.5) * thresholdKept(edges, i)
       const [dx, dy, dz] = pseudoRandomVec(x, y, intensity * t * 2 * 255)
 
       pixel[0] = Math.max(0, Math.min(255, pixel[0] + dx))
@@ -423,7 +434,8 @@ export function applyYliluoma2Dither(
   height: number,
   palettes: LinePalettes,
   config: DitheringConfig,
-  distFn: DistanceFn
+  distFn: DistanceFn,
+  edges?: Float32Array
 ): Uint8ClampedArray {
   const { intensity } = config
   const { size, matrix } = BAYER_MATRICES.bayer8x8
@@ -468,8 +480,11 @@ export function applyYliluoma2Dither(
 
       const t = matrix[y % size][x % size] / (size * size)
       const w = Math.max(0, Math.min(1, (t - 0.5) * intensity + 0.5))
+      // Half the cells take the second colour at any intensity; a contour
+      // raises the bar until none does.
+      const secondFrom = 1 - thresholdKept(edges, i) / 2
       // A mask may leave a single colour: no second one to mix in.
-      const mix = w < 0.5 || secondD === Infinity ? best : second
+      const mix = w < secondFrom || secondD === Infinity ? best : second
 
       const errR = r - paletteCS[mix][0]
       const errG = g - paletteCS[mix][1]
@@ -505,7 +520,8 @@ export function applyBayerDither(
   height: number,
   palettes: LinePalettes,
   bayerConfig: BayerConfig,
-  distFn: DistanceFn
+  distFn: DistanceFn,
+  edges?: Float32Array
 ): Uint8ClampedArray {
   const { config, mode } = bayerConfig
   const { intensity } = config
@@ -551,7 +567,8 @@ export function applyBayerDither(
       }
 
       const bayerVal = matrix[y % rows][x % cols]
-      const threshold = (bayerVal / (rows * cols) - 0.5) * amplitude
+      const threshold =
+        (bayerVal / (rows * cols) - 0.5) * amplitude * thresholdKept(edges, i)
 
       pixelCS[0] = Math.max(0, Math.min(255, origR + threshold))
       pixelCS[1] = Math.max(0, Math.min(255, origG + threshold))
@@ -624,7 +641,8 @@ export function applyBlueNoiseDither({
   palettes,
   intensity,
   distFn,
-  correction = DEFAULT_ORDERED_CORRECTION
+  correction = DEFAULT_ORDERED_CORRECTION,
+  edges
 }: BlueNoiseDitherParams): Uint8ClampedArray {
   const out = new Uint8ClampedArray(width * height * 4)
   const pixelCS = new Float32Array(3)
@@ -666,11 +684,12 @@ export function applyBlueNoiseDither({
       // Get decorrelated blue noise thresholds for each RGB channel
       // This prevents pixels from clustering together
       const [tR, tG, tB] = getBlueNoiseThresholdRGB(x, y)
+      const amplitude = scale * thresholdKept(edges, i)
 
       // Apply per-channel dithering
-      pixelCS[0] = Math.max(0, Math.min(255, origR + tR * scale))
-      pixelCS[1] = Math.max(0, Math.min(255, origG + tG * scale))
-      pixelCS[2] = Math.max(0, Math.min(255, origB + tB * scale))
+      pixelCS[0] = Math.max(0, Math.min(255, origR + tR * amplitude))
+      pixelCS[1] = Math.max(0, Math.min(255, origG + tG * amplitude))
+      pixelCS[2] = Math.max(0, Math.min(255, origB + tB * amplitude))
 
       writeClosest(out, i4, pixelCS, line, x, distFn)
     }
@@ -722,7 +741,8 @@ export function applyOstromoukhovDither({
   distFn,
   intensity,
   correction,
-  widePixels = false
+  widePixels = false,
+  edges
 }: ErrorDiffusionDitherParams): Uint8ClampedArray {
   const out = new Uint8ClampedArray(width * height * 4)
   const pixelCS = new Float32Array(3)
@@ -743,8 +763,9 @@ export function applyOstromoukhovDither({
     const xStep = leftToRight ? 1 : -1
 
     for (let x = xStart; x !== xEnd; x += xStep) {
-      const idx3 = (y * width + x) * 3
-      const idx4 = (y * width + x) * 4
+      const idx = y * width + x
+      const idx3 = idx * 3
+      const idx4 = idx * 4
 
       // Get current pixel value
       pixelCS[0] = errorBuf[idx3]
@@ -780,13 +801,14 @@ export function applyOstromoukhovDither({
       // Get intensity-dependent coefficients
       // Use average luminance for coefficient lookup
       const avgIntensity = (pixelCS[0] + pixelCS[1] + pixelCS[2]) / 3
-      const [rightCoef, downLeftCoef, downCoef] = coefficientsFor(avgIntensity)
+      const [right, downLeft, down] = coefficientsFor(avgIntensity)
 
       // Distribute error to neighbors (serpentine pattern)
       // Right (or left if going right-to-left)
       const rightX = x + xStep
       if (rightX >= 0 && rightX < width) {
         const rightIdx = idx3 + xStep * 3
+        const rightCoef = right * errorPassing(edges, idx, idx + xStep)
         errorBuf[rightIdx + 0] += err0 * rightCoef
         errorBuf[rightIdx + 1] += err1 * rightCoef
         errorBuf[rightIdx + 2] += err2 * rightCoef
@@ -796,6 +818,8 @@ export function applyOstromoukhovDither({
       const downLeftX = x - xStep
       if (y + 1 < height && downLeftX >= 0 && downLeftX < width) {
         const downLeftIdx = idx3 - xStep * 3 + w3
+        const downLeftCoef =
+          downLeft * errorPassing(edges, idx, idx + width - xStep)
         errorBuf[downLeftIdx + 0] += err0 * downLeftCoef
         errorBuf[downLeftIdx + 1] += err1 * downLeftCoef
         errorBuf[downLeftIdx + 2] += err2 * downLeftCoef
@@ -804,6 +828,7 @@ export function applyOstromoukhovDither({
       // Down
       if (y + 1 < height) {
         const downIdx = idx3 + w3
+        const downCoef = down * errorPassing(edges, idx, idx + width)
         errorBuf[downIdx + 0] += err0 * downCoef
         errorBuf[downIdx + 1] += err1 * downCoef
         errorBuf[downIdx + 2] += err2 * downCoef
@@ -831,6 +856,7 @@ import {
 } from '../metric/find-closest'
 import type { DitheringConfig } from '../quant'
 import type { ColorSpace, Vector } from '../type'
+import { edgeStrengths, errorPassing, thresholdKept } from './edge-strength'
 import { hueKeepingPalettes } from './keep-hue'
 import {
   constantPalettes,
@@ -846,7 +872,8 @@ export function applyFloydSteinbergDither({
   distFn,
   intensity,
   correction,
-  widePixels = false
+  widePixels = false,
+  edges
 }: ErrorDiffusionDitherParams): Uint8ClampedArray {
   const out = new Uint8ClampedArray(width * height * 4)
   const pixelCS = new Float32Array(3)
@@ -874,7 +901,8 @@ export function applyFloydSteinbergDither({
     offsets,
     weights,
     bounds: computePaletteBounds([]),
-    correction
+    correction,
+    edges
   }
 
   for (let y = 0; y < height; y++) {
@@ -911,6 +939,7 @@ interface FloydSteinbergContext extends LinePaletteHolder {
   offsets: number[]
   weights: number[]
   correction: DiffusionCorrectionOptions
+  edges?: Float32Array
 }
 
 /**
@@ -960,7 +989,8 @@ function distributeFloydSteinbergError(
 ): void {
   const { bufCS, width, height, offsets, weights } = context
 
-  const idx3 = (y * width + x) * 3
+  const at = y * width + x
+  const idx3 = at * 3
 
   // Compute quantization error
   const err0 = clampErrorValue(pixel[0] - paletteColor[0], context.correction)
@@ -973,9 +1003,10 @@ function distributeFloydSteinbergError(
     const ty = y + (k > 1 ? 1 : 0)
     if (tx >= 0 && tx < width && ty >= 0 && ty < height) {
       const t3 = idx3 + offsets[k]
-      bufCS[t3 + 0] += err0 * weights[k]
-      bufCS[t3 + 1] += err1 * weights[k]
-      bufCS[t3 + 2] += err2 * weights[k]
+      const weight = weights[k] * errorPassing(context.edges, at, t3 / 3)
+      bufCS[t3 + 0] += err0 * weight
+      bufCS[t3 + 1] += err1 * weight
+      bufCS[t3 + 2] += err2 * weight
     }
   }
 }
@@ -986,14 +1017,15 @@ type DitherFn = (
   height: number,
   palettes: LinePalettes,
   config: DitheringConfig,
-  distFn: DistanceFn
+  distFn: DistanceFn,
+  edges?: Float32Array
 ) => Uint8ClampedArray
 
 const DITHER_MODES: Record<string, DitherFn> = {
   none: (bufCS, width, height, palettes, _config, distFn) =>
     applyNoDither(bufCS, width, height, palettes, distFn),
 
-  floydSteinberg: (bufCS, width, height, palettes, config, distFn) =>
+  floydSteinberg: (bufCS, width, height, palettes, config, distFn, edges) =>
     applyFloydSteinbergDither({
       bufCS,
       width,
@@ -1002,59 +1034,64 @@ const DITHER_MODES: Record<string, DitherFn> = {
       distFn,
       intensity: config.intensity,
       correction: resolveDiffusionCorrectionOptions(config),
-      widePixels: config.widePixels
+      widePixels: config.widePixels,
+      edges
     }),
 
-  bayer2x2: (bufCS, width, height, palettes, config, distFn) =>
+  bayer2x2: (bufCS, width, height, palettes, config, distFn, edges) =>
     applyBayerDither(
       bufCS,
       width,
       height,
       palettes,
       { config, mode: 'bayer2x2' },
-      distFn
+      distFn,
+      edges
     ),
 
-  bayer4x4: (bufCS, width, height, palettes, config, distFn) =>
+  bayer4x4: (bufCS, width, height, palettes, config, distFn, edges) =>
     applyBayerDither(
       bufCS,
       width,
       height,
       palettes,
       { config, mode: 'bayer4x4' },
-      distFn
+      distFn,
+      edges
     ),
 
-  bayer8x8: (bufCS, width, height, palettes, config, distFn) =>
+  bayer8x8: (bufCS, width, height, palettes, config, distFn, edges) =>
     applyBayerDither(
       bufCS,
       width,
       height,
       palettes,
       { config, mode: 'bayer8x8' },
-      distFn
+      distFn,
+      edges
     ),
 
-  ylioluma1: (bufCS, width, height, palettes, config, distFn) =>
-    applyYliluoma1Dither(bufCS, width, height, palettes, config, distFn),
+  ylioluma1: (bufCS, width, height, palettes, config, distFn, edges) =>
+    applyYliluoma1Dither(bufCS, width, height, palettes, config, distFn, edges),
 
-  ylioluma2: (bufCS, width, height, palettes, config, distFn) =>
-    applyYliluoma2Dither(bufCS, width, height, palettes, config, distFn),
+  ylioluma2: (bufCS, width, height, palettes, config, distFn, edges) =>
+    applyYliluoma2Dither(bufCS, width, height, palettes, config, distFn, edges),
 
-  atkinson: (bufCS, width, height, palettes, config, distFn) =>
-    applyAtkinsonDither(bufCS, width, height, palettes, config, distFn),
+  atkinson: (bufCS, width, height, palettes, config, distFn, edges) =>
+    applyAtkinsonDither(bufCS, width, height, palettes, config, distFn, edges),
 
-  halftone4x4: (bufCS, width, height, palettes, config, distFn) =>
+  halftone4x4: (bufCS, width, height, palettes, config, distFn, edges) =>
     applyBayerDither(
       bufCS,
       width,
       height,
       palettes,
       { config, mode: 'halftone4x4' },
-      distFn
+      distFn,
+      edges
     ),
 
-  blueNoise: (bufCS, width, height, palettes, config, distFn) =>
+  blueNoise: (bufCS, width, height, palettes, config, distFn, edges) =>
     applyBlueNoiseDither({
       bufCS,
       width,
@@ -1062,10 +1099,11 @@ const DITHER_MODES: Record<string, DitherFn> = {
       palettes,
       intensity: config.intensity,
       distFn,
-      correction: resolveOrderedCorrectionOptions(config)
+      correction: resolveOrderedCorrectionOptions(config),
+      edges
     }),
 
-  ostromoukhov: (bufCS, width, height, palettes, config, distFn) =>
+  ostromoukhov: (bufCS, width, height, palettes, config, distFn, edges) =>
     applyOstromoukhovDither({
       bufCS,
       width,
@@ -1074,7 +1112,8 @@ const DITHER_MODES: Record<string, DitherFn> = {
       distFn,
       intensity: config.intensity,
       correction: resolveDiffusionCorrectionOptions(config),
-      widePixels: config.widePixels
+      widePixels: config.widePixels,
+      edges
     })
 }
 
@@ -1166,6 +1205,16 @@ export function isDitheringActive(
 }
 
 /**
+ * Whether the ditherers follow the "keep the hue" rule (D4). Without
+ * dithering the rule stays off: it would still change the nearest colour.
+ */
+export function keepsHue(
+  dithering: Pick<DitheringConfig, 'keepHue' | 'mode' | 'intensity'>
+): boolean {
+  return Boolean(dithering.keepHue) && isDitheringActive(dithering)
+}
+
+/**
  * Looks the mode up in the one registry and runs it. Unknown modes produce a
  * transparent image rather than a throw, as they always have.
  */
@@ -1183,12 +1232,36 @@ function runDither(
     logger.warn(`Unsupported dithering mode: ${mode}`)
     return new Uint8ClampedArray(width * height * 4)
   }
-  // Without dithering, the rule would still change the nearest colour.
-  const linePalettes =
-    config.keepHue && isDitheringActive(config)
-      ? hueKeepingPalettes(palettes, bufCS, width, distFn)
-      : palettes
-  return ditherFn(bufCS, width, height, linePalettes, config, distFn)
+  const linePalettes = keepsHue(config)
+    ? hueKeepingPalettes(palettes, bufCS, width, distFn)
+    : palettes
+  return ditherFn(
+    bufCS,
+    width,
+    height,
+    linePalettes,
+    config,
+    distFn,
+    contourStrengths(bufCS, width, config)
+  )
+}
+
+/**
+ * Contour strength per pixel scaled by the slider, read before any ditherer
+ * writes into `bufCS`. Undefined when nothing is attenuated.
+ */
+function contourStrengths(
+  bufCS: Float32Array,
+  width: number,
+  config: DitheringConfig
+): Float32Array | undefined {
+  const attenuation = config.edgeAttenuation ?? 0
+  if (attenuation <= 0 || !isDitheringActive(config)) return undefined
+  const strengths = edgeStrengths(bufCS, width, {
+    horizontalSpacing: horizontalSpacing(config.widePixels)
+  })
+  for (let i = 0; i < strengths.length; i++) strengths[i] *= attenuation
+  return strengths
 }
 
 /**

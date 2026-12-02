@@ -22,12 +22,14 @@ export const colorSpaceAtom = atom<ColorSpace>('RGB')
 
 /**
  * Dithering configuration. A new project dithers with wide pixels (D1),
- * applied in mode 0 only, and keeps the hue (D4).
+ * applied in mode 0 only, keeps the hue (D4) and halves the dithering on
+ * edges (D2).
  */
 export const ditheringAtom = atom<DitheringConfig>({
   ...DEFAULT_DITHERING_CONFIG,
   widePixels: true,
-  keepHue: true
+  keepHue: true,
+  edgeAttenuation: 0.5
 })
 
 // ============================================================================

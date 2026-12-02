@@ -4,7 +4,10 @@
  */
 
 import { denoiseBilateral } from '@/libs/pixsaur-color/src/filter/bilateral'
-import { isDitheringActive } from '@/libs/pixsaur-color/src/map'
+import {
+  horizontalSpacing,
+  isDitheringActive
+} from '@/libs/pixsaur-color/src/map'
 import type { DitheringConfig } from '@/libs/pixsaur-color/src/quant'
 import { hasWidePixels } from './mode-config'
 
@@ -47,7 +50,7 @@ export function prepareDitherSource(input: DitherSourceInput): {
 /** A mode-0 neighbour sits twice as far horizontally. */
 function denoiseImage(image: ImageData, widePixels: boolean): ImageData {
   const data = denoiseBilateral(image.data, image.width, image.height, {
-    horizontalSpacing: widePixels ? 2 : 1
+    horizontalSpacing: horizontalSpacing(widePixels)
   })
   return new ImageData(data, image.width, image.height)
 }

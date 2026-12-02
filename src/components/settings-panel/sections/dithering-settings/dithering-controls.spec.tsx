@@ -147,3 +147,32 @@ describe('DitheringControls — keep the hue', () => {
     expect(store.get(ditheringAtom).keepHue).toBe(false)
   })
 })
+
+describe('DitheringControls — edge attenuation', () => {
+  const EDGE_ATTENUATION = { name: /atténuation sur les contours/i }
+
+  it('offers the slider whatever the mode', () => {
+    renderControls(seedStore(1))
+
+    expect(screen.getByRole('slider', EDGE_ATTENUATION)).toBeInTheDocument()
+  })
+
+  it.each([
+    ['mode none', { mode: 'none' as const }],
+    ['intensity 0', { intensity: 0 }]
+  ])('hides the slider with dithering off (%s)', (_, dithering) => {
+    renderControls(seedStore(1, dithering))
+
+    expect(
+      screen.queryByRole('slider', EDGE_ATTENUATION)
+    ).not.toBeInTheDocument()
+  })
+
+  it('sets the attenuation', async () => {
+    const store = renderControls(seedStore(1, { edgeAttenuation: 0 }))
+
+    await userEvent.type(screen.getByRole('slider', EDGE_ATTENUATION), '{End}')
+
+    expect(store.get(ditheringAtom).edgeAttenuation).toBe(1)
+  })
+})

@@ -206,6 +206,10 @@ msgstr "Apply changes"
 msgid "Assemblez une image disque DSK multi-fichiers compatible avec les émulateurs et le matériel CPC réel."
 msgstr "Build a multi-file DSK disk image compatible with emulators and real CPC hardware."
 
+#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:206
+msgid "Atténuation sur les contours"
+msgstr "Edge attenuation"
+
 #: src/app/components/tileset-workshop/tileset-edit-panel.tsx:121
 #: src/app/components/tileset-workshop/tileset-render-panel.tsx:58
 msgid "Aucun"

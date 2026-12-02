@@ -9,6 +9,7 @@ import {
   applyYliluoma1Dither,
   applyYliluoma2Dither,
   isDitheringActive,
+  keepsHue,
   mapAndDither,
   mapAndDitherWithDynamicPalette
 } from '../map-and-dither'
@@ -805,4 +806,18 @@ describe('isDitheringActive', () => {
   ] as const)('is %s at intensity %s → %s', (mode, intensity, expected) => {
     expect(isDitheringActive({ mode, intensity })).toBe(expected)
   })
+})
+
+describe('keepsHue', () => {
+  it.each([
+    [true, 'bayer4x4', 1, true],
+    [true, 'none', 1, false],
+    [true, 'bayer4x4', 0, false],
+    [false, 'bayer4x4', 1, false]
+  ] as const)(
+    'with keepHue %s, %s at intensity %s → %s',
+    (keepHue, mode, intensity, expected) => {
+      expect(keepsHue({ keepHue, mode, intensity })).toBe(expected)
+    }
+  )
 })

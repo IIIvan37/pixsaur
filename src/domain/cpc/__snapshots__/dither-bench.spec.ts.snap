@@ -384,18 +384,50 @@ exports[`dithering bench > renders 'skin · plus mode 1' as recorded 1`] = `
 ]
 `;
 
+exports[`dithering bench — edge attenuation > renders the D2 target as recorded 1`] = `
+[
+  "none → 9c461dc5 dithered=0 ditheredOnEdges=0 isolated=0 hueLost=0",
+  "floydSteinberg → 8f211575 dithered=14125 ditheredOnEdges=0 isolated=1070 hueLost=4005",
+  "atkinson → b6c6f069 dithered=11608 ditheredOnEdges=0 isolated=93 hueLost=2304",
+  "ostromoukhov → f34e64bd dithered=13918 ditheredOnEdges=0 isolated=554 hueLost=3393",
+  "blueNoise → ff8fa63e dithered=7507 ditheredOnEdges=0 isolated=85 hueLost=462",
+  "bayer2x2 → e4b1b2e2 dithered=8626 ditheredOnEdges=0 isolated=22 hueLost=198",
+  "bayer4x4 → 789570f5 dithered=7835 ditheredOnEdges=0 isolated=16 hueLost=488",
+  "bayer8x8 → 383eb87d dithered=7753 ditheredOnEdges=0 isolated=20 hueLost=686",
+  "ylioluma1 → a1d8e04a dithered=12228 ditheredOnEdges=0 isolated=909 hueLost=2778",
+  "ylioluma2 → 561bc6c5 dithered=11236 ditheredOnEdges=0 isolated=0 hueLost=0",
+  "halftone4x4 → 3c07cd81 dithered=7373 ditheredOnEdges=0 isolated=0 hueLost=938",
+]
+`;
+
+exports[`dithering bench — edge attenuation > renders the D2 target on the Plus as recorded 1`] = `
+[
+  "none → 23eb538f dithered=0 ditheredOnEdges=0 isolated=0 hueLost=0",
+  "floydSteinberg → 996d2cdc dithered=6775 ditheredOnEdges=0 isolated=0 hueLost=0",
+  "atkinson → ed68d426 dithered=4343 ditheredOnEdges=0 isolated=0 hueLost=0",
+  "ostromoukhov → 6a92cedd dithered=7844 ditheredOnEdges=0 isolated=0 hueLost=0",
+  "blueNoise → 5ddf1afd dithered=18979 ditheredOnEdges=0 isolated=0 hueLost=0",
+  "bayer2x2 → a578ecee dithered=18826 ditheredOnEdges=0 isolated=0 hueLost=0",
+  "bayer4x4 → 031e4a40 dithered=19024 ditheredOnEdges=0 isolated=0 hueLost=0",
+  "bayer8x8 → 6c38e362 dithered=18876 ditheredOnEdges=0 isolated=0 hueLost=0",
+  "ylioluma1 → 7298dd86 dithered=20707 ditheredOnEdges=1 isolated=23 hueLost=0",
+  "ylioluma2 → 0a55b50d dithered=11236 ditheredOnEdges=0 isolated=0 hueLost=0",
+  "halftone4x4 → af9ed041 dithered=19226 ditheredOnEdges=0 isolated=0 hueLost=0",
+]
+`;
+
 exports[`dithering bench — keep the hue > renders the D4 target as recorded 1`] = `
 [
   "none → 2bccefa2 dithered=0 ditheredOnEdges=0 isolated=0 hueLost=7895",
-  "floydSteinberg → 09c3b8b6 dithered=18213 ditheredOnEdges=0 isolated=1935 hueLost=0",
-  "atkinson → 075b8edf dithered=16958 ditheredOnEdges=0 isolated=658 hueLost=0",
-  "ostromoukhov → 07218984 dithered=19009 ditheredOnEdges=0 isolated=1972 hueLost=0",
-  "blueNoise → 2891f838 dithered=15156 ditheredOnEdges=0 isolated=430 hueLost=0",
-  "bayer2x2 → 194341a2 dithered=15345 ditheredOnEdges=0 isolated=752 hueLost=0",
-  "bayer4x4 → 7a3e7620 dithered=15203 ditheredOnEdges=0 isolated=687 hueLost=0",
-  "bayer8x8 → 6fbaadff dithered=15145 ditheredOnEdges=0 isolated=697 hueLost=0",
-  "ylioluma1 → f64b6897 dithered=17918 ditheredOnEdges=0 isolated=1255 hueLost=0",
-  "ylioluma2 → 078e0a0c dithered=22583 ditheredOnEdges=0 isolated=12722 hueLost=0",
-  "halftone4x4 → d2f67eaf dithered=15067 ditheredOnEdges=0 isolated=36 hueLost=0",
+  "floydSteinberg → 09c3b8b6 dithered=8413 ditheredOnEdges=0 isolated=1935 hueLost=0",
+  "atkinson → 075b8edf dithered=6630 ditheredOnEdges=0 isolated=658 hueLost=0",
+  "ostromoukhov → 07218984 dithered=9441 ditheredOnEdges=0 isolated=1972 hueLost=0",
+  "blueNoise → 2891f838 dithered=2954 ditheredOnEdges=0 isolated=430 hueLost=0",
+  "bayer2x2 → 194341a2 dithered=3810 ditheredOnEdges=0 isolated=752 hueLost=0",
+  "bayer4x4 → 7a3e7620 dithered=3668 ditheredOnEdges=0 isolated=687 hueLost=0",
+  "bayer8x8 → 6fbaadff dithered=3607 ditheredOnEdges=0 isolated=697 hueLost=0",
+  "ylioluma1 → f64b6897 dithered=7419 ditheredOnEdges=0 isolated=1255 hueLost=0",
+  "ylioluma2 → 078e0a0c dithered=16000 ditheredOnEdges=0 isolated=12722 hueLost=0",
+  "halftone4x4 → d2f67eaf dithered=3547 ditheredOnEdges=0 isolated=36 hueLost=0",
 ]
 `;

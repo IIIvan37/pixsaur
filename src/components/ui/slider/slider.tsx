@@ -1,6 +1,6 @@
 import * as Slider from '@radix-ui/react-slider'
 import clsx from 'clsx'
-import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import styles from './slider.module.css'
 
 type PixsaurSliderProps = {
@@ -28,6 +28,8 @@ export default function PixsaurSlider({
   disabled = false,
   showTooltip = true
 }: Readonly<PixsaurSliderProps>) {
+  const labelId = useId()
+  const labelled = !hideLabel && label
   const [tooltipVisible, setTooltipVisible] = useState(false)
   const [descTooltipVisible, setDescTooltipVisible] = useState(false)
   const [percent, setPercent] = useState(0)
@@ -77,9 +79,11 @@ export default function PixsaurSlider({
 
   return (
     <div className={clsx(styles.container, disabled && styles.disabled)}>
-      {!hideLabel && label && (
+      {labelled && (
         <div className={styles.labelRow}>
-          <span className={styles.label}>{label}</span>
+          <span id={labelId} className={styles.label}>
+            {label}
+          </span>
           {description && (
             <button
               ref={infoIconRef}
@@ -141,7 +145,10 @@ export default function PixsaurSlider({
           <Slider.Track className={styles.sliderTrack}>
             <Slider.Range className={styles.sliderRange} />
           </Slider.Track>
-          <Slider.Thumb className={styles.sliderThumb} />
+          <Slider.Thumb
+            className={styles.sliderThumb}
+            aria-labelledby={labelled ? labelId : undefined}
+          />
         </Slider.Root>
       </div>
     </div>

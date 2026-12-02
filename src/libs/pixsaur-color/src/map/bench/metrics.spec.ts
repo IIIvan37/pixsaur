@@ -44,6 +44,20 @@ describe('countDitheredPixels', () => {
   })
 })
 
+describe('nearestColours', () => {
+  it('picks among the two colours of its hue when the hue is kept', () => {
+    const blues: Vector[] = [
+      [128, 128, 128],
+      [0, 128, 255],
+      [128, 128, 255]
+    ]
+
+    expect(
+      nearestColours(rgba([110, 120, 150]), blues, { keepHue: true })
+    ).toEqual(rgba([128, 128, 255]))
+  })
+})
+
 const B: Vector = [0, 0, 0]
 const W: Vector = [255, 255, 255]
 const FAR = 10_000

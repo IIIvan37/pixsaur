@@ -1,7 +1,11 @@
 import type { DitheringConfig } from '../../quant'
 import type { Vector } from '../../type'
 import { mapAndDither } from '../map-and-dither'
-import { tallBayerMatrix, weighHorizontalLess } from '../wide-pixels'
+import {
+  horizontalSpacing,
+  tallBayerMatrix,
+  weighHorizontalLess
+} from '../wide-pixels'
 
 const blackAndWhite: Vector[] = [
   [0, 0, 0],
@@ -139,5 +143,15 @@ describe('mapAndDither with wide pixels', () => {
     })
 
     expect(row).toEqual([0, 0])
+  })
+})
+
+describe('horizontalSpacing', () => {
+  it.each([
+    [true, 2],
+    [false, 1],
+    [undefined, 1]
+  ])('is %s → %s', (widePixels, expected) => {
+    expect(horizontalSpacing(widePixels)).toBe(expected)
   })
 })

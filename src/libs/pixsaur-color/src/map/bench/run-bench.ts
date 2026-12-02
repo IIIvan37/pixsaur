@@ -4,7 +4,8 @@ import {
   type DitheringConfig
 } from '../../quant/quantize'
 import type { Vector } from '../../type'
-import { mapAndDither } from '../map-and-dither'
+import { keepsHue, mapAndDither } from '../map-and-dither'
+import { horizontalSpacing } from '../wide-pixels'
 import type { BenchImage } from './fixtures'
 import {
   countDitheredPixels,
@@ -65,36 +66,38 @@ export interface BenchRun {
   measures: BenchMeasures
 }
 
+/** Settings a bench run adds on top of the app's defaults. */
+export type BenchSettings = Pick<DitheringConfig, 'keepHue' | 'edgeAttenuation'>
+
 /**
  * One bench image on one screen, through every algorithm, with the app's
- * default settings. `keepHue` adds the D4 rule on top of them.
+ * default settings. `settings` adds the D4 rule or the D2 attenuation.
  */
 export function runBenchImage(
   image: BenchImage,
   screen: BenchScreen,
-  keepHue?: boolean
+  settings: BenchSettings = {}
 ): BenchRun[] {
   const { width, height, farApart } = screen
   // The app's default denoise (D-Q10), wide pixels counted twice as far.
   const source = denoiseBilateral(image.data, width, height, {
-    horizontalSpacing: screen.widePixels ? 2 : 1
+    horizontalSpacing: horizontalSpacing(screen.widePixels)
   })
   const palette = screen.paletteFor(source)
-  const nearest = nearestColours(source, palette)
+  const plainNearest = nearestColours(source, palette)
+  // The reference follows the hue rule only where the ditherers do.
+  const hueNearest = settings.keepHue
+    ? nearestColours(source, palette, { keepHue: true })
+    : plainNearest
   return ALGORITHMS.map((algorithm) => {
-    const output = mapAndDither(
-      source,
-      width,
-      height,
-      palette,
-      {
-        ...DEFAULT_DITHERING_CONFIG,
-        mode: algorithm,
-        widePixels: screen.widePixels,
-        keepHue
-      },
-      'RGB'
-    )
+    const config: DitheringConfig = {
+      ...DEFAULT_DITHERING_CONFIG,
+      mode: algorithm,
+      widePixels: screen.widePixels,
+      ...settings
+    }
+    const output = mapAndDither(source, width, height, palette, config, 'RGB')
+    const nearest = keepsHue(config) ? hueNearest : plainNearest
     return {
       image,
       screen,
