@@ -104,11 +104,29 @@
     écrite dans D-Q18 ;
   - sur le Plus, Yliluoma 1 garde un pixel tramé sur le contour de
     `diagonal` à 100 % (`ditheredOnEdges=1`), zone morte ou non ;
-  - reste : `simplify`, PR.
+  - `simplify` fait : Sobel sans fermeture ni `Math.hypot` (16,2 → 1,8 ms
+    en 320 × 200, sortie identique), `horizontalSpacing(widePixels)` dans
+    `wide-pixels.ts` pour le débruitage, les contours et le banc ;
+  - reste : PR.
+- **Suites de D2 non faites** :
+  - Yliluoma 2 choisit la 2e couleur selon la seule cellule de Bayer, pas
+    selon la place du pixel entre les deux couleurs, et son erreur n'est lue
+    par aucun voisin. Le corriger (rapport de mélange comme le vrai
+    Yliluoma 2) rendrait inutile sa règle à part dans D-Q18. Change son
+    rendu : PR à part ;
+  - le banc refait la règle de teinte hors du tramage (`keepsHue`,
+    `nearestColours`). Plus profond : une fonction qui prépare les palettes
+    du tramage, et `applyNoDither` qui respecte `allowedAt` ; la référence
+    du banc devient `applyNoDither` sur ces palettes ;
+  - les entrées des ditherers (`bufCS, width, height, palettes, distFn,
+    edges`) en un seul objet ;
+  - les contours se recalculent à chaque passe, même quand seule
+    l'intensité change (1,8 ms).
 - **Floyd-Steinberg, défaut ancien** : le voisin du dessous est testé en
   `x − 1`, la colonne 0 n'envoie jamais d'erreur vers le bas. Correction
   dans une PR à part après D2 (toutes ses empreintes changent).
-- **Prochaine action** : `simplify`, puis PR de D2.
+- **Prochaine action** : pousser `feat/dithering-d2` et ouvrir la PR de D2,
+  puis la PR Floyd-Steinberg.
 
 ## Constat de départ
 
