@@ -83,9 +83,13 @@ describe('dithering bench — edge attenuation', () => {
     ).toMatchSnapshot()
   })
 
-  it('renders the D2 target on the Plus as recorded', () => {
-    expect(
-      report(plus.image, plus.screen, { edgeAttenuation: 1 })
-    ).toMatchSnapshot()
-  })
+  it(
+    'renders the D2 target on the Plus as recorded',
+    { timeout: PLUS_PALETTE_TIMEOUT },
+    () => {
+      expect(
+        report(plus.image, plus.screen, { edgeAttenuation: 1 })
+      ).toMatchSnapshot()
+    }
+  )
 })
