@@ -158,7 +158,7 @@
   - gate verte : 3 254 tests, knip 41 / 18 / 1 et jscpd 29 (= base) ;
     Stryker 84,36 % (seuil 72), `oklab.ts` 100 %, le mutant survivant de
     `findTwoClosest` tué (masque vide) ;
-  - reste : PR.
+  - PR #362 ouverte vers `main` (2026-12-02).
 - **Suites relevées à la revue de D3, hors tranche** :
   - la carte de contraste refait une passe des couleurs les plus proches
     (≈ 11 ms à 160 × 200) à chaque aperçu, même quand seule l'intensité
@@ -173,10 +173,8 @@
     `map/attenuation.ts` ;
   - `oklabDistance` convertit les deux couleurs à chaque appel : à revoir
     avant de proposer la métrique à l'utilisateur.
-- **Prochaine action** : demander à l'utilisateur s'il faut pousser
-  `feat/dithering-d3` et ouvrir la PR D3 vers `main` avec le compte IIIvan37
-  (options : oui, corps via `mattpocock-skills:pr` ; ou il tape `/ship`
-  lui-même). Rapport : `docs/features/sessions/`.
+- **Prochaine action** : suivre la PR #362 (D3) jusqu'au merge, puis
+  commencer le bouton ↺ ci-dessous. Rapport : `docs/features/sessions/`.
 - **Après la PR D3, PR à part** (demande de l'utilisateur, 2026-12-02) : un
   bouton ↺ qui remet un curseur à sa valeur par défaut, comme
   `TuningSlider`. Prop optionnelle `defaultValue` sur `PixsaurSlider`, ↺ dans
