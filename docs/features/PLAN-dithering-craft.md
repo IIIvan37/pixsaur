@@ -152,9 +152,25 @@
     choisies près de l'image, ne sont presque jamais à plus de 0,3 l'une de
     l'autre. Il y agit sous 0,2 (Plus mode 0, seuil 0,2 : isolés 4 652 →
     245). Défaut 0,3 gardé par l'utilisateur en connaissance de cause ;
-  - reste : `simplify`, gate, PR.
-- **Prochaine action** : `simplify` de la branche depuis `main`, puis
-  quality gate et PR.
+  - `simplify` : cache OKLab par couleurs de ligne (keep-hue crée une ligne
+    par rangée), `findTwoClosest` n'écrit plus que dans `out`, fixtures de
+    tests partagées (`__tests__/dithering-fixtures.ts`) ;
+  - reste : gate, PR.
+- **Suites relevées à la revue de D3, hors tranche** :
+  - la carte de contraste refait une passe des couleurs les plus proches
+    (≈ 11 ms à 160 × 200) à chaque aperçu, même quand seule l'intensité
+    change : la garder en cache avec les contours ;
+  - `isolated` mesure « loin » en redmean, avec un seuil par machine ;
+    l'`oklabGap` de D3 donnerait un seuil unique (refaire les bases du
+    banc) ;
+  - « pas de seuil » vaut `undefined`, pas 1 : un seuil de 1 coupe déjà
+    tout (écart OKLab max ≈ 1), le curseur deviendrait `val / 100` comme
+    les contours, mais une session stockerait 1 ;
+  - `errorPassing`, `thresholdKept` et `attenuationMap` iraient dans un
+    `map/attenuation.ts` ;
+  - `oklabDistance` convertit les deux couleurs à chaque appel : à revoir
+    avant de proposer la métrique à l'utilisateur.
+- **Prochaine action** : quality gate (`quality-gate`), puis PR.
 - **Après la PR D3, PR à part** (demande de l'utilisateur, 2026-12-02) : un
   bouton ↺ qui remet un curseur à sa valeur par défaut, comme
   `TuningSlider`. Prop optionnelle `defaultValue` sur `PixsaurSlider`, ↺ dans
