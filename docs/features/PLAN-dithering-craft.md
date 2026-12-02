@@ -14,52 +14,40 @@
 
 ## Où on en est
 
-- **Cadrage clos** le 2026-12-01 (D-Q1 à D-Q9) ; D-Q10 à D-Q12 ajoutées au
-  premier jugement de D1, D-Q13 au début de D1b, le même jour.
+- **Cadrage clos** le 2026-12-01 (D-Q1 à D-Q9) ; D-Q10 à D-Q13 ajoutées en
+  D1 et D1b, D-Q14 et D-Q15 au jugement et à la revue de D1b (2026-12-02).
 - **D0 livrée** par la PR #354 : banc générique dans
   `src/libs/pixsaur-color/src/map/bench/`, faits CPC dans
   `src/domain/cpc/dither-bench-screens.ts`, spec
-  `src/domain/cpc/dither-bench.spec.ts` (une empreinte et trois mesures par
-  image, écran et algorithme ; exclue de Stryker). `pnpm bench:dither <label>`
-  écrit `.bench/dither/<label>/` et la page `.bench/dither/index.html`.
-- **D1 livrée** par la PR #355, validée dans l'app (facteur 0,5, Bayer
-  n × 2n) ; banc revu dans la même PR (débruitage, quatre écrans, D-Q11).
-  Classique mode 0, pixels isolés `main` → `d1` : Bayer 4×4 838 → 252,
-  Floyd-Steinberg 11 694 → 6 566.
+  `src/domain/cpc/dither-bench.spec.ts` (exclue de Stryker).
+  `pnpm bench:dither <label>` écrit `.bench/dither/<label>/` et la page
+  `.bench/dither/index.html`.
+- **D1 livrée** par la PR #355 (facteur 0,5, Bayer n × 2n) ; banc à quatre
+  écrans (D-Q11). Classique mode 0, pixels isolés `main` → `d1` : Bayer 4×4
+  838 → 252, Floyd-Steinberg 11 694 → 6 566.
 - **Raster corrigé** par la PR #356 : activer le raster garde `widePixels`
-  et les corrections (D-Q6), et remplace aussi Ostromoukhov par Bayer 2×2.
-- **D1b codée** sur `feat/dithering-d1b`, pas encore commitée :
-  - `denoiseAtom` (`src/app/store/config/processing.ts`) : actif pour un
-    nouveau projet, inactif pour une session ancienne (`denoise ?? false`) ;
-  - `ditherImage` débruite l'image normalisée avant le tramage, sauf sous
-    mapping distinct ; `denoiseBilateral` prend `horizontalSpacing`, 2 en
-    mode 0 ;
-  - capacité `sharedDitherSource` du chemin de rendu (standard et raster,
-    D-Q14), qui remplace la capacité `widePixels` de D1 ;
-    interrupteur « Débruitage avant tramage » dans `DitheringControls`,
-    masqué sans tramage (D-Q15) ;
-  - règles partagées dans `src/domain/cpc/dither-source.ts`
-    (`isDitheringActive`, `prepareDitherSource`), appelées par
-    `ditherImage` et `ditherRaster` ;
-  - banc : le débruitage passe des fixtures à `runBenchImage`, avec
-    l'espacement du mode 0. Seules les 12 empreintes du mode 0 changent.
-- **Rendus** : `.bench/dither/d1/` et `.bench/dither/d1b/`. Classique mode 0,
-  pixels isolés `d1` → `d1b` (somme des six images) : Bayer 4×4 252 → 283,
-  Floyd-Steinberg 6 566 → 6 709, Atkinson 913 → 838, Ostromoukhov
-  5 494 → 5 555. Le filtre adapté lisse moins en horizontal.
+  et les corrections (D-Q6), et remplace Ostromoukhov par Bayer 2×2.
+- **D1b livrée** par la PR #357, jugée dans l'app (fenêtre 2:1 en mode 0) :
+  - `denoiseAtom` : actif pour un nouveau projet, inactif pour une session
+    ancienne (`denoise ?? false`) ;
+  - `prepareDitherSource` (`src/domain/cpc/dither-source.ts`) porte les
+    pixels larges et le débruitage, sans débruitage hors tramage (D-Q15) ni
+    sous mapping distinct ; `ditherImage` et `ditherRaster`
+    (`src/raster/application/`) l'appellent ;
+  - capacité `sharedDitherSource` (standard et raster, D-Q14), qui remplace
+    `widePixels` de D1 ; l'interrupteur « Débruitage avant tramage » se
+    masque sans tramage ;
+  - banc : le débruitage vit dans `runBenchImage`. Classique mode 0, pixels
+    isolés `d1` → `d1b` : Bayer 4×4 252 → 283, Floyd-Steinberg
+    6 566 → 6 709, Atkinson 913 → 838, Ostromoukhov 5 494 → 5 555.
 - **Limites connues du rendu** : gris au milieu du dégradé bleu du classique
   (palette, D4) ; fond du disque cyan et rose en classique mode 1 (stratégie
   `exhaustive-contrast`).
-- **Raster ajouté à D1b** (D-Q14) : `ditherRaster` applique pixels larges
-  et débruitage ; capacité `sharedDitherSource` ouverte au raster.
-- **D1b jugée** le 2026-12-02 : gardée telle quelle, fenêtre 2:1 en mode 0
-  comprise. Revue faite (`code-review`, `simplify`) : règles réunies dans
-  `prepareDitherSource`, D-Q15 ajoutée.
-- **Suites relevées par `simplify`, non faites** : le débruitage se recalcule
-  à chaque cran du curseur d'intensité (15 à 30 ms ; atome dédié à prévoir) ;
-  le filtre bilatéral peut précalculer ses poids (gain estimé ×3 à ×5).
-- **Prochaine action** : suivre la PR de D1b jusqu'au merge, puis ouvrir D4
-  (garder la teinte, D-Q12) sur une branche partie de `main`.
+- **Suites non faites** : le débruitage se recalcule à chaque cran du curseur
+  d'intensité (15 à 30 ms ; atome dédié) ; le filtre bilatéral peut
+  précalculer ses poids (gain estimé ×3 à ×5).
+- **Prochaine action** : ouvrir D4 (garder la teinte, D-Q12) sur une branche
+  partie de `main`, en commençant par la relire dans ce plan.
 
 ## Constat de départ
 
