@@ -213,6 +213,21 @@ export function DitheringControls({
                 step={1}
                 disabled={disabled}
               />
+              <PixsaurSlider
+                label={<Trans>Seuil de contraste</Trans>}
+                min={0}
+                max={100}
+                value={Math.round((cfg.contrastThreshold ?? 1) * 100)}
+                // The top of the slider means no threshold, as in an old session.
+                onChange={(val) =>
+                  setCfg({
+                    ...cfg,
+                    contrastThreshold: val === 100 ? undefined : val / 100
+                  })
+                }
+                step={1}
+                disabled={disabled}
+              />
             </>
           )}
         </div>

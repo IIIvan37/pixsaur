@@ -1810,6 +1810,10 @@ msgstr "Wählt Farben die gut beim Dithering mischen"
 msgid "Settings"
 msgstr "Einstellungen"
 
+#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:217
+msgid "Seuil de contraste"
+msgstr "Kontrastschwelle"
+
 #: src/app/components/tileset-workshop/tileset-map-view.tsx:201
 msgid "Seuil de fusion"
 msgstr "Zusammenführungsschwelle"

@@ -178,13 +178,18 @@ q.oninput = () => {
 </script>`
 }
 
-/** `keep-hue` turns D4 on, `edges=<0..1>` sets the D2 attenuation. */
+/**
+ * `keep-hue` turns D4 on, `edges=<0..1>` sets the D2 attenuation,
+ * `contrast=<0..1>` the D3 threshold.
+ */
 function parseSettings(flags: string[]): Bench.BenchSettings | null {
   const settings: Bench.BenchSettings = {}
   for (const flag of flags) {
     const edges = /^edges=(0(\.\d+)?|1(\.0+)?)$/.exec(flag)
+    const contrast = /^contrast=(0(\.\d+)?|1(\.0+)?)$/.exec(flag)
     if (flag === 'keep-hue') settings.keepHue = true
     else if (edges) settings.edgeAttenuation = Number(edges[1])
+    else if (contrast) settings.contrastThreshold = Number(contrast[1])
     else return null
   }
   return settings
@@ -194,7 +199,7 @@ const [label, ...flags] = process.argv.slice(2)
 const settings = parseSettings(flags)
 if (!label || !/^[\w-]+$/.test(label) || !settings) {
   process.stderr.write(
-    'Usage: pnpm bench:dither <label> [keep-hue] [edges=<0..1>]  (label: letters, digits, - and _)\n'
+    'Usage: pnpm bench:dither <label> [keep-hue] [edges=<0..1>] [contrast=<0..1>]  (label: letters, digits, - and _)\n'
   )
   process.exit(1)
 }
