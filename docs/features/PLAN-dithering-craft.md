@@ -155,7 +155,10 @@
   - `simplify` : cache OKLab par couleurs de ligne (keep-hue crée une ligne
     par rangée), `findTwoClosest` n'écrit plus que dans `out`, fixtures de
     tests partagées (`__tests__/dithering-fixtures.ts`) ;
-  - reste : gate, PR.
+  - gate verte : 3 254 tests, knip 41 / 18 / 1 et jscpd 29 (= base) ;
+    Stryker 84,36 % (seuil 72), `oklab.ts` 100 %, le mutant survivant de
+    `findTwoClosest` tué (masque vide) ;
+  - reste : PR.
 - **Suites relevées à la revue de D3, hors tranche** :
   - la carte de contraste refait une passe des couleurs les plus proches
     (≈ 11 ms à 160 × 200) à chaque aperçu, même quand seule l'intensité
@@ -170,7 +173,7 @@
     `map/attenuation.ts` ;
   - `oklabDistance` convertit les deux couleurs à chaque appel : à revoir
     avant de proposer la métrique à l'utilisateur.
-- **Prochaine action** : quality gate (`quality-gate`), puis PR.
+- **Prochaine action** : pousser `feat/dithering-d3` et ouvrir la PR D3.
 - **Après la PR D3, PR à part** (demande de l'utilisateur, 2026-12-02) : un
   bouton ↺ qui remet un curseur à sa valeur par défaut, comme
   `TuningSlider`. Prop optionnelle `defaultValue` sur `PixsaurSlider`, ↺ dans
