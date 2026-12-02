@@ -461,13 +461,8 @@ export function applyYliluoma2Dither(
       pixel[1] = g
       pixel[2] = b
 
-      const { best, second } = findTwoClosest(
-        pixel,
-        paletteCS,
-        distFn,
-        allowedAt?.(x),
-        pair
-      )
+      findTwoClosest(pixel, paletteCS, distFn, allowedAt?.(x), pair)
+      const { best, second } = pair
 
       const t = matrix[y % size][x % size] / (size * size)
       const w = Math.max(0, Math.min(1, (t - 0.5) * intensity + 0.5))

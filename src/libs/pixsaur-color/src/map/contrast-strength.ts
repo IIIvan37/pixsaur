@@ -25,16 +25,17 @@ export function contrastStrengths(
   { threshold }: { threshold: number }
 ): Float32Array {
   const strengths = new Float32Array(width * height)
-  const oklabOf = new Map<LinePalette, Oklab[]>()
+  // Keyed by the colours: keep-hue builds a new line object per row.
+  const oklabOf = new Map<LinePalette['paletteCS'], Oklab[]>()
   const pixel = new Float32Array(3)
   const pair: ClosestPair = { best: -1, second: -1 }
 
   for (let y = 0; y < height; y++) {
     const line = palettes(y)
-    let oklab = oklabOf.get(line)
+    let oklab = oklabOf.get(line.paletteCS)
     if (!oklab) {
-      oklab = line.paletteCS.map((c) => srgbToOklab([c[0], c[1], c[2]]))
-      oklabOf.set(line, oklab)
+      oklab = line.paletteCS.map((c) => srgbToOklab(c))
+      oklabOf.set(line.paletteCS, oklab)
     }
     for (let x = 0; x < width; x++) {
       const i = y * width + x

@@ -75,13 +75,14 @@ export function findTwoClosest(
   distFn: DistanceFn,
   allowed: CandidateMask | undefined,
   out: ClosestPair
-): ClosestPair {
+): void {
+  const mask = allowed ?? ALL_COLORS
   let best = -1
   let second = -1
   let bestD = Infinity
   let secondD = Infinity
   for (let p = 0; p < palette.length; p++) {
-    if (!isAllowed(allowed ?? ALL_COLORS, p)) continue
+    if (!isAllowed(mask, p)) continue
     const d = distFn(color, palette[p])
     if (d < bestD) {
       second = best
@@ -95,7 +96,6 @@ export function findTwoClosest(
   }
   out.best = best
   out.second = second
-  return out
 }
 
 /**
