@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest'
 import { getDistanceFn } from '../../metric/distance'
 import type { Vector } from '../../type'
+import { constantPalettes } from '../line-palette'
 import {
   applyBlueNoiseDither,
   applyOstromoukhovDither,
-  constantPalettes,
   mapAndDither,
   mapAndDitherWithDynamicPalette
 } from '../map-and-dither'

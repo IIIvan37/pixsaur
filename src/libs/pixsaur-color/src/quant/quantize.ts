@@ -39,6 +39,12 @@ export type DitheringConfig = {
    * means square pixels.
    */
   widePixels?: boolean
+  /**
+   * Keep the hue (D4): when two colours of a saturated pixel's hue bracket
+   * it, the ditherer picks between those two only. Absent means the plain
+   * nearest colour.
+   */
+  keepHue?: boolean
 }
 
 /** The dithering a new project starts with. */

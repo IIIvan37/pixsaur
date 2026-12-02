@@ -239,7 +239,8 @@ describe('Config Store', () => {
         intensity: 0.5,
         useDiffusionCorrection: true,
         useOrderedCorrection: true,
-        widePixels: true
+        widePixels: true,
+        keepHue: true
       })
     })
 
@@ -250,7 +251,8 @@ describe('Config Store', () => {
         intensity: 0.8,
         useDiffusionCorrection: true,
         useOrderedCorrection: true,
-        widePixels: true
+        widePixels: true,
+        keepHue: true
       })
 
       store.set(setDitheringAtom, { mode: 'bayer4x4' })
@@ -259,7 +261,8 @@ describe('Config Store', () => {
         intensity: 0.8,
         useDiffusionCorrection: true,
         useOrderedCorrection: true,
-        widePixels: true
+        widePixels: true,
+        keepHue: true
       })
     })
 

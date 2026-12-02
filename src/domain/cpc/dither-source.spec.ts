@@ -1,10 +1,6 @@
 import { denoiseBilateral } from '@/libs/pixsaur-color/src/filter/bilateral'
 import { createStripedImageData } from '@/test-utils'
-import {
-  type DitherSourceInput,
-  isDitheringActive,
-  prepareDitherSource
-} from './dither-source'
+import { type DitherSourceInput, prepareDitherSource } from './dither-source'
 
 const MODE_0 = { scaleX: 2, scaleY: 1 }
 const MODE_1 = { scaleX: 1, scaleY: 1 }
@@ -19,16 +15,6 @@ function input(over: Partial<DitherSourceInput> = {}): DitherSourceInput {
     ...over
   }
 }
-
-describe('isDitheringActive', () => {
-  it.each([
-    ['bayer4x4', 1, true],
-    ['bayer4x4', 0, false],
-    ['none', 1, false]
-  ] as const)('is %s at intensity %s → %s', (mode, intensity, expected) => {
-    expect(isDitheringActive({ mode, intensity })).toBe(expected)
-  })
-})
 
 describe('prepareDitherSource — wide pixels', () => {
   it.each([

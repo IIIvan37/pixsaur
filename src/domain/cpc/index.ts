@@ -99,14 +99,11 @@ export {
 // Backward compatibility aliases
 // ============================================================================
 
+export { isDitheringActive } from '@/libs/pixsaur-color/src/map'
 // Old name -> new name mappings for gradual migration
 export {
   isColorTooClose as isColorTooCloseToLocked,
   perceptualDistance as perceptualColorDistance
 } from './color-distance'
-export {
-  type DitherSourceInput,
-  isDitheringActive,
-  prepareDitherSource
-} from './dither-source'
+export { type DitherSourceInput, prepareDitherSource } from './dither-source'
 export { filterByDistance as filterPaletteByLockedColors } from './palette-filtering'

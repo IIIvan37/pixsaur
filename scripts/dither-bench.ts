@@ -2,6 +2,7 @@
  * Renders the dithering bench to PNG files and one comparison page.
  *
  *   pnpm bench:dither <label>     e.g. `main`, then `d1-wide-pixels`
+ *   pnpm bench:dither <label> keep-hue   with the keep-the-hue rule (D4)
  *
  * Each label keeps its own folder under `.bench/dither/`; the page shows
  * every label side by side, so run it once before a change and once after.
@@ -87,14 +88,14 @@ interface Entry {
 
 const fileName = (name: string) => name.replace(/\W+/g, '-')
 
-function render(label: string): void {
+function render(label: string, keepHue: boolean): void {
   const dir = join(ROOT, label)
   mkdirSync(dir, { recursive: true })
   const entries: Entry[] = []
   const sources = new Set<string>()
   const runs = DITHER_BENCH_SCREENS.flatMap((screen) =>
     benchImages(screen.width, screen.height).flatMap((image) =>
-      bench.runBenchImage(image, screen)
+      bench.runBenchImage(image, screen, keepHue)
     )
   )
   for (const run of runs) {
@@ -177,14 +178,14 @@ q.oninput = () => {
 </script>`
 }
 
-const label = process.argv[2]
-if (!label || !/^[\w-]+$/.test(label)) {
+const [label, flag] = process.argv.slice(2)
+if (!label || !/^[\w-]+$/.test(label) || (flag && flag !== 'keep-hue')) {
   process.stderr.write(
-    'Usage: pnpm bench:dither <label>  (letters, digits, - and _)\n'
+    'Usage: pnpm bench:dither <label> [keep-hue]  (label: letters, digits, - and _)\n'
   )
   process.exit(1)
 }
-render(label)
+render(label, flag === 'keep-hue')
 writeFileSync(join(ROOT, 'index.html'), page())
 process.stdout.write(
   `${join(ROOT, label)} written; open ${join(ROOT, 'index.html')}\n`

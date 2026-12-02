@@ -4,6 +4,7 @@
  */
 
 import { denoiseBilateral } from '@/libs/pixsaur-color/src/filter/bilateral'
+import { isDitheringActive } from '@/libs/pixsaur-color/src/map'
 import type { DitheringConfig } from '@/libs/pixsaur-color/src/quant'
 import { hasWidePixels } from './mode-config'
 
@@ -18,12 +19,6 @@ export interface DitherSourceInput {
   denoise: boolean
   /** Exact source colours are pinned (distinct mapping): never smooth them. */
   pinnedColours?: boolean
-}
-
-export function isDitheringActive(
-  dithering: Pick<DitheringConfig, 'mode' | 'intensity'>
-): boolean {
-  return dithering.mode !== 'none' && dithering.intensity > 0
 }
 
 /** Returns the image to dither and the dithering config to apply. */

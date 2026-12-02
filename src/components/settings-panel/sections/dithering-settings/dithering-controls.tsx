@@ -91,8 +91,8 @@ export function DitheringControls({
     pathCapabilities.sharedDitherSource &&
     isWidePixelMode(cfg.mode)
 
-  // « Débruitage avant tramage »: no dithering, nothing to denoise for.
-  const showDenoiseSwitch =
+  // « Débruitage avant tramage » and « Garder la teinte ».
+  const showDitheringOnlySwitches =
     pathCapabilities.sharedDitherSource && isDitheringActive(cfg)
 
   // Filter modes based on active features
@@ -188,13 +188,21 @@ export function DitheringControls({
             />
           )}
 
-          {showDenoiseSwitch && (
-            <SettingSwitch
-              checked={denoise}
-              onCheckedChange={setDenoise}
-              disabled={disabled}
-              label={<Trans>Débruitage avant tramage</Trans>}
-            />
+          {showDitheringOnlySwitches && (
+            <>
+              <SettingSwitch
+                checked={denoise}
+                onCheckedChange={setDenoise}
+                disabled={disabled}
+                label={<Trans>Débruitage avant tramage</Trans>}
+              />
+              <SettingSwitch
+                checked={cfg.keepHue ?? false}
+                onCheckedChange={(value) => setCfg({ ...cfg, keepHue: value })}
+                disabled={disabled}
+                label={<Trans>Garder la teinte</Trans>}
+              />
+            </>
           )}
         </div>
       </Flex>

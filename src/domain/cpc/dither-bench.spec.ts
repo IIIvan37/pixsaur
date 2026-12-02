@@ -1,5 +1,11 @@
-import { benchImages } from '@/libs/pixsaur-color/src/map/bench/fixtures'
-import { runBenchImage } from '@/libs/pixsaur-color/src/map/bench/run-bench'
+import {
+  type BenchImage,
+  benchImages
+} from '@/libs/pixsaur-color/src/map/bench/fixtures'
+import {
+  type BenchScreen,
+  runBenchImage
+} from '@/libs/pixsaur-color/src/map/bench/run-bench'
 import { DITHER_BENCH_SCREENS } from './dither-bench-screens'
 
 /** FNV-1a: a short, stable fingerprint of a rendered image. */
@@ -10,6 +16,21 @@ function fingerprint(bytes: Uint8ClampedArray): string {
     hash = Math.imul(hash, 0x01000193)
   }
   return (hash >>> 0).toString(16).padStart(8, '0')
+}
+
+/** One line per algorithm: the image fingerprint, then every measure. */
+function report(
+  image: BenchImage,
+  screen: BenchScreen,
+  keepHue?: boolean
+): string[] {
+  return runBenchImage(image, screen, keepHue).map(
+    ({ algorithm, output, measures }) =>
+      `${algorithm} → ${fingerprint(output)} ` +
+      Object.entries(measures)
+        .map(([name, value]) => `${name}=${value}`)
+        .join(' ')
+  )
 }
 
 const cases = DITHER_BENCH_SCREENS.flatMap((screen) =>
@@ -32,15 +53,18 @@ describe('dithering bench', () => {
     'renders $name as recorded',
     { timeout: PLUS_PALETTE_TIMEOUT },
     ({ image, screen }) => {
-      const report = runBenchImage(image, screen).map(
-        ({ algorithm, output, measures }) =>
-          `${algorithm} → ${fingerprint(output)} ` +
-          Object.entries(measures)
-            .map(([name, value]) => `${name}=${value}`)
-            .join(' ')
-      )
-
-      expect(report).toMatchSnapshot()
+      expect(report(image, screen)).toMatchSnapshot()
     }
   )
+})
+
+// The D4 target: the classic blue gradient in mode 0, without grey.
+describe('dithering bench — keep the hue', () => {
+  const target = cases.find(
+    ({ name }) => name === 'gradient-vertical · classic mode 0'
+  )!
+
+  it('renders the D4 target as recorded', () => {
+    expect(report(target.image, target.screen, true)).toMatchSnapshot()
+  })
 })

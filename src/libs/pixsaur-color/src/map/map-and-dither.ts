@@ -117,32 +117,6 @@ interface BlueNoiseDitherParams {
   correction?: OrderedCorrectionOptions
 }
 
-/**
- * The palette in force for one scanline, in both the working colorspace
- * (`paletteCS`, what distances are measured in) and RGBA output form
- * (`paletteOut`, what gets written). Deduplicated, never empty.
- */
-export interface LinePalette {
-  readonly paletteCS: Float32Array[]
-  readonly paletteOut: Uint8ClampedArray[]
-}
-
-/**
- * Supplies the palette for scanline `y`.
- *
- * This is the one thing that separates the standard rendering path from raster
- * mode: the standard path passes a constant (`constantPalettes`), raster passes
- * a per-line lookup. Every ditherer asks per scanline, so both paths run the
- * same eleven implementations — before, raster had three hand-copied twins and
- * therefore only four modes.
- */
-export type LinePalettes = (y: number) => LinePalette
-
-/** A `LinePalettes` that answers with the same palette on every scanline. */
-export function constantPalettes(palette: LinePalette): LinePalettes {
-  return () => palette
-}
-
 function resolveDiffusionCorrectionOptions(
   config: DitheringConfig
 ): DiffusionCorrectionOptions {
@@ -262,11 +236,44 @@ function applyAtkinsonDither(
  */
 function setLinePalette(
   context: LinePaletteHolder,
-  { paletteCS, paletteOut }: LinePalette
+  { paletteCS, paletteOut, allowedAt }: LinePalette
 ): void {
   context.paletteCS = paletteCS
   context.paletteOut = paletteOut
+  context.allowedAt = allowedAt
   context.bounds = computePaletteBounds(paletteCS)
+}
+
+/** Index of the line color closest to `pixelCS` that pixel `x` may take. */
+function closestIndex(
+  line: Pick<LinePalette, 'paletteCS' | 'allowedAt'>,
+  pixelCS: Float32Array,
+  x: number,
+  distFn: DistanceFn
+): number {
+  return findClosestColorIndex(
+    pixelCS,
+    line.paletteCS,
+    distFn,
+    line.allowedAt?.(x)
+  )
+}
+
+/** Writes the line color closest to `pixelCS` that pixel `x` may take. */
+function writeClosest(
+  out: Uint8ClampedArray,
+  i4: number,
+  pixelCS: Float32Array,
+  line: LinePalette,
+  x: number,
+  distFn: DistanceFn
+): void {
+  const best = closestIndex(line, pixelCS, x, distFn)
+  const rgb = line.paletteOut[best]
+  out[i4 + 0] = rgb[0]
+  out[i4 + 1] = rgb[1]
+  out[i4 + 2] = rgb[2]
+  out[i4 + 3] = 255
 }
 
 /**
@@ -276,6 +283,7 @@ function setLinePalette(
 interface LinePaletteHolder {
   paletteCS: Float32Array[]
   paletteOut: Uint8ClampedArray[]
+  allowedAt?: (x: number) => CandidateMask
   bounds: PaletteBounds
 }
 
@@ -317,7 +325,7 @@ function processAtkinsonPixel(
   clampPixelToPaletteBounds(pixel, context.bounds, context.correction)
 
   // Find nearest palette color
-  const bestIndex = findClosestColorIndex(pixel, paletteCS, distFn)
+  const bestIndex = closestIndex(context, pixel, x, distFn)
 
   // Set output color
   const color = paletteOut[bestIndex]
@@ -384,7 +392,7 @@ export function applyYliluoma1Dither(
   const pixel = new Float32Array(3)
 
   for (let y = 0; y < height; y++) {
-    const { paletteCS, paletteOut } = palettes(y)
+    const line = palettes(y)
     for (let x = 0; x < width; x++) {
       const i = y * width + x
       const o = i * 4
@@ -402,21 +410,7 @@ export function applyYliluoma1Dither(
       pixel[1] = Math.max(0, Math.min(255, pixel[1] + dy))
       pixel[2] = Math.max(0, Math.min(255, pixel[2] + dz))
 
-      let best = 0
-      let minDist = Infinity
-      for (let p = 0; p < paletteCS.length; p++) {
-        const dist = distFn(pixel, paletteCS[p])
-        if (dist < minDist) {
-          minDist = dist
-          best = p
-        }
-      }
-
-      const [r, g, b] = paletteOut[best]
-      out[o + 0] = r
-      out[o + 1] = g
-      out[o + 2] = b
-      out[o + 3] = 255
+      writeClosest(out, o, pixel, line, x, distFn)
     }
   }
 
@@ -438,7 +432,7 @@ export function applyYliluoma2Dither(
   const errorBuf = new Float32Array(width * height * 3)
 
   for (let y = 0; y < height; y++) {
-    const { paletteCS, paletteOut } = palettes(y)
+    const { paletteCS, paletteOut, allowedAt } = palettes(y)
     for (let x = 0; x < width; x++) {
       const i = y * width + x
       const i3 = i * 3
@@ -457,7 +451,9 @@ export function applyYliluoma2Dither(
         second = 0
       let bestD = Infinity,
         secondD = Infinity
+      const allowed = allowedAt?.(x) ?? ALL_COLORS
       for (let p = 0; p < paletteCS.length; p++) {
+        if (!isAllowed(allowed, p)) continue
         const d = distFn(pixel, paletteCS[p])
         if (d < bestD) {
           second = best
@@ -472,7 +468,8 @@ export function applyYliluoma2Dither(
 
       const t = matrix[y % size][x % size] / (size * size)
       const w = Math.max(0, Math.min(1, (t - 0.5) * intensity + 0.5))
-      const mix = w < 0.5 ? best : second
+      // A mask may leave a single colour: no second one to mix in.
+      const mix = w < 0.5 || secondD === Infinity ? best : second
 
       const errR = r - paletteCS[mix][0]
       const errG = g - paletteCS[mix][1]
@@ -520,7 +517,8 @@ export function applyBayerDither(
   const correction = resolveOrderedCorrectionOptions(config)
 
   for (let y = 0; y < height; y++) {
-    const { paletteCS, paletteOut } = palettes(y)
+    const line = palettes(y)
+    const { paletteCS, paletteOut } = line
     // Adaptive amplitude: scale by 1/sqrt(paletteSize) so larger palettes get
     // less noise. Per scanline, because raster palettes vary in size.
     const amplitude = correction.enabled
@@ -559,13 +557,7 @@ export function applyBayerDither(
       pixelCS[1] = Math.max(0, Math.min(255, origG + threshold))
       pixelCS[2] = Math.max(0, Math.min(255, origB + threshold))
 
-      const bestIndex = findClosestColorIndex(pixelCS, paletteCS, distFn)
-
-      const rgb = paletteOut[bestIndex]
-      out[i4 + 0] = rgb[0]
-      out[i4 + 1] = rgb[1]
-      out[i4 + 2] = rgb[2]
-      out[i4 + 3] = 255
+      writeClosest(out, i4, pixelCS, line, x, distFn)
     }
   }
 
@@ -638,7 +630,8 @@ export function applyBlueNoiseDither({
   const pixelCS = new Float32Array(3)
 
   for (let y = 0; y < height; y++) {
-    const { paletteCS, paletteOut } = palettes(y)
+    const line = palettes(y)
+    const { paletteCS, paletteOut } = line
     // Adaptive amplitude: scale by 1/sqrt(paletteSize) so larger palettes get
     // less noise. Per scanline, because raster palettes vary in size.
     const scale = correction.enabled
@@ -679,13 +672,7 @@ export function applyBlueNoiseDither({
       pixelCS[1] = Math.max(0, Math.min(255, origG + tG * scale))
       pixelCS[2] = Math.max(0, Math.min(255, origB + tB * scale))
 
-      const bestIndex = findClosestColorIndex(pixelCS, paletteCS, distFn)
-
-      const rgb = paletteOut[bestIndex]
-      out[i4 + 0] = rgb[0]
-      out[i4 + 1] = rgb[1]
-      out[i4 + 2] = rgb[2]
-      out[i4 + 3] = 255
+      writeClosest(out, i4, pixelCS, line, x, distFn)
     }
   }
 
@@ -748,7 +735,8 @@ export function applyOstromoukhovDither({
   let leftToRight = true
 
   for (let y = 0; y < height; y++) {
-    const { paletteCS, paletteOut } = palettes(y)
+    const line = palettes(y)
+    const { paletteCS, paletteOut } = line
     const bounds = computePaletteBounds(paletteCS)
     const xStart = leftToRight ? 0 : width - 1
     const xEnd = leftToRight ? width : -1 // exclusive on both sides
@@ -765,7 +753,7 @@ export function applyOstromoukhovDither({
       clampPixelToPaletteBounds(pixelCS, bounds, correction)
 
       // Find nearest palette color
-      const bestIndex = findClosestColorIndex(pixelCS, paletteCS, distFn)
+      const bestIndex = closestIndex(line, pixelCS, x, distFn)
 
       // Set output color
       const color = paletteOut[bestIndex]
@@ -835,9 +823,20 @@ import {
   type DistanceFn,
   getDistanceFn
 } from '../metric/distance'
-import { findClosestColorIndex } from '../metric/find-closest'
+import {
+  ALL_COLORS,
+  type CandidateMask,
+  findClosestColorIndex,
+  isAllowed
+} from '../metric/find-closest'
 import type { DitheringConfig } from '../quant'
 import type { ColorSpace, Vector } from '../type'
+import { hueKeepingPalettes } from './keep-hue'
+import {
+  constantPalettes,
+  type LinePalette,
+  type LinePalettes
+} from './line-palette'
 
 export function applyFloydSteinbergDither({
   bufCS,
@@ -934,7 +933,7 @@ function processFloydSteinbergPixel(
   clampPixelToPaletteBounds(pixelCS, context.bounds, context.correction)
 
   // Find nearest palette color
-  const bestIndex = findClosestColorIndex(pixelCS, paletteCS, distFn)
+  const bestIndex = closestIndex(context, pixelCS, x, distFn)
 
   // Set output color
   const outIdx = (y * width + x) * 4
@@ -1159,6 +1158,13 @@ export function mapAndDither(
   return runDither(mode, bufCS, width, height, palettes, config, distFn)
 }
 
+/** Whether the config dithers at all, rather than only mapping. */
+export function isDitheringActive(
+  dithering: Pick<DitheringConfig, 'mode' | 'intensity'>
+): boolean {
+  return dithering.mode !== 'none' && dithering.intensity > 0
+}
+
 /**
  * Looks the mode up in the one registry and runs it. Unknown modes produce a
  * transparent image rather than a throw, as they always have.
@@ -1177,7 +1183,12 @@ function runDither(
     logger.warn(`Unsupported dithering mode: ${mode}`)
     return new Uint8ClampedArray(width * height * 4)
   }
-  return ditherFn(bufCS, width, height, palettes, config, distFn)
+  // Without dithering, the rule would still change the nearest colour.
+  const linePalettes =
+    config.keepHue && isDitheringActive(config)
+      ? hueKeepingPalettes(palettes, bufCS, width, distFn)
+      : palettes
+  return ditherFn(bufCS, width, height, linePalettes, config, distFn)
 }
 
 /**

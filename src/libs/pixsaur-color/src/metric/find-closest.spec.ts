@@ -81,4 +81,26 @@ describe('findClosestColorIndex', () => {
     const index = findClosestColorIndex(color, palette, euclideanDistance)
     expect(index).toBe(0) // Returns first match
   })
+
+  it('skips the colours the mask leaves out', () => {
+    const palette: Vector[] = [
+      [128, 128, 128],
+      [0, 0, 255],
+      [255, 255, 255]
+    ]
+    expect(
+      findClosestColorIndex([120, 120, 140], palette, euclideanDistance, 0b110)
+    ).toBe(1)
+  })
+
+  it('skips a masked exact match', () => {
+    const palette: Vector[] = [
+      [0, 0, 0],
+      [10, 0, 0],
+      [10, 0, 0]
+    ]
+    expect(
+      findClosestColorIndex([10, 0, 0], palette, euclideanDistance, 0b101)
+    ).toBe(2)
+  })
 })
