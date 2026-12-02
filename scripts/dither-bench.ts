@@ -88,14 +88,14 @@ interface Entry {
 
 const fileName = (name: string) => name.replace(/\W+/g, '-')
 
-function render(label: string, keepHue: boolean): void {
+function render(label: string, settings: Bench.BenchSettings): void {
   const dir = join(ROOT, label)
   mkdirSync(dir, { recursive: true })
   const entries: Entry[] = []
   const sources = new Set<string>()
   const runs = DITHER_BENCH_SCREENS.flatMap((screen) =>
     benchImages(screen.width, screen.height).flatMap((image) =>
-      bench.runBenchImage(image, screen, keepHue)
+      bench.runBenchImage(image, screen, settings)
     )
   )
   for (const run of runs) {
@@ -178,14 +178,27 @@ q.oninput = () => {
 </script>`
 }
 
-const [label, flag] = process.argv.slice(2)
-if (!label || !/^[\w-]+$/.test(label) || (flag && flag !== 'keep-hue')) {
+/** `keep-hue` turns D4 on, `edges=<0..1>` sets the D2 attenuation. */
+function parseSettings(flags: string[]): Bench.BenchSettings | null {
+  const settings: Bench.BenchSettings = {}
+  for (const flag of flags) {
+    const edges = /^edges=(0(\.\d+)?|1(\.0+)?)$/.exec(flag)
+    if (flag === 'keep-hue') settings.keepHue = true
+    else if (edges) settings.edgeAttenuation = Number(edges[1])
+    else return null
+  }
+  return settings
+}
+
+const [label, ...flags] = process.argv.slice(2)
+const settings = parseSettings(flags)
+if (!label || !/^[\w-]+$/.test(label) || !settings) {
   process.stderr.write(
-    'Usage: pnpm bench:dither <label> [keep-hue]  (label: letters, digits, - and _)\n'
+    'Usage: pnpm bench:dither <label> [keep-hue] [edges=<0..1>]  (label: letters, digits, - and _)\n'
   )
   process.exit(1)
 }
-render(label, flag === 'keep-hue')
+render(label, settings)
 writeFileSync(join(ROOT, 'index.html'), page())
 process.stdout.write(
   `${join(ROOT, label)} written; open ${join(ROOT, 'index.html')}\n`

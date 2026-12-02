@@ -1,6 +1,6 @@
 # PLAN — Un tramage de graphiste
 
-**Date** : 2026-12-01 · **Statut** : cadrage clos, D0, D1 et D1b livrées, D4 en revue (PR #358), D2 et D3 à livrer · **Branches** : une par tranche, `feat/dithering-d<n>`
+**Date** : 2026-12-01 · **Statut** : cadrage clos, D0, D1, D1b et D4 livrées, D2 en cours, D3 à livrer · **Branches** : une par tranche, `feat/dithering-d<n>`
 
 > Le tramage actuel applique la même règle partout : même matrice, même
 > diffusion, que le pixel soit dans un aplat ou sur un contour, en mode 0 ou en
@@ -77,8 +77,24 @@
 - **Suites non faites** : le débruitage se recalcule à chaque cran du curseur
   d'intensité (15 à 30 ms ; atome dédié) ; le filtre bilatéral peut
   précalculer ses poids (gain estimé ×3 à ×5).
-- **Prochaine action** : faire relire et merger la PR #358 (D4), puis
-  choisir la tranche suivante.
+- **D2 en cours** (D-Q18), partie de `main` après le merge de D4 (PR #358) :
+  - `edgeStrengths`, `errorPassing`, `thresholdKept` dans
+    `pixsaur-color/src/map/edge-strength.ts` ; `runDither` passe `edges` aux
+    onze modes ; réglage `DitheringConfig.edgeAttenuation` ;
+  - Yliluoma 2 : la barre de la 2e couleur monte avec le contour (décaler
+    son seuil n'atténuait rien) ;
+  - banc : `pnpm bench:dither <label> [keep-hue] [edges=<0..1>]`, cible D2
+    sur `diagonal · classic mode 0` (`ditheredOnEdges=0` partout) ; colonnes
+    `d2-0`, `d2-50`, `d2-100` rendues ;
+  - curseur « Atténuation sur les contours », masqué sans tramage ;
+  - reste : défaut d'un nouveau projet dans `ditheringAtom` et ses tests,
+    gate, revue, PR.
+- **Défaut ancien vu en D2** : dans Floyd-Steinberg, le voisin du dessous est
+  testé en `x − 1`, la colonne 0 n'envoie jamais d'erreur vers le bas.
+- **Prochaine action** : demander à l'utilisateur deux choix. (1) Défaut de
+  `edgeAttenuation` pour un nouveau projet, au vu du banc : 0, 50 % ou 100 %.
+  (2) Le défaut Floyd-Steinberg : PR à part (change toutes ses empreintes) ou
+  annexe du plan.
 
 ## Constat de départ
 
@@ -215,6 +231,21 @@ Relevé du 2026-12-01 sur `main` (`5afa10a`).
   s'applique que si le tramage tourne : sans tramage, elle changerait encore
   la couleur la plus proche.
 
+- **D-Q18 — Contours : atténuation progressive partout.** Décidé le
+  2026-12-02 au début de D2 :
+  - force du contour : Sobel 3 × 3 sur chaque canal de l'image réduite et
+    débruitée, le canal le plus fort, ramenée entre 0 et 1 et multipliée par
+    le curseur. En mode 0 avec « Pixels larges », un voisin horizontal compte
+    deux fois plus loin ;
+  - diffusion d'erreur : l'erreur passe avec le facteur
+    `1 − max(force de l'émetteur, force du receveur)`. Un pixel de contour
+    n'envoie ni ne reçoit d'erreur, sinon il serait encore tramé ;
+  - tramages ordonnés : le seuil est multiplié par `1 − force`, même règle
+    que la diffusion, sans frontière franche ;
+  - réglage `DitheringConfig.edgeAttenuation` (0 à 1, absent = 0) : une
+    session ancienne garde son rendu. Le défaut d'un nouveau projet se
+    choisit au banc (0, 50 % et 100 % comparés) ;
+  - le tileset garde son masque : il est abandonné.
 
 ## Tranches
 
@@ -279,8 +310,8 @@ Relevé du 2026-12-01 sur `main` (`5afa10a`).
 
 - Une magnitude de gradient (Sobel) pure dans `pixsaur-color`, calculée sur
   l'image réduite.
-- Le masque binaire du tileset passe sur cette fonction, pour une seule
-  implémentation.
+- Le masque de contours du tileset reste tel quel : le tileset est
+  abandonné (2026-12-02).
 - L'erreur propagée est atténuée progressivement sur les contours (D-Q7) dans
   `distributeFloydSteinbergError` (`map-and-dither.ts:900`),
   `distributeAtkinsonError` (`:321`) et la boucle d'Ostromoukhov

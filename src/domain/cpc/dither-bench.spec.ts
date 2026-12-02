@@ -4,6 +4,7 @@ import {
 } from '@/libs/pixsaur-color/src/map/bench/fixtures'
 import {
   type BenchScreen,
+  type BenchSettings,
   runBenchImage
 } from '@/libs/pixsaur-color/src/map/bench/run-bench'
 import { DITHER_BENCH_SCREENS } from './dither-bench-screens'
@@ -22,9 +23,9 @@ function fingerprint(bytes: Uint8ClampedArray): string {
 function report(
   image: BenchImage,
   screen: BenchScreen,
-  keepHue?: boolean
+  settings?: BenchSettings
 ): string[] {
-  return runBenchImage(image, screen, keepHue).map(
+  return runBenchImage(image, screen, settings).map(
     ({ algorithm, output, measures }) =>
       `${algorithm} → ${fingerprint(output)} ` +
       Object.entries(measures)
@@ -65,6 +66,19 @@ describe('dithering bench — keep the hue', () => {
   )!
 
   it('renders the D4 target as recorded', () => {
-    expect(report(target.image, target.screen, true)).toMatchSnapshot()
+    expect(
+      report(target.image, target.screen, { keepHue: true })
+    ).toMatchSnapshot()
+  })
+})
+
+// The D2 target: a diagonal contour in classic mode 0, left undithered.
+describe('dithering bench — edge attenuation', () => {
+  const target = cases.find(({ name }) => name === 'diagonal · classic mode 0')!
+
+  it('renders the D2 target as recorded', () => {
+    expect(
+      report(target.image, target.screen, { edgeAttenuation: 1 })
+    ).toMatchSnapshot()
   })
 })

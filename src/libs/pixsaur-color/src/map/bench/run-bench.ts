@@ -65,14 +65,17 @@ export interface BenchRun {
   measures: BenchMeasures
 }
 
+/** Settings a bench run adds on top of the app's defaults. */
+export type BenchSettings = Pick<DitheringConfig, 'keepHue' | 'edgeAttenuation'>
+
 /**
  * One bench image on one screen, through every algorithm, with the app's
- * default settings. `keepHue` adds the D4 rule on top of them.
+ * default settings. `settings` adds the D4 rule or the D2 attenuation.
  */
 export function runBenchImage(
   image: BenchImage,
   screen: BenchScreen,
-  keepHue?: boolean
+  settings: BenchSettings = {}
 ): BenchRun[] {
   const { width, height, farApart } = screen
   // The app's default denoise (D-Q10), wide pixels counted twice as far.
@@ -91,7 +94,7 @@ export function runBenchImage(
         ...DEFAULT_DITHERING_CONFIG,
         mode: algorithm,
         widePixels: screen.widePixels,
-        keepHue
+        ...settings
       },
       'RGB'
     )

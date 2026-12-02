@@ -45,6 +45,11 @@ export type DitheringConfig = {
    * nearest colour.
    */
   keepHue?: boolean
+  /**
+   * Edge attenuation (D2), from 0 to 1: on a contour, error diffusion passes
+   * less error and ordered modes a smaller threshold. Absent means 0.
+   */
+  edgeAttenuation?: number
 }
 
 /** The dithering a new project starts with. */
