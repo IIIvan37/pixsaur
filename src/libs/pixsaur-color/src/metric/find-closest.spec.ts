@@ -151,6 +151,10 @@ describe('findTwoClosest', () => {
     expect(pair.second).toBe(1)
   })
 
+  it('has no colour at all when the mask allows none', () => {
+    expect(pairFor([120, 120, 120], 0)).toEqual({ best: -1, second: -1 })
+  })
+
   it('has no second colour when the mask allows one', () => {
     expect(pairFor([120, 120, 120], 0b0100)).toEqual({ best: 2, second: -1 })
   })
