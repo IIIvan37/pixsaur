@@ -144,6 +144,14 @@
   - reste : revue, `simplify`, gate, PR.
 - **Prochaine action** : `mattpocock-skills:code-review` de la branche
   depuis `main`, puis `simplify`, quality gate et PR.
+- **Après la PR D3, PR à part** (demande de l'utilisateur, 2026-12-02) : un
+  bouton ↺ qui remet un curseur à sa valeur par défaut, comme
+  `TuningSlider`. Prop optionnelle `defaultValue` sur `PixsaurSlider`, ↺ dans
+  la ligne du libellé, visible seulement hors défaut. Curseurs : Intensité,
+  Atténuation sur les contours, Seuil de contraste (défauts d'un nouveau
+  projet) et chaque réglage de l'image (préréglage Neutre). Pas de bouton
+  sur Ligne, dimensions personnalisées, RVB. Branche partie de
+  `feat/dithering-d3`.
 
 ## Constat de départ
 
