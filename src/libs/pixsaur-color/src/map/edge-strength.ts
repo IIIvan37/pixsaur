@@ -1,6 +1,13 @@
 /** Sobel response of a step of 64 between two flats: full contour strength. */
 const FULL_CONTOUR = 4 * 64
 
+/**
+ * Sobel response of a step of 8: below it, the grain a denoised image keeps
+ * (up to about 7 on the bench), which must not thin out a gradient's
+ * dithering.
+ */
+const GRAIN = 4 * 8
+
 export interface EdgeStrengthOptions {
   /**
    * On-screen distance between two horizontal neighbours, a vertical step
@@ -10,8 +17,8 @@ export interface EdgeStrengthOptions {
 }
 
 /**
- * How much each pixel sits on a contour, from 0 (flat) to 1: a 3 × 3 Sobel
- * per channel, the strongest channel kept, so a hue contour of equal
+ * How much each pixel sits on a contour, from 0 (flat or grain) to 1: a 3 × 3
+ * Sobel per channel, the strongest channel kept, so a hue contour of equal
  * lightness still counts. Borders repeat their edge pixel.
  *
  * @param source - Packed RGB, 3 values per pixel.
@@ -48,7 +55,10 @@ export function edgeStrengths(
           value(x + 1, y - 1, channel)
         strongest = Math.max(strongest, Math.hypot(gx / horizontalSpacing, gy))
       }
-      strengths[y * width + x] = Math.min(1, strongest / FULL_CONTOUR)
+      strengths[y * width + x] = Math.min(
+        1,
+        Math.max(0, (strongest - GRAIN) / (FULL_CONTOUR - GRAIN))
+      )
     }
   }
   return strengths

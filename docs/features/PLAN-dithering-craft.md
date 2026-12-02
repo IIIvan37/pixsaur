@@ -237,6 +237,11 @@ Relevé du 2026-12-01 sur `main` (`5afa10a`).
     débruitée, le canal le plus fort, ramenée entre 0 et 1 et multipliée par
     le curseur. En mode 0 avec « Pixels larges », un voisin horizontal compte
     deux fois plus loin ;
+  - zone morte, ajoutée le 2026-12-02 au vu du banc : une marche de moins de
+    8 entre deux aplats vaut 0, puis la force monte en ligne droite jusqu'à 1
+    pour une marche de 64. Le grain que le débruitage laisse (force 0,08 à
+    0,11 sur les dégradés et la peau) amputait sinon le tramage des dégradés
+    de 3 % en moyenne à 100 % ;
   - diffusion d'erreur : l'erreur passe avec le facteur
     `1 − max(force de l'émetteur, force du receveur)`. Un pixel de contour
     n'envoie ni ne reçoit d'erreur, sinon il serait encore tramé ;

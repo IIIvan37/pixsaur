@@ -50,15 +50,21 @@ describe('edgeStrengths', () => {
     expect(at(strengths, 1)).toBe(0)
   })
 
-  it('grows with the step: half strength for a step of 32', () => {
-    const strengths = edgeStrengths(verticalStep(grey(90), grey(122)), WIDTH)
+  it('is zero on a step of 7, the grain a denoised image keeps', () => {
+    const strengths = edgeStrengths(verticalStep(grey(90), grey(97)), WIDTH)
+
+    expect(at(strengths, 2)).toBe(0)
+  })
+
+  it('grows from the grain to a step of 64: half strength at 36', () => {
+    const strengths = edgeStrengths(verticalStep(grey(90), grey(126)), WIDTH)
 
     expect(at(strengths, 2)).toBe(0.5)
   })
 
   it('takes the strongest channel', () => {
     const strengths = edgeStrengths(
-      verticalStep([90, 40, 40], [122, 40, 40]),
+      verticalStep([90, 40, 40], [126, 40, 40]),
       WIDTH
     )
 
@@ -66,7 +72,7 @@ describe('edgeStrengths', () => {
   })
 
   it('counts a horizontal neighbour farther away when pixels are wide', () => {
-    const strengths = edgeStrengths(verticalStep(grey(90), grey(122)), WIDTH, {
+    const strengths = edgeStrengths(verticalStep(grey(90), grey(134)), WIDTH, {
       horizontalSpacing: 2
     })
 
