@@ -976,6 +976,9 @@ function processFloydSteinbergPixel(
   distributeFloydSteinbergError(x, y, pixelCS, paletteCS[bestIndex], context)
 }
 
+/** Column step of each Floyd-Steinberg neighbour, in `offsets` order. */
+const FS_DX = [1, -1, 0, 1]
+
 /**
  * Helper function to distribute Floyd-Steinberg dithering error
  * Reduces cognitive complexity by extracting error diffusion logic
@@ -999,8 +1002,8 @@ function distributeFloydSteinbergError(
 
   // Distribute error to neighboring pixels
   for (let k = 0; k < 4; k++) {
-    const tx = x + (k === 0 || k === 3 ? 1 : -1)
-    const ty = y + (k > 1 ? 1 : 0)
+    const tx = x + FS_DX[k]
+    const ty = y + (k > 0 ? 1 : 0)
     if (tx >= 0 && tx < width && ty >= 0 && ty < height) {
       const t3 = idx3 + offsets[k]
       const weight = weights[k] * errorPassing(context.edges, at, t3 / 3)
