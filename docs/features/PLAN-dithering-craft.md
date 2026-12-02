@@ -87,14 +87,23 @@
     sur `diagonal · classic mode 0` (`ditheredOnEdges=0` partout) ; colonnes
     `d2-0`, `d2-50`, `d2-100` rendues ;
   - curseur « Atténuation sur les contours », masqué sans tramage ;
-  - reste : défaut d'un nouveau projet dans `ditheringAtom` et ses tests,
-    gate, revue, PR.
-- **Défaut ancien vu en D2** : dans Floyd-Steinberg, le voisin du dessous est
-  testé en `x − 1`, la colonne 0 n'envoie jamais d'erreur vers le bas.
-- **Prochaine action** : demander à l'utilisateur deux choix. (1) Défaut de
-  `edgeAttenuation` pour un nouveau projet, au vu du banc : 0, 50 % ou 100 %.
-  (2) Le défaut Floyd-Steinberg : PR à part (change toutes ses empreintes) ou
-  annexe du plan.
+  - défaut d'un nouveau projet : 50 % (choisi le 2026-12-02 au banc) ;
+    une session ancienne garde 0 ;
+  - zone morte sous une marche de 8 (voir D-Q18) ;
+  - banc corrigé : avec « garder la teinte », la couleur de référence d'un
+    pixel est la plus proche de sa paire de teinte, comme dans le tramage ;
+    sinon les pixels que la règle déplace comptaient comme tramés ;
+  - banc à 50 % / 100 % (264 rendus, keep-hue) : tramage sur les contours
+    −43 % / −92 %, pixels tramés −3 % / −6 %, isolés −4 % / −6 % ;
+    dégradés et peau inchangés ; classique mode 0 −65 % / −90 % ;
+  - commits : `1292a12` (D2), `9b7874a` (banc), `688b035` (zone morte),
+    `8b37619` (défaut 50 %) ;
+  - reste : gate, revue, PR.
+- **Floyd-Steinberg, défaut ancien** : le voisin du dessous est testé en
+  `x − 1`, la colonne 0 n'envoie jamais d'erreur vers le bas. Correction
+  dans une PR à part après D2 (toutes ses empreintes changent).
+- **Prochaine action** : `quality-gate`, `code-review` puis `simplify`, PR
+  de D2.
 
 ## Constat de départ
 
