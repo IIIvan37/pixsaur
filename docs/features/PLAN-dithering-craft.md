@@ -1,6 +1,6 @@
 # PLAN — Un tramage de graphiste
 
-**Date** : 2026-12-01 · **Statut** : cadrage clos, D0, D1, D1b, D4, D2 et D3 livrées, bouton ↺ livré par la PR #363, cache des cartes en cours · **Branches** : une par tranche, `feat/dithering-d<n>`
+**Date** : 2026-12-01 · **Statut** : cadrage clos, D0, D1, D1b, D4, D2 et D3 livrées, bouton ↺ livré par la PR #363, cache des cartes en PR · **Branches** : une par tranche, `feat/dithering-d<n>`
 
 > Le tramage actuel applique la même règle partout : même matrice, même
 > diffusion, que le pixel soit dans un aplat ou sur un contour, en mode 0 ou en
@@ -198,16 +198,20 @@
   - `contrastGaps` (sans seuil) séparé de `strengthsFromGaps` ;
     `contrastStrengths` supprimé ;
   - `map/dither-maps.ts` : `DitherMaps`, `uncachedDitherMaps`,
-    `cachedDitherMaps()`. La clé est une copie de tout ce que la passe lit
+    `cachedDitherMaps()`. La clé contient tout ce que la passe lit
     (pixels, couleurs par ligne, masques `allowedAt`, `distFn` par
-    identité). L'instance vit dans la closure de `createQuantizer`, sans
-    état global. Le chemin raster reste sans cache ;
+    identité). Le cache écrit la clé dans un de ses deux buffers et la
+    compare en place : aucune allocation une fois chaud. L'instance vit
+    dans la closure de `createQuantizer`, sans état global. Le chemin
+    raster reste sans cache ;
   - 160 × 200, tous réglages : 16,0 → 11,6 ms par aperçu ;
-  - `code-review` fait ; constats de `simplify` à appliquer (rapport du
-    2026-12-06 `dither-map-cache`) ;
+  - `code-review` et `simplify` faits. Non retenus : une seule copie de la
+    source pour les deux cartes, la découpe `prepareDither` /
+    `ditherPrepared` (seulement si un profil montre une clé > 1 ms) ;
   - suite possible : `hueKeepingPalettes` (≈ 3,5 ms) dans le même cache.
-- **Prochaine action** : appliquer les constats de `simplify` (rapport du
-  2026-12-06 `dither-map-cache`), gate, puis push et PR vers `main`.
+- **Prochaine action** : merge de la PR `perf/dithering-map-cache`.
+- **Suite possible, PR à part** : un `cachedDitherMaps()` propre au chemin
+  raster (`mapAndDitherWithDynamicPalette`), à proposer à Ivan.
 - **Suite possible, PR à part** : `TuningSlider` garde son propre ↺ (sans
   `disabled` ni `aria-label`, titre anglais hors Lingui). Il pourrait
   reprendre celui de `PixsaurSlider` si ce dernier affiche le ↺ sans ligne
