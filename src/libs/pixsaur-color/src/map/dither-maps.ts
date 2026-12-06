@@ -96,7 +96,11 @@ function gapsKey(
     put(paletteCS.length)
     for (const colour of paletteCS) for (const c of colour) put(c)
     put(allowedAt ? 1 : 0)
-    if (allowedAt) for (let x = 0; x < width; x++) put(allowedAt(x))
+    if (allowedAt) {
+      // Counting needs no mask: skip one call per pixel.
+      if (key) for (let x = 0; x < width; x++) key[i + x] = allowedAt(x)
+      i += width
+    }
   }
   return i
 }
