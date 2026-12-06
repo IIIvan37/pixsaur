@@ -1,6 +1,6 @@
 # PLAN — Un tramage de graphiste
 
-**Date** : 2026-12-01 · **Statut** : cadrage clos, D0, D1, D1b, D4, D2 et D3 livrées, bouton ↺ livré par la PR #363, cache des cartes livré par la PR #364, cache raster en PR · **Branches** : une par tranche, `feat/dithering-d<n>`
+**Date** : 2026-12-01 · **Statut** : cadrage clos, D0, D1, D1b, D4, D2 et D3 livrées, bouton ↺ livré par la PR #363, cache des cartes livré par la PR #364, cache raster livré par la PR #365, mémoire des clés en cours · **Branches** : une par tranche, `feat/dithering-d<n>`
 
 > Le tramage actuel applique la même règle partout : même matrice, même
 > diffusion, que le pixel soit dans un aplat ou sur un contour, en mode 0 ou en
@@ -208,17 +208,18 @@
     source pour les deux cartes, la découpe `prepareDither` /
     `ditherPrepared` (seulement si un profil montre une clé > 1 ms) ;
   - suite possible : `hueKeepingPalettes` (≈ 3,5 ms) dans le même cache.
-- **Cache raster**, branche `perf/raster-dither-map-cache` : le chemin
-  raster reçoit son propre `cachedDitherMaps()`, un par store Jotai
-  (`rasterDitherMapsAtom`, atom dérivé sans dépendance). `ditherRaster`,
-  `applyDitheringWithRaster` et `mapAndDitherWithDynamicPalette` le
-  transmettent. 160 × 200, FS, 16 couleurs, 50 changements raster, contours
-  et seuil : 17,5 → 10,5 ms par aperçu (médiane sur 20).
-- **Prochaine action** : merge de la PR `perf/raster-dither-map-cache`.
-- **Suite possible, PR à part** : mémoire des clés de `dither-maps.ts`
-  (≈ 4 Mo par cache en 160 × 200, deux caches par store). Pistes : source
-  de la clé en `Float32Array`, un seul drapeau « sans masque » par ligne au
-  lieu d'un `NO_MASK` par pixel.
+- **Cache raster**, PR #365 : le chemin raster reçoit son propre
+  `cachedDitherMaps()`, un par store Jotai (`rasterDitherMapsAtom`, atom
+  dérivé sans dépendance). `ditherRaster` et `applyDitheringWithRaster`
+  exigent `ditherMaps`. 160 × 200, FS, 16 couleurs, 50 changements raster,
+  contours et seuil : 17,5 → 10,5 ms par aperçu (médiane sur 20).
+- **Mémoire des clés**, branche `perf/dither-map-key-memory` (empilée sur
+  #365) : clé en deux parts, pixels en `Float32Array` (copie exacte) et
+  reste en `Float64Array`. Un drapeau par ligne remplace le `NO_MASK` par
+  pixel. 160 × 200 : ≈ 3,7 → 1,7 Mo par cache (2,2 Mo avec masques).
+  `code-review` lancé, `simplify` non lancé, PR non ouverte.
+- **Prochaine action** : merge de #365 (CI verte requise), puis rebase de
+  `perf/dither-map-key-memory` sur `main`, `simplify`, gate, PR.
 - **Suite possible, PR à part** : `TuningSlider` garde son propre ↺ (sans
   `disabled` ni `aria-label`, titre anglais hors Lingui). Il pourrait
   reprendre celui de `PixsaurSlider` si ce dernier affiche le ↺ sans ligne
