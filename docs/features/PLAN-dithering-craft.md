@@ -1,6 +1,6 @@
 # PLAN — Un tramage de graphiste
 
-**Date** : 2026-12-01 · **Statut** : cadrage clos, D0, D1, D1b, D4, D2 et D3 livrées, bouton ↺ en cours · **Branches** : une par tranche, `feat/dithering-d<n>`
+**Date** : 2026-12-01 · **Statut** : cadrage clos, D0, D1, D1b, D4, D2 et D3 livrées, bouton ↺ livré par la PR #363 · **Branches** : une par tranche, `feat/dithering-d<n>`
 
 > Le tramage actuel applique la même règle partout : même matrice, même
 > diffusion, que le pixel soit dans un aplat ou sur un contour, en mode 0 ou en
@@ -173,8 +173,8 @@
     `map/attenuation.ts` ;
   - `oklabDistance` convertit les deux couleurs à chaque appel : à revoir
     avant de proposer la métrique à l'utilisateur.
-- **Bouton ↺ en cours** (demande de l'utilisateur, 2026-12-02), branche
-  `feat/slider-reset`, partie de `main` après la PR #362 :
+- **Bouton ↺ livré par la PR #363** (demande de l'utilisateur, 2026-12-02),
+  partie de `main` après la PR #362 :
   - `PixsaurSlider` prend une prop optionnelle `defaultValue`. Le ↺ est
     dans la ligne du libellé, visible seulement hors défaut, désactivé avec
     le curseur. Libellé repris du catalogue : « Réinitialiser à la valeur
@@ -190,8 +190,13 @@
   - vérifié à l'œil par l'utilisateur. Le ↺ reprend le style de
     `TuningSlider`, maintenant partagé dans `slider.module.css` ;
   - `code-review` et `simplify` faits, gate verte (3 265 tests, knip 69,
-    jscpd 29 = base) ; PR #363 ouverte vers `main` (2026-12-06).
-- **Prochaine action** : suivre la PR #363 jusqu'au merge.
+    jscpd 29 = base) ;
+  - intensité = défaut du mode et ↺ sur R/V/B : choix de l'utilisateur à
+    la revue (2026-12-06).
+- **Prochaine action** : demander à l'utilisateur la suite : le ↺ de
+  `TuningSlider` (ci-dessous), une suite relevée à la revue de D3 (cache de
+  la carte de contraste…), ou la piste du gate AmSpiriT (overscan ou plan
+  d'un gate local, rapport du 2026-12-06 `validation-amspirit-headless`).
 - **Suite possible, PR à part** : `TuningSlider` garde son propre ↺ (sans
   `disabled` ni `aria-label`, titre anglais hors Lingui). Il pourrait
   reprendre celui de `PixsaurSlider` si ce dernier affiche le ↺ sans ligne
