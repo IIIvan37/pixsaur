@@ -13,7 +13,6 @@ import { isDevelopment, logger, registerLogSink } from '@/core'
 import styles from '@/styles/app.module.css'
 import { invoke, isTauri, tauriLogSink } from '@/tauri'
 import ImageConverter from './components/image-converter/image-converter'
-import { forgetTilesetDatabase } from './forget-tileset-database'
 import { I18nProviderWrapper } from './i18n-provider'
 import { useAutoRegenerateRasters } from './store/raster/use-auto-regenerate-rasters'
 import { useSessionPersistence } from './store/session/use-session-persistence'
@@ -40,8 +39,6 @@ export default function App() {
 
   // Auto-restore the previous session and auto-save changes
   useSessionPersistence()
-
-  useEffect(forgetTilesetDatabase, [])
 
   // Warn before leaving the page while unsaved manual edits exist
   useUnsavedChangesWarning()

@@ -11,7 +11,7 @@ export function forgetTilesetDatabase(): void {
     globalThis.indexedDB?.deleteDatabase(TILESET_DATABASE)
   } catch {
     // An opaque origin or a private mode can refuse IndexedDB with a
-    // synchronous throw. Nothing above App catches it, and the cleanup is
-    // not worth the app.
+    // synchronous throw. It runs before the first render, so a throw would
+    // stop the app from starting.
   }
 }
