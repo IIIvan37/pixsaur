@@ -15,7 +15,7 @@ export interface DitherRasterInput {
   dithering: DitheringConfig
   modeConfig: { nColors: number; scaleX: number; scaleY: number }
   denoise: boolean
-  ditherMaps?: DitherMaps
+  ditherMaps: DitherMaps
 }
 
 /** Returns the raster index buffer, one ink index per pixel. */

@@ -215,6 +215,10 @@
   transmettent. 160 × 200, FS, 16 couleurs, 50 changements raster, contours
   et seuil : 17,5 → 10,5 ms par aperçu (médiane sur 20).
 - **Prochaine action** : merge de la PR `perf/raster-dither-map-cache`.
+- **Suite possible, PR à part** : mémoire des clés de `dither-maps.ts`
+  (≈ 4 Mo par cache en 160 × 200, deux caches par store). Pistes : source
+  de la clé en `Float32Array`, un seul drapeau « sans masque » par ligne au
+  lieu d'un `NO_MASK` par pixel.
 - **Suite possible, PR à part** : `TuningSlider` garde son propre ↺ (sans
   `disabled` ni `aria-label`, titre anglais hors Lingui). Il pourrait
   reprendre celui de `PixsaurSlider` si ce dernier affiche le ↺ sans ligne

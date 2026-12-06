@@ -126,7 +126,7 @@ export function applyDitheringWithRaster(
   rasterChanges: Array<Omit<RasterChange, 'id'>>,
   ditheringConfig: DitheringConfig,
   nColors: number,
-  ditherMaps?: DitherMaps
+  ditherMaps: DitherMaps
 ): Uint8Array {
   const { width, height, data } = sourceImage
   const indexBuffer = new Uint8Array(width * height)
