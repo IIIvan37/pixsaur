@@ -9,7 +9,7 @@ import type { LinePalettes } from './line-palette'
  * does) does not get a stale result. `refs` holds the inputs compared by
  * identity, such as a distance function.
  */
-function lastCall<V>() {
+function memoizeLast<V>() {
   let lastKey: Float64Array | undefined
   let lastRefs: readonly unknown[] = []
   let lastValue: V
@@ -100,13 +100,12 @@ export const uncachedDitherMaps: DitherMaps = {
 }
 
 /**
- * Keeps the last result of each map, so a slider move that only changes the
- * intensity, the contour slider or the threshold skips both passes. Give one
- * instance to one rendering path: two images in turn would empty it.
+ * Keeps the last result of each map. Give one instance to one rendering
+ * path: two images in turn would empty it.
  */
 export function cachedDitherMaps(): DitherMaps {
-  const edges = lastCall<Float32Array>()
-  const gaps = lastCall<Float32Array>()
+  const edges = memoizeLast<Float32Array>()
+  const gaps = memoizeLast<Float32Array>()
   return {
     edges(
       source: Float32Array,

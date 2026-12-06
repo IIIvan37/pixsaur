@@ -1250,7 +1250,7 @@ function runDither(
   palettes: LinePalettes,
   config: DitheringConfig,
   distFn: DistanceFn,
-  maps: DitherMaps = uncachedDitherMaps
+  maps: DitherMaps
 ): Uint8ClampedArray {
   const ditherFn = DITHER_MODES[mode]
   if (!ditherFn) {
@@ -1355,7 +1355,8 @@ export function mapAndDitherWithDynamicPalette(
     height,
     perLinePalettes(getPaletteForLine),
     config,
-    distFn
+    distFn,
+    uncachedDitherMaps
   )
 }
 

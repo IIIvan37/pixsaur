@@ -11,24 +11,9 @@ export const CONTRAST_RAMP = 0.2
 
 /**
  * How strongly each pixel must not be dithered because the two colours it
- * would mix are too far apart (D-Q19), from 0 to 1: its `contrastGaps` entry
- * read against the threshold. Read `bufCS` before any ditherer writes into it.
+ * would mix are too far apart (D-Q19), from 0 to 1. A new array: `gaps` may
+ * come from a cache.
  */
-export function contrastStrengths(
-  bufCS: Float32Array,
-  width: number,
-  height: number,
-  palettes: LinePalettes,
-  distFn: DistanceFn,
-  { threshold }: { threshold: number }
-): Float32Array {
-  return strengthsFromGaps(
-    contrastGaps(bufCS, width, height, palettes, distFn),
-    threshold
-  )
-}
-
-/** Contrast strengths of precomputed gaps; a new array, `gaps` is not touched. */
 export function strengthsFromGaps(
   gaps: Float32Array,
   threshold: number

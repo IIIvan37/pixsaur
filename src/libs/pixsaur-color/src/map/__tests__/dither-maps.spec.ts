@@ -15,6 +15,12 @@ function step(top: number, bottom: number): Float32Array {
   ])
 }
 
+/** Two rows of two pixels: grey `left` beside grey `right` on each row. */
+function sideBySide(left: number, right: number): Float32Array {
+  const row = [left, left, left, right, right, right]
+  return Float32Array.from([...row, ...row])
+}
+
 const redmean = getDistanceFn('RGB', 'redmean')
 
 function linePalette(
@@ -55,11 +61,13 @@ describe('cachedDitherMaps', () => {
 
     it('computes again for another horizontal spacing', () => {
       const maps = cachedDitherMaps()
-      maps.edges(step(0, 255), WIDTH, { horizontalSpacing: 1 })
+      maps.edges(sideBySide(0, 255), WIDTH, { horizontalSpacing: 1 })
 
       expect(
-        maps.edges(step(0, 255), WIDTH, { horizontalSpacing: 2 })
-      ).not.toBe(maps.edges(step(0, 255), WIDTH, { horizontalSpacing: 1 }))
+        maps.edges(sideBySide(0, 255), WIDTH, { horizontalSpacing: 2 })
+      ).toEqual(
+        edgeStrengths(sideBySide(0, 255), WIDTH, { horizontalSpacing: 2 })
+      )
     })
 
     it('computes again when the caller wrote into the last buffer', () => {

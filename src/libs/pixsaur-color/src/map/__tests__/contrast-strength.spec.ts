@@ -1,6 +1,10 @@
 import { getDistanceFn, oklabDistance } from '../../metric/distance'
 import type { Vector } from '../../type'
-import { CONTRAST_RAMP, contrastStrengths } from '../contrast-strength'
+import {
+  CONTRAST_RAMP,
+  contrastGaps,
+  strengthsFromGaps
+} from '../contrast-strength'
 import type { LinePalette, LinePalettes } from '../line-palette'
 
 const distFn = getDistanceFn('RGB', 'redmean')
@@ -21,12 +25,25 @@ function greyPixel(level = 128): Float32Array {
   return Float32Array.from([level, level, level])
 }
 
+function contrastStrengths(
+  bufCS: Float32Array,
+  width: number,
+  height: number,
+  palettes: LinePalettes,
+  { threshold }: { threshold: number }
+): Float32Array {
+  return strengthsFromGaps(
+    contrastGaps(bufCS, width, height, palettes, distFn),
+    threshold
+  )
+}
+
 function strengthOf(
   palettes: LinePalettes,
   threshold: number,
   bufCS = greyPixel()
 ): number {
-  return contrastStrengths(bufCS, 1, bufCS.length / 3, palettes, distFn, {
+  return contrastStrengths(bufCS, 1, bufCS.length / 3, palettes, {
     threshold
   })[0]
 }
@@ -36,7 +53,7 @@ const white: Vector = [255, 255, 255]
 const darkGrey: Vector = [96, 96, 96]
 const lightGrey: Vector = [160, 160, 160]
 
-describe('contrastStrengths', () => {
+describe('contrast strengths', () => {
   it('is 0 when the two closest colours are under the threshold', () => {
     const palette = linePalette([darkGrey, lightGrey])
 
@@ -90,7 +107,6 @@ describe('contrastStrengths', () => {
       1,
       2,
       (y) => (y === 0 ? close : far),
-      distFn,
       { threshold: 0.5 }
     )
 
