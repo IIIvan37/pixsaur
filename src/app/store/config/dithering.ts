@@ -25,13 +25,13 @@ export const colorSpaceAtom = atom<ColorSpace>('RGB')
  * keeps the hue (D4), halves the dithering on edges (D2) and spares pixels
  * whose two closest colours are far apart (D3).
  */
-export const NEW_PROJECT_DITHERING: DitheringConfig = {
+export const NEW_PROJECT_DITHERING = {
   ...DEFAULT_DITHERING_CONFIG,
   widePixels: true,
   keepHue: true,
   edgeAttenuation: 0.5,
   contrastThreshold: 0.3
-}
+} satisfies DitheringConfig
 
 export const ditheringAtom = atom<DitheringConfig>(NEW_PROJECT_DITHERING)
 

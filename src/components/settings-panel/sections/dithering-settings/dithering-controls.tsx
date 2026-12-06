@@ -147,7 +147,7 @@ export function DitheringControls({
           <PixsaurSlider
             label={<Trans>Intensité</Trans>}
             min={0}
-            max={Math.round(getMaxDitheringIntensity(cfg.mode) * 100)}
+            max={toSliderValue(getMaxDitheringIntensity(cfg.mode))}
             value={toSliderValue(cfg.intensity)}
             defaultValue={
               cfg.mode === 'none'
@@ -248,10 +248,8 @@ export function DitheringControls({
   )
 }
 
-function toSliderValue(value: number): number
-function toSliderValue(value: number | undefined): number | undefined
-function toSliderValue(value: number | undefined): number | undefined {
-  return value === undefined ? undefined : Math.round(value * 100)
+function toSliderValue(value: number): number {
+  return Math.round(value * 100)
 }
 
 type SettingSwitchProps = Readonly<{
