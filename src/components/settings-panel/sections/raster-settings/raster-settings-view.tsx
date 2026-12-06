@@ -162,7 +162,6 @@ export function RasterSettingsView({
               description={_(
                 msg`Nombre maximum de changements d'encre par ligne (1 = raster classique)`
               )}
-              resetTitle={_(msg`Réinitialiser à la valeur par défaut`)}
             />
 
             <TuningSlider
@@ -177,7 +176,6 @@ export function RasterSettingsView({
               description={_(
                 msg`Pré-traitement dithering 1D appliqué à l'image avant extraction des palettes`
               )}
-              resetTitle={_(msg`Réinitialiser à la valeur par défaut`)}
             />
 
             {hasImage &&
@@ -228,7 +226,6 @@ export function RasterSettingsView({
               description={_(
                 msg`Propagation verticale des erreurs de quantification (lower = moins de banding)`
               )}
-              resetTitle={_(msg`Réinitialiser à la valeur par défaut`)}
             />
 
             <TuningSlider
@@ -242,7 +239,6 @@ export function RasterSettingsView({
               description={_(
                 msg`Propagation horizontale des erreurs de quantification entre pixels`
               )}
-              resetTitle={_(msg`Réinitialiser à la valeur par défaut`)}
             />
           </div>
 
@@ -275,7 +271,6 @@ export function RasterSettingsView({
                   description={_(
                     msg`Plus bas = plus de variété, plus haut = plus de cohérence entre lignes`
                   )}
-                  resetTitle={_(msg`Réinitialiser à la valeur par défaut`)}
                 />
 
                 <TuningSlider
@@ -289,7 +284,6 @@ export function RasterSettingsView({
                   description={_(
                     msg`Plus haut = préférence pour les couleurs similaires aux lignes précédentes`
                   )}
-                  resetTitle={_(msg`Réinitialiser à la valeur par défaut`)}
                 />
 
                 <TuningSlider
@@ -303,7 +297,6 @@ export function RasterSettingsView({
                   description={_(
                     msg`0 = diversité pure, 0.5 = équilibré, 1 = préférer les couleurs fréquentes`
                   )}
-                  resetTitle={_(msg`Réinitialiser à la valeur par défaut`)}
                 />
               </div>
             </>

@@ -1,9 +1,8 @@
-import { msg } from '@lingui/core/macro'
-import { useLingui } from '@lingui/react'
 import * as Slider from '@radix-ui/react-slider'
 import clsx from 'clsx'
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import styles from './slider.module.css'
+import { SliderResetButton } from './slider-reset-button'
 
 type PixsaurSliderProps = {
   readonly min: number
@@ -33,8 +32,6 @@ export default function PixsaurSlider({
   disabled = false,
   showTooltip = true
 }: Readonly<PixsaurSliderProps>) {
-  const { _ } = useLingui()
-  const resetLabel = _(msg`Réinitialiser à la valeur par défaut`)
   const labelId = useId()
   const labelled = !hideLabel && label
   const [tooltipVisible, setTooltipVisible] = useState(false)
@@ -91,17 +88,13 @@ export default function PixsaurSlider({
           <span id={labelId} className={styles.label}>
             {label}
           </span>
-          {defaultValue !== undefined && value !== defaultValue && (
-            <button
-              type='button'
-              className={styles.resetButton}
-              onClick={() => onChange(defaultValue)}
+          {defaultValue !== undefined && (
+            <SliderResetButton
+              value={value}
+              defaultValue={defaultValue}
+              onReset={onChange}
               disabled={disabled}
-              aria-label={resetLabel}
-              title={resetLabel}
-            >
-              ↺
-            </button>
+            />
           )}
           {description && (
             <button
