@@ -4,26 +4,34 @@ import { type EdgeStrengthOptions, edgeStrengths } from './edge-strength'
 import type { LinePalettes } from './line-palette'
 
 /**
- * Remembers the last result and the key it was computed from. The key is a
- * copy, so a caller that writes into its buffer after the call (a ditherer
- * does) does not get a stale result. `refs` holds the inputs compared by
- * identity, such as a distance function.
+ * Remembers the last result and the key it was computed from. `fill` writes
+ * the key into a buffer this memo owns, so a caller that writes into its own
+ * buffer after the call (a ditherer does) does not get a stale result. Two
+ * key buffers take turns: a hit or a miss allocates nothing once warm. `ref`
+ * is an input compared by identity, such as a distance function.
  */
 function memoizeLast<V>() {
   let lastKey: Float64Array | undefined
-  let lastRefs: readonly unknown[] = []
+  let spareKey: Float64Array | undefined
+  let lastRef: unknown
   let lastValue: V
-  return (key: Float64Array, refs: readonly unknown[], compute: () => V): V => {
-    if (
-      lastKey &&
-      sameValues(lastKey, key) &&
-      refs.every((ref, i) => ref === lastRefs[i])
-    ) {
+  return (
+    length: number,
+    fill: (key: Float64Array) => void,
+    ref: unknown,
+    compute: () => V
+  ): V => {
+    const key =
+      spareKey?.length === length ? spareKey : new Float64Array(length)
+    fill(key)
+    if (lastKey && ref === lastRef && sameValues(lastKey, key)) {
+      spareKey = key
       return lastValue
     }
     lastValue = compute()
+    spareKey = lastKey
     lastKey = key
-    lastRefs = refs
+    lastRef = ref
     return lastValue
   }
 }
@@ -34,42 +42,48 @@ function sameValues(a: Float64Array, b: Float64Array): boolean {
   return true
 }
 
-function edgesKey(
-  source: Float32Array,
-  width: number,
-  horizontalSpacing: number
-): Float64Array {
-  const key = new Float64Array(source.length + 2)
-  key.set(source)
-  key[source.length] = width
-  key[source.length + 1] = horizontalSpacing
-  return key
-}
-
-/** Out of a 32-bit mask's range; not NaN, which never equals itself. */
+/**
+ * Out of a 32-bit mask's range, so it never equals a real mask. Not NaN,
+ * which never equals itself, and not -1, which is `ALL_COLORS`.
+ */
 const NO_MASK = 2 ** 32
 
 /**
- * Everything `contrastGaps` reads: the pixels, then per line its colours and
- * the mask `allowedAt` gives each pixel.
+ * Length of everything `contrastGaps` reads past the pixels: the size, then
+ * per line its colour count, its colours and the mask of each pixel.
  */
-function gapsKey(
-  source: Float32Array,
+function gapsExtraLength(
   width: number,
   height: number,
   palettes: LinePalettes
-): Float64Array {
-  const values: number[] = [width, height]
+): number {
+  let length = 2
+  for (let y = 0; y < height; y++) {
+    length += 1 + width
+    for (const colour of palettes(y).paletteCS) length += colour.length
+  }
+  return length
+}
+
+function fillGapsExtra(
+  key: Float64Array,
+  offset: number,
+  width: number,
+  height: number,
+  palettes: LinePalettes
+): void {
+  let i = offset
+  key[i++] = width
+  key[i++] = height
   for (let y = 0; y < height; y++) {
     const { paletteCS, allowedAt } = palettes(y)
-    values.push(paletteCS.length)
-    for (const colour of paletteCS) values.push(...colour)
-    for (let x = 0; x < width; x++) values.push(allowedAt?.(x) ?? NO_MASK)
+    key[i++] = paletteCS.length
+    for (const colour of paletteCS) {
+      key.set(colour, i)
+      i += colour.length
+    }
+    for (let x = 0; x < width; x++) key[i++] = allowedAt?.(x) ?? NO_MASK
   }
-  const key = new Float64Array(source.length + values.length)
-  key.set(source)
-  key.set(values, source.length)
-  return key
 }
 
 /**
@@ -113,8 +127,13 @@ export function cachedDitherMaps(): DitherMaps {
       options: EdgeStrengthOptions = {}
     ): Float32Array {
       return edges(
-        edgesKey(source, width, options.horizontalSpacing ?? 1),
-        [],
+        source.length + 2,
+        (key) => {
+          key.set(source)
+          key[source.length] = width
+          key[source.length + 1] = options.horizontalSpacing ?? 1
+        },
+        undefined,
         () => edgeStrengths(source, width, options)
       )
     },
@@ -125,8 +144,14 @@ export function cachedDitherMaps(): DitherMaps {
       palettes: LinePalettes,
       distFn: DistanceFn
     ): Float32Array {
-      return gaps(gapsKey(source, width, height, palettes), [distFn], () =>
-        contrastGaps(source, width, height, palettes, distFn)
+      return gaps(
+        source.length + gapsExtraLength(width, height, palettes),
+        (key) => {
+          key.set(source)
+          fillGapsExtra(key, source.length, width, height, palettes)
+        },
+        distFn,
+        () => contrastGaps(source, width, height, palettes, distFn)
       )
     }
   }
