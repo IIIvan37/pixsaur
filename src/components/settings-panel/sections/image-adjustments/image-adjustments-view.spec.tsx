@@ -27,6 +27,8 @@ const mockValues = {
   chromaKeyTolerance: 30
 }
 
+const RESET = /réinitialiser à la valeur par défaut/i
+
 describe('ImageAdjustmentsView', () => {
   it('renders all adjustment sections', () => {
     const mockOnValueChange = vi.fn()
@@ -204,5 +206,50 @@ describe('ImageAdjustmentsView', () => {
     await userEvent.click(resetButton)
 
     expect(mockOnReset).toHaveBeenCalledTimes(1)
+  })
+
+  it('sets a changed adjustment back to its neutral value', async () => {
+    const mockOnValueChange = vi.fn()
+
+    renderWithProviders(
+      <ImageAdjustmentsView
+        disabled={false}
+        values={{ ...mockValues, gamma: 1.5 }}
+        onValueChange={mockOnValueChange}
+        onReset={vi.fn()}
+        activePresetId={null}
+        onApplyPreset={vi.fn()}
+      />
+    )
+
+    const exposureSection = screen.getByText('Exposition & Tonalité')
+    await userEvent.click(exposureSection.closest('button')!)
+    await userEvent.click(screen.getByRole('button', { name: RESET }))
+
+    expect(mockOnValueChange).toHaveBeenCalledWith('gamma', 1)
+  })
+
+  it('shows no reset button at the neutral values', async () => {
+    renderWithProviders(
+      <ImageAdjustmentsView
+        disabled={false}
+        values={mockValues}
+        onValueChange={vi.fn()}
+        onReset={vi.fn()}
+        activePresetId='neutral'
+        onApplyPreset={vi.fn()}
+      />
+    )
+
+    for (const title of [
+      'Canaux RGB',
+      'Couleur & Température',
+      'Exposition & Tonalité',
+      'Effets'
+    ]) {
+      await userEvent.click(screen.getByText(title).closest('button')!)
+    }
+
+    expect(screen.queryByRole('button', { name: RESET })).toBeNull()
   })
 })

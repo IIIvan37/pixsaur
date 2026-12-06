@@ -1723,6 +1723,8 @@ msgstr "Reset to 50"
 #: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:278
 #: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:292
 #: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:306
+#: src/components/ui/slider/slider.tsx:99
+#: src/components/ui/slider/slider.tsx:100
 msgid "Réinitialiser à la valeur par défaut"
 msgstr "Reset to default value"
 

@@ -247,4 +247,72 @@ describe('PixsaurSlider', () => {
     const sliderThumb = document.querySelector(`.${styles.sliderThumb}`)
     expect(sliderThumb).toBeInTheDocument()
   })
+
+  describe('reset to default', () => {
+    const resetName = /réinitialiser à la valeur par défaut/i
+
+    it('shows no reset button without a default value', () => {
+      render(
+        <PixsaurSlider
+          min={0}
+          max={100}
+          value={20}
+          onChange={vi.fn()}
+          label='Volume'
+        />
+      )
+
+      expect(screen.queryByRole('button', { name: resetName })).toBeNull()
+    })
+
+    it('shows no reset button when the value is the default', () => {
+      render(
+        <PixsaurSlider
+          min={0}
+          max={100}
+          value={50}
+          defaultValue={50}
+          onChange={vi.fn()}
+          label='Volume'
+        />
+      )
+
+      expect(screen.queryByRole('button', { name: resetName })).toBeNull()
+    })
+
+    it('sets the default value back when the user clicks reset', async () => {
+      const user = userEvent.setup()
+      const handleChange = vi.fn()
+      render(
+        <PixsaurSlider
+          min={0}
+          max={100}
+          value={20}
+          defaultValue={50}
+          onChange={handleChange}
+          label='Volume'
+        />
+      )
+
+      await user.click(screen.getByRole('button', { name: resetName }))
+
+      expect(handleChange).toHaveBeenCalledWith(50)
+    })
+
+    it('disables the reset button with the slider', () => {
+      render(
+        <PixsaurSlider
+          min={0}
+          max={100}
+          value={20}
+          defaultValue={50}
+          onChange={vi.fn()}
+          label='Volume'
+          disabled
+        />
+      )
+
+      expect(screen.getByRole('button', { name: resetName })).toBeDisabled()
+    })
+  })
 })
