@@ -213,13 +213,19 @@
   dérivé sans dépendance). `ditherRaster` et `applyDitheringWithRaster`
   exigent `ditherMaps`. 160 × 200, FS, 16 couleurs, 50 changements raster,
   contours et seuil : 17,5 → 10,5 ms par aperçu (médiane sur 20).
-- **Mémoire des clés**, branche `perf/dither-map-key-memory` (empilée sur
-  #365) : clé en deux parts, pixels en `Float32Array` (copie exacte) et
-  reste en `Float64Array`. Un drapeau par ligne remplace le `NO_MASK` par
-  pixel. 160 × 200 : ≈ 3,7 → 1,7 Mo par cache (2,2 Mo avec masques).
-  `code-review` lancé, `simplify` non lancé, PR non ouverte.
-- **Prochaine action** : merge de #365 (CI verte requise), puis rebase de
-  `perf/dither-map-key-memory` sur `main`, `simplify`, gate, PR.
+- **Mémoire des clés**, PR #366 : clé en deux parts, pixels en
+  `Float32Array` (copie exacte) et reste en `Float64Array`. Un drapeau par
+  ligne remplace le `NO_MASK` par pixel, et `gapsKey` décrit une seule fois
+  la forme de la clé. 160 × 200 : ≈ 3,7 → 1,7 Mo par cache (2,2 Mo avec
+  masques). `code-review` et `simplify` faits.
+- **Atelier tileset supprimé** (décision d'Ivan, 2026-12-06), branche
+  `refactor/remove-tileset-workshop`, 2 commits, gate vert, non poussée.
+  Le plan validé par Ivan et le détail sont dans le rapport
+  `2026-12-06-remove-tileset-workshop.md`.
+- **Prochaine action** : appliquer les constats de `code-review` sur
+  `refactor/remove-tileset-workshop` (liste dans le rapport du 2026-12-06,
+  d'abord le try/catch de `forgetTilesetDatabase`), puis `simplify`,
+  contrôle visuel dans `pnpm dev`, gate, push, PR.
 - **Suite possible, PR à part** : `TuningSlider` garde son propre ↺ (sans
   `disabled` ni `aria-label`, titre anglais hors Lingui). Il pourrait
   reprendre celui de `PixsaurSlider` si ce dernier affiche le ↺ sans ligne
