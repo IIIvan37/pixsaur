@@ -138,6 +138,19 @@ describe('cachedDitherMaps', () => {
       )
     })
 
+    // Both calls have one masked line, so their keys have the same length.
+    it('computes again when the mask moves to the other line', () => {
+      const maps = cachedDitherMaps()
+      const masked = linePalette(greys, () => 0b011)
+      const open = linePalette(greys)
+      maps.gaps(step(60, 200), WIDTH, 2, (y) => (y ? open : masked), redmean)
+      const maskBelow = (y: number) => (y ? masked : open)
+
+      expect(maps.gaps(step(60, 200), WIDTH, 2, maskBelow, redmean)).toEqual(
+        contrastGaps(step(60, 200), WIDTH, 2, maskBelow, redmean)
+      )
+    })
+
     // On greys, redmean and euclidean give the same gaps: compare identity.
     it('computes again for another distance', () => {
       const maps = cachedDitherMaps()
