@@ -1,6 +1,6 @@
 # PLAN — Un tramage de graphiste
 
-**Date** : 2026-12-01 · **Statut** : cadrage clos, D0, D1, D1b, D4, D2 et D3 livrées, bouton ↺ livré par la PR #363, cache des cartes en PR · **Branches** : une par tranche, `feat/dithering-d<n>`
+**Date** : 2026-12-01 · **Statut** : cadrage clos, D0, D1, D1b, D4, D2 et D3 livrées, bouton ↺ livré par la PR #363, cache des cartes livré par la PR #364, cache raster en PR · **Branches** : une par tranche, `feat/dithering-d<n>`
 
 > Le tramage actuel applique la même règle partout : même matrice, même
 > diffusion, que le pixel soit dans un aplat ou sur un contour, en mode 0 ou en
@@ -202,16 +202,23 @@
     (pixels, couleurs par ligne, masques `allowedAt`, `distFn` par
     identité). Le cache écrit la clé dans un de ses deux buffers et la
     compare en place : aucune allocation une fois chaud. L'instance vit
-    dans la closure de `createQuantizer`, sans état global. Le chemin
-    raster reste sans cache ;
+    dans la closure de `createQuantizer`, sans état global ;
   - 160 × 200, tous réglages : 16,0 → 11,6 ms par aperçu ;
   - `code-review` et `simplify` faits. Non retenus : une seule copie de la
     source pour les deux cartes, la découpe `prepareDither` /
     `ditherPrepared` (seulement si un profil montre une clé > 1 ms) ;
   - suite possible : `hueKeepingPalettes` (≈ 3,5 ms) dans le même cache.
-- **Prochaine action** : merge de la PR `perf/dithering-map-cache`.
-- **Suite possible, PR à part** : un `cachedDitherMaps()` propre au chemin
-  raster (`mapAndDitherWithDynamicPalette`), à proposer à Ivan.
+- **Cache raster**, branche `perf/raster-dither-map-cache` : le chemin
+  raster reçoit son propre `cachedDitherMaps()`, un par store Jotai
+  (`rasterDitherMapsAtom`, atom dérivé sans dépendance). `ditherRaster`,
+  `applyDitheringWithRaster` et `mapAndDitherWithDynamicPalette` le
+  transmettent. 160 × 200, FS, 16 couleurs, 50 changements raster, contours
+  et seuil : 17,5 → 10,5 ms par aperçu (médiane sur 20).
+- **Prochaine action** : merge de la PR `perf/raster-dither-map-cache`.
+- **Suite possible, PR à part** : mémoire des clés de `dither-maps.ts`
+  (≈ 4 Mo par cache en 160 × 200, deux caches par store). Pistes : source
+  de la clé en `Float32Array`, un seul drapeau « sans masque » par ligne au
+  lieu d'un `NO_MASK` par pixel.
 - **Suite possible, PR à part** : `TuningSlider` garde son propre ↺ (sans
   `disabled` ni `aria-label`, titre anglais hors Lingui). Il pourrait
   reprendre celui de `PixsaurSlider` si ce dernier affiche le ↺ sans ligne

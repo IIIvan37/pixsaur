@@ -8,6 +8,7 @@
  */
 
 import { atom } from 'jotai'
+import { cachedDitherMaps } from '@/libs/pixsaur-color/src/map/dither-maps'
 import type { Vector } from '@/libs/pixsaur-color/src/type'
 import type { RasterChange } from '@/libs/pixsaur-raster/types'
 import { ditherRaster } from '@/raster/application/dither-raster'
@@ -46,6 +47,13 @@ export const rasterOptimizationResultAtom = atom<{
 } | null>(null)
 
 /**
+ * Contour and contrast maps of the raster path, kept between previews. A
+ * derived atom without dependencies runs once per store: each store gets its
+ * own cache, and no module state is shared.
+ */
+const rasterDitherMapsAtom = atom(() => cachedDitherMaps())
+
+/**
  * Optimized index buffer for raster rendering with final dithering applied.
  * This is a derived atom that:
  * 1. Takes the raw optimization result (without final dithering)
@@ -63,7 +71,8 @@ export const rasterIndexBufferAtom = atom((get) => {
     optimization: result,
     dithering: get(ditheringAtom),
     modeConfig: get(effectiveModeConfigAtom),
-    denoise: get(denoiseAtom)
+    denoise: get(denoiseAtom),
+    ditherMaps: get(rasterDitherMapsAtom)
   })
 
   return {

@@ -1,4 +1,8 @@
 import { type DitherSourceInput, prepareDitherSource } from '@/domain/cpc'
+import {
+  type DitherMaps,
+  uncachedDitherMaps
+} from '@/libs/pixsaur-color/src/map/dither-maps'
 import type { Vector } from '@/libs/pixsaur-color/src/type'
 import { applyDitheringWithRaster } from '@/libs/pixsaur-raster'
 import type { RasterChange } from '@/libs/pixsaur-raster/types'
@@ -31,6 +35,7 @@ function baseInput(over: Partial<DitherRasterInput> = {}): DitherRasterInput {
     dithering: BAYER_WIDE,
     modeConfig: MODE_1,
     denoise: true,
+    ditherMaps: uncachedDitherMaps,
     ...over
   }
 }
@@ -56,7 +61,14 @@ describe('ditherRaster', () => {
     const { source, dithering } = prepareDitherSource(sourceInput)
 
     expect(ditherRaster(input)).toEqual(
-      applyDitheringWithRaster(source, PALETTE, CHANGES, dithering, 4)
+      applyDitheringWithRaster(
+        source,
+        PALETTE,
+        CHANGES,
+        dithering,
+        4,
+        uncachedDitherMaps
+      )
     )
   })
 
@@ -66,7 +78,40 @@ describe('ditherRaster', () => {
     const dithering = { ...BAYER_WIDE, widePixels: false }
 
     expect(ditherRaster(input)).toEqual(
-      applyDitheringWithRaster(image, PALETTE, CHANGES, dithering, 4)
+      applyDitheringWithRaster(
+        image,
+        PALETTE,
+        CHANGES,
+        dithering,
+        4,
+        uncachedDitherMaps
+      )
+    )
+  })
+
+  it('reads the contours from the dither maps it is given', () => {
+    const pixels = baseInput().optimization.preprocessedImage.data.length / 4
+    const allContour: DitherMaps = {
+      edges: () => new Float32Array(pixels).fill(1),
+      gaps: () => new Float32Array(pixels)
+    }
+    const input = baseInput({
+      dithering: { mode: 'floydSteinberg', intensity: 1, edgeAttenuation: 1 },
+      denoise: false,
+      ditherMaps: allContour
+    })
+    const image = input.optimization.preprocessedImage
+    const none = { mode: 'none', intensity: 1 } as const
+
+    expect(ditherRaster(input)).toEqual(
+      applyDitheringWithRaster(
+        image,
+        PALETTE,
+        CHANGES,
+        none,
+        4,
+        uncachedDitherMaps
+      )
     )
   })
 })
