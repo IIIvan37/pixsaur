@@ -187,8 +187,15 @@
     canaux Rouge / Vert / Bleu compris. « Pas de bouton sur RVB » vise le
     `RgbSlider` de l'éditeur de palette, pas ces canaux ;
   - pas de bouton sur Ligne ni sur les dimensions personnalisées.
-- **Prochaine action** : vérifier le ↺ à l'œil dans `pnpm dev`, puis
-  `code-review` et la PR.
+  - vérifié à l'œil par l'utilisateur. Le ↺ reprend le style de
+    `TuningSlider`, maintenant partagé dans `slider.module.css` ;
+  - `code-review` et `simplify` faits, gate verte (3 265 tests, knip 69,
+    jscpd 29 = base) ; PR #363 ouverte vers `main` (2026-12-06).
+- **Prochaine action** : suivre la PR #363 jusqu'au merge.
+- **Suite possible, PR à part** : `TuningSlider` garde son propre ↺ (sans
+  `disabled` ni `aria-label`, titre anglais hors Lingui). Il pourrait
+  reprendre celui de `PixsaurSlider` si ce dernier affiche le ↺ sans ligne
+  de libellé.
 
 ## Constat de départ
 
