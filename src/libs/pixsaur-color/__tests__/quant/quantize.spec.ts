@@ -226,10 +226,7 @@ describe('quantize.ts', () => {
           dithering,
           'RGB',
           undefined, // pas de mapping distinct-mapping
-          expect.objectContaining({
-            edges: expect.any(Function),
-            gaps: expect.any(Function)
-          }) // cache des cartes de contours et de contraste
+          expect.anything() // cartes de tramage : voir le test de réutilisation
         )
         expect(result).toBe(mockResult)
       })

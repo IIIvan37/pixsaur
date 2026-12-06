@@ -3,7 +3,8 @@ import type { Vector } from '../../type'
 import { contrastGaps } from '../contrast-strength'
 import { cachedDitherMaps } from '../dither-maps'
 import { edgeStrengths } from '../edge-strength'
-import type { LinePalette, LinePalettes } from '../line-palette'
+import { constantPalettes } from '../line-palette'
+import { linePalette } from './dithering-fixtures'
 
 const WIDTH = 2
 
@@ -22,18 +23,6 @@ function sideBySide(left: number, right: number): Float32Array {
 }
 
 const redmean = getDistanceFn('RGB', 'redmean')
-
-function linePalette(
-  colours: Vector[],
-  allowedAt?: LinePalette['allowedAt']
-): LinePalettes {
-  const line: LinePalette = {
-    paletteCS: colours.map((c) => Float32Array.from(c)),
-    paletteOut: colours.map((c) => Uint8ClampedArray.from([...c, 255])),
-    allowedAt
-  }
-  return () => line
-}
 
 const greys: Vector[] = [
   [0, 0, 0],
@@ -81,61 +70,64 @@ describe('cachedDitherMaps', () => {
   })
 
   describe('gaps', () => {
+    const greyLines = constantPalettes(linePalette(greys))
+
     it('reuses the last result for the same pixels and lines', () => {
       const maps = cachedDitherMaps()
-      const first = maps.gaps(
-        step(0, 255),
-        WIDTH,
-        2,
-        linePalette(greys),
-        redmean
-      )
+      const first = maps.gaps(step(0, 255), WIDTH, 2, greyLines, redmean)
 
       expect(
-        maps.gaps(step(0, 255), WIDTH, 2, linePalette(greys), redmean)
+        maps.gaps(
+          step(0, 255),
+          WIDTH,
+          2,
+          constantPalettes(linePalette(greys)),
+          redmean
+        )
       ).toBe(first)
     })
 
-    it('computes again for other pixels', () => {
+    it.each([
+      {
+        change: 'pixels',
+        source: step(0, 255),
+        palettes: greyLines,
+        distFn: redmean
+      },
+      {
+        change: 'line colours',
+        source: step(60, 200),
+        palettes: constantPalettes(
+          linePalette([
+            [0, 0, 0],
+            [64, 64, 64],
+            [255, 255, 255]
+          ])
+        ),
+        distFn: redmean
+      },
+      {
+        change: 'allowed colours',
+        source: step(60, 200),
+        palettes: constantPalettes(linePalette(greys, () => 0b011)),
+        distFn: redmean
+      }
+    ])('computes again for other $change', ({ source, palettes, distFn }) => {
       const maps = cachedDitherMaps()
-      maps.gaps(step(0, 255), WIDTH, 2, linePalette(greys), redmean)
+      maps.gaps(step(60, 200), WIDTH, 2, greyLines, redmean)
 
-      expect(
-        maps.gaps(step(60, 200), WIDTH, 2, linePalette(greys), redmean)
-      ).toEqual(
-        contrastGaps(step(60, 200), WIDTH, 2, linePalette(greys), redmean)
+      expect(maps.gaps(source, WIDTH, 2, palettes, distFn)).toEqual(
+        contrastGaps(source, WIDTH, 2, palettes, distFn)
       )
     })
 
-    it('computes again for other line colours', () => {
-      const maps = cachedDitherMaps()
-      maps.gaps(step(60, 200), WIDTH, 2, linePalette(greys), redmean)
-      const others = linePalette(greys.slice(1))
-
-      expect(maps.gaps(step(60, 200), WIDTH, 2, others, redmean)).toEqual(
-        contrastGaps(step(60, 200), WIDTH, 2, others, redmean)
-      )
-    })
-
-    it('computes again for other allowed colours', () => {
-      const maps = cachedDitherMaps()
-      maps.gaps(step(60, 200), WIDTH, 2, linePalette(greys), redmean)
-      const pairOnly = linePalette(greys, () => 0b011)
-
-      expect(maps.gaps(step(60, 200), WIDTH, 2, pairOnly, redmean)).toEqual(
-        contrastGaps(step(60, 200), WIDTH, 2, pairOnly, redmean)
-      )
-    })
-
+    // On greys, redmean and euclidean give the same gaps: compare identity.
     it('computes again for another distance', () => {
       const maps = cachedDitherMaps()
-      maps.gaps(step(60, 200), WIDTH, 2, linePalette(greys), redmean)
       const euclidean = getDistanceFn('RGB', 'euclidean')
 
-      expect(
-        maps.gaps(step(60, 200), WIDTH, 2, linePalette(greys), euclidean)
-      ).not.toBe(
-        maps.gaps(step(60, 200), WIDTH, 2, linePalette(greys), redmean)
+      expect(maps.gaps(step(60, 200), WIDTH, 2, greyLines, euclidean)).not.toBe(
+        maps.gaps(step(60, 200), WIDTH, 2, greyLines, redmean)
       )
     })
   })

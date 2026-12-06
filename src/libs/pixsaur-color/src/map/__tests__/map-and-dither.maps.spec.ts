@@ -2,7 +2,13 @@ import type { DitheringConfig } from '../../quant'
 import type { Vector } from '../../type'
 import { cachedDitherMaps, type DitherMaps } from '../dither-maps'
 import { mapAndDither } from '../map-and-dither'
-import { blackAndWhite, configWith, HEIGHT, WIDTH } from './dithering-fixtures'
+import {
+  blackAndWhite,
+  configWith,
+  greyImage,
+  HEIGHT,
+  WIDTH
+} from './dithering-fixtures'
 
 /** A horizontal grey ramp with a hard step in the middle. */
 function rampWithStep(): Uint8ClampedArray {
@@ -15,13 +21,6 @@ function rampWithStep(): Uint8ClampedArray {
       data[i + 3] = 255
     }
   }
-  return data
-}
-
-/** Grey 128 everywhere: no contour of its own. */
-function flatGrey(): Uint8ClampedArray {
-  const data = new Uint8ClampedArray(WIDTH * HEIGHT * 4).fill(128)
-  for (let i = 3; i < data.length; i += 4) data[i] = 255
   return data
 }
 
@@ -67,7 +66,7 @@ describe('mapAndDither with dither maps', () => {
       gaps: () => new Float32Array(WIDTH * HEIGHT)
     }
     const out = mapAndDither(
-      flatGrey(),
+      greyImage(WIDTH, HEIGHT, 128),
       WIDTH,
       HEIGHT,
       blackAndWhite,
@@ -79,7 +78,7 @@ describe('mapAndDither with dither maps', () => {
 
     expect(out).toEqual(
       mapAndDither(
-        flatGrey(),
+        greyImage(WIDTH, HEIGHT, 128),
         WIDTH,
         HEIGHT,
         blackAndWhite,

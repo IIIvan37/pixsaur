@@ -5,20 +5,10 @@ import {
   contrastGaps,
   strengthsFromGaps
 } from '../contrast-strength'
-import type { LinePalette, LinePalettes } from '../line-palette'
+import type { LinePalettes } from '../line-palette'
+import { linePalette } from './dithering-fixtures'
 
 const distFn = getDistanceFn('RGB', 'redmean')
-
-function linePalette(
-  colours: Vector[],
-  allowedAt?: LinePalette['allowedAt']
-): LinePalette {
-  return {
-    paletteCS: colours.map((c) => Float32Array.from(c)),
-    paletteOut: colours.map((c) => Uint8ClampedArray.from([...c, 255])),
-    allowedAt
-  }
-}
 
 /** One pixel of grey `level`. */
 function greyPixel(level = 128): Float32Array {
