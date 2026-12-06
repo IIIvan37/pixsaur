@@ -12,6 +12,12 @@ interface Key {
   extra: Float64Array
 }
 
+/** The inputs past the pixels: how many values, and how to write them. */
+interface ExtraKey {
+  length: number
+  fill(extra: Float64Array): void
+}
+
 /**
  * Remembers the last result and the key it was computed from. The key is a
  * copy in buffers this memo owns, so a caller that writes into its own buffer
@@ -26,21 +32,20 @@ function memoizeLast<V>() {
   let lastValue: V
   return (
     pixels: Float32Array,
-    extraLength: number,
-    fillExtra: (extra: Float64Array) => void,
+    extra: ExtraKey,
     ref: unknown,
     compute: () => V
   ): V => {
     const key =
       spareKey?.pixels.length === pixels.length &&
-      spareKey.extra.length === extraLength
+      spareKey.extra.length === extra.length
         ? spareKey
         : {
             pixels: new Float32Array(pixels.length),
-            extra: new Float64Array(extraLength)
+            extra: new Float64Array(extra.length)
           }
     key.pixels.set(pixels)
-    fillExtra(key.extra)
+    extra.fill(key.extra)
     if (
       lastKey &&
       ref === lastRef &&
@@ -68,43 +73,32 @@ function sameValues(
 }
 
 /**
- * Length of everything `contrastGaps` reads past the pixels: the size, then
- * per line its colour count, its colours, a flag for the masks and, only when
- * the line has `allowedAt`, the mask of each pixel.
+ * Everything `contrastGaps` reads past the pixels: the size, then per line
+ * its colour count, its colours, a flag for the masks and, only when the line
+ * has `allowedAt`, the mask of each pixel. Writes into `key` when given, and
+ * returns the length in all cases, so the shape is described once.
  */
-function gapsExtraLength(
+function gapsKey(
   width: number,
   height: number,
-  palettes: LinePalettes
+  palettes: LinePalettes,
+  key?: Float64Array
 ): number {
-  let length = 2
-  for (let y = 0; y < height; y++) {
-    const { paletteCS, allowedAt } = palettes(y)
-    length += 2 + (allowedAt ? width : 0)
-    for (const colour of paletteCS) length += colour.length
-  }
-  return length
-}
-
-function fillGapsExtra(
-  key: Float64Array,
-  width: number,
-  height: number,
-  palettes: LinePalettes
-): void {
   let i = 0
-  key[i++] = width
-  key[i++] = height
+  const put = (value: number) => {
+    if (key) key[i] = value
+    i++
+  }
+  put(width)
+  put(height)
   for (let y = 0; y < height; y++) {
     const { paletteCS, allowedAt } = palettes(y)
-    key[i++] = paletteCS.length
-    for (const colour of paletteCS) {
-      key.set(colour, i)
-      i += colour.length
-    }
-    key[i++] = allowedAt ? 1 : 0
-    if (allowedAt) for (let x = 0; x < width; x++) key[i++] = allowedAt(x)
+    put(paletteCS.length)
+    for (const colour of paletteCS) for (const c of colour) put(c)
+    put(allowedAt ? 1 : 0)
+    if (allowedAt) for (let x = 0; x < width; x++) put(allowedAt(x))
   }
+  return i
 }
 
 /**
@@ -149,10 +143,12 @@ export function cachedDitherMaps(): DitherMaps {
     ): Float32Array {
       return edges(
         source,
-        2,
-        (extra) => {
-          extra[0] = width
-          extra[1] = options.horizontalSpacing ?? 1
+        {
+          length: 2,
+          fill(extra) {
+            extra[0] = width
+            extra[1] = options.horizontalSpacing ?? 1
+          }
         },
         undefined,
         () => edgeStrengths(source, width, options)
@@ -167,8 +163,10 @@ export function cachedDitherMaps(): DitherMaps {
     ): Float32Array {
       return gaps(
         source,
-        gapsExtraLength(width, height, palettes),
-        (extra) => fillGapsExtra(extra, width, height, palettes),
+        {
+          length: gapsKey(width, height, palettes),
+          fill: (extra) => gapsKey(width, height, palettes, extra)
+        },
         distFn,
         () => contrastGaps(source, width, height, palettes, distFn)
       )
