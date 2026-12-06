@@ -143,9 +143,11 @@ export function DitheringControls({
           </Select>
         </Flex>
 
+        {/* No gap: each slider already ends with a --spacing-md margin, and
+            SettingSwitch gets the same one, so every control is spaced alike. */}
         <Flex
           direction='column'
-          gap='var(--spacing-sm)'
+          gap={0}
           align='stretch'
           style={{ minWidth: '200px', flex: 1 }}
         >
@@ -272,7 +274,12 @@ function SettingSwitch({
 }: SettingSwitchProps) {
   const id = useId()
   return (
-    <Flex direction='row' gap='0.5rem' align='center'>
+    <Flex
+      direction='row'
+      gap='0.5rem'
+      align='center'
+      style={{ marginBottom: 'var(--spacing-md)' }}
+    >
       <Switch
         checked={checked}
         onCheckedChange={onCheckedChange}
