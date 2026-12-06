@@ -1,4 +1,5 @@
 import { type DitherSourceInput, prepareDitherSource } from '@/domain/cpc'
+import type { DitherMaps } from '@/libs/pixsaur-color/src/map/dither-maps'
 import type { Vector } from '@/libs/pixsaur-color/src/type'
 import { applyDitheringWithRaster } from '@/libs/pixsaur-raster'
 import type { RasterChange } from '@/libs/pixsaur-raster/types'
@@ -67,6 +68,24 @@ describe('ditherRaster', () => {
 
     expect(ditherRaster(input)).toEqual(
       applyDitheringWithRaster(image, PALETTE, CHANGES, dithering, 4)
+    )
+  })
+
+  it('reads the contours from the dither maps it is given', () => {
+    const allContour: DitherMaps = {
+      edges: () => new Float32Array(32).fill(1),
+      gaps: () => new Float32Array(32)
+    }
+    const input = baseInput({
+      dithering: { mode: 'floydSteinberg', intensity: 1, edgeAttenuation: 1 },
+      denoise: false,
+      ditherMaps: allContour
+    })
+    const image = input.optimization.preprocessedImage
+    const none = { mode: 'none', intensity: 1 } as const
+
+    expect(ditherRaster(input)).toEqual(
+      applyDitheringWithRaster(image, PALETTE, CHANGES, none, 4)
     )
   })
 })

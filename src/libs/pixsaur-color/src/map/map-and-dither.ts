@@ -1341,7 +1341,8 @@ export function mapAndDitherWithDynamicPalette(
   height: number,
   getPaletteForLine: (y: number) => Vector[],
   config: DitheringConfig,
-  colorSpace: ColorSpace
+  colorSpace: ColorSpace,
+  maps: DitherMaps = uncachedDitherMaps
 ): Uint8ClampedArray {
   const distFn = getDistanceFn(
     colorSpace,
@@ -1356,7 +1357,7 @@ export function mapAndDitherWithDynamicPalette(
     perLinePalettes(getPaletteForLine),
     config,
     distFn,
-    uncachedDitherMaps
+    maps
   )
 }
 

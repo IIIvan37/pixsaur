@@ -5,6 +5,7 @@
 
 import { isDitheringActive, prepareDitherSource } from '@/domain/cpc'
 import type { DitheringConfig } from '@/libs/pixsaur-color/src'
+import type { DitherMaps } from '@/libs/pixsaur-color/src/map/dither-maps'
 import { applyDitheringWithRaster } from '@/libs/pixsaur-raster'
 import type { RasterOptimizationResult } from './optimize-raster'
 
@@ -14,11 +15,13 @@ export interface DitherRasterInput {
   dithering: DitheringConfig
   modeConfig: { nColors: number; scaleX: number; scaleY: number }
   denoise: boolean
+  /** Contour and contrast maps; a cache keeps them between previews. */
+  ditherMaps?: DitherMaps
 }
 
 /** Returns the raster index buffer, one ink index per pixel. */
 export function ditherRaster(input: DitherRasterInput): Uint8Array {
-  const { optimization, dithering, modeConfig, denoise } = input
+  const { optimization, dithering, modeConfig, denoise, ditherMaps } = input
 
   if (!isDitheringActive(dithering)) {
     return optimization.optimizedIndexBuffer
@@ -36,6 +39,7 @@ export function ditherRaster(input: DitherRasterInput): Uint8Array {
     optimization.quantizedGlobalPalette,
     optimization.rasterChanges,
     prepared.dithering,
-    modeConfig.nColors
+    modeConfig.nColors,
+    ditherMaps
   )
 }

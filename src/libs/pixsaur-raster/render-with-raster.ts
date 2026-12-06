@@ -1,3 +1,4 @@
+import type { DitherMaps } from '../pixsaur-color/src/map/dither-maps'
 import { mapAndDitherWithDynamicPalette } from '../pixsaur-color/src/map/map-and-dither'
 import type { DitheringConfig } from '../pixsaur-color/src/quant'
 import type { Vector } from '../pixsaur-color/src/type'
@@ -116,6 +117,7 @@ export function createRasterPreviewImageData(
  * @param rasterChanges - Raster changes defining per-line palette modifications (without IDs)
  * @param ditheringConfig - Dithering mode and intensity from user config
  * @param nColors - Number of colors in the palette (4 for Mode 1, 16 for Mode 0)
+ * @param ditherMaps - Contour and contrast maps; give a cache to keep them between previews
  * @returns Index buffer where each pixel contains its ink index (0-nColors)
  */
 export function applyDitheringWithRaster(
@@ -123,7 +125,8 @@ export function applyDitheringWithRaster(
   globalPalette: Vector[],
   rasterChanges: Array<Omit<RasterChange, 'id'>>,
   ditheringConfig: DitheringConfig,
-  nColors: number
+  nColors: number,
+  ditherMaps?: DitherMaps
 ): Uint8Array {
   const { width, height, data } = sourceImage
   const indexBuffer = new Uint8Array(width * height)
@@ -168,7 +171,8 @@ export function applyDitheringWithRaster(
     height,
     (y: number) => paletteByLine[y],
     ditheringConfig,
-    'RGB'
+    'RGB',
+    ditherMaps
   )
 
   // Convert RGBA output to ink indices
