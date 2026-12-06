@@ -1,6 +1,6 @@
 # PLAN — Un tramage de graphiste
 
-**Date** : 2026-12-01 · **Statut** : cadrage clos, D0, D1, D1b, D4, D2 et D3 livrées, bouton ↺ livré par la PR #363, cache des cartes livré par la PR #364, cache raster livré par la PR #365, mémoire des clés en cours · **Branches** : une par tranche, `feat/dithering-d<n>`
+**Date** : 2026-12-01 · **Statut** : cadrage clos, D0, D1, D1b, D4, D2 et D3 livrées, bouton ↺ livré par la PR #363, cache des cartes livré par la PR #364, cache raster livré par la PR #365, mémoire des clés livrée par la PR #366, tileset supprimé par la PR #367, ↺ partagé livré par la PR #369 · **Branches** : une par tranche, `feat/dithering-d<n>`
 
 > Le tramage actuel applique la même règle partout : même matrice, même
 > diffusion, que le pixel soit dans un aplat ou sur un contour, en mode 0 ou en
@@ -223,14 +223,25 @@
   `2026-12-06-remove-tileset-workshop*.md`. `useSessionPersistence` reprend
   sa forme d'avant le tileset. `forgetTilesetDatabase` part une fois dans
   `main.tsx`, à retirer en 1.16.0.
-- **↺ partagé et espacement du panneau Dithering** (2026-12-06) :
-  `SliderResetButton` (`ui/slider`) sert à `PixsaurSlider` et à
-  `TuningSlider` (`disabled`, `aria-label` Lingui). La colonne de
-  l'intensité de `dithering-controls.tsx` reçoit un `gap`. Détail dans le
-  rapport `2026-12-06-slider-reset-spacing.md`.
-- **Prochaine action** : appliquer les constats de `code-review` listés
-  dans le rapport (d'abord l'espacement inégal), puis `simplify`, contrôle
-  visuel d'Ivan, push, PR.
+- **↺ partagé et espacement du panneau Dithering**, livrés par la PR #369
+  (2026-12-06) : `SliderResetButton` (`ui/slider`) sert à `PixsaurSlider`
+  et à `TuningSlider` (`disabled`, `aria-label` Lingui). Chaque
+  `SettingSwitch` de `dithering-controls.tsx` reçoit la marge basse du
+  slider (`--spacing-md`) : chaque contrôle de la colonne est suivi du même
+  espace. Contrôle visuel d'Ivan fait. Détail dans les rapports
+  `2026-12-06-slider-reset-spacing*.md`.
+- **Suites relevées à la revue de la PR #369, hors étape** :
+  - la marge basse de `.container` (`slider.module.css`) règle l'espace
+    hors du slider. La retirer, et espacer chaque parent par son seul
+    `gap`. PR séparée, avec un contrôle visuel d'environ 6 conteneurs
+    (dimensions, RGB, raster et Mode R, ajustements, popover raster). Le
+    `marginBottom` de `SettingSwitch` part avec elle ;
+  - `TuningSlider` n'a pas de prop `disabled` : aucun appelant n'en a
+    besoin aujourd'hui ;
+  - « Réinitialiser à 50 » garde le 50 en dur, à côté de `defaultValue={50}`.
+- **Prochaine action** : demander à Ivan l'étape suivante. Options : le
+  retrait de la marge du slider (ci-dessus), une suite de D3 ou du cache
+  (`hueKeepingPalettes` dans le cache, `map/attenuation.ts`), ou autre chose.
 
 ## Constat de départ
 
