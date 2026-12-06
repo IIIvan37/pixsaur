@@ -244,11 +244,10 @@ Relevé du 2026-12-01 sur `main` (`5afa10a`).
   (`dither-image.ts:33`).
 - **Le mode 0 n'est connu d'aucun tramage.** Les matrices Bayer sont carrées
   (`map-and-dither.ts:7-57`) et `applyBayerDither` (`:480`) suppose une
-  matrice carrée. `cpcPixelAspect` existe (`src/domain/cpc/mode-config.ts:155`)
-  mais seul le tileset s'en sert.
-- **Contours** : le tileset saute déjà le tramage sur un masque binaire de
-  contours (`src/libs/pixsaur-tileset/src/edge-mask.ts:20`, utilisé à
-  `convert-tileset.ts:488`). Le Sobel de l'atelier image est un réglage
+  matrice carrée. `cpcPixelAspect` existait, mais seul le tileset s'en
+  servait (supprimé le 2026-12-06 avec l'atelier tileset).
+- **Contours** : le tileset sautait le tramage sur un masque binaire de
+  contours (supprimé le 2026-12-06 avec l'atelier tileset). Le Sobel de l'atelier image est un réglage
   d'image appliqué avant le crop (`src/app/store/image/image.ts:67`) : il ne
   peut pas servir de masque au moment du tramage.
 - **Erreur bornée** : l'interrupteur « Correction diffusion (anti-bavure) »
@@ -268,7 +267,7 @@ Relevé du 2026-12-01 sur `main` (`5afa10a`).
 - **D-Q1 — Chemin standard d'abord.** Les trois gestes s'appliquent au chemin
   `mapAndDither`. Le chemin raster masque déjà la diffusion d'erreur. EGX,
   Mode R et le tileset gardent leurs propres tramages et restent hors
-  périmètre.
+  périmètre. L'atelier tileset est supprimé depuis le 2026-12-06.
 - **D-Q2 — CPU seulement.** La diffusion d'erreur est séquentielle et ne se
   porte pas en shader. Le tramage reste dans `pixsaur-color`, sans nouvelle
   méthode sur `ImageProcessor`.
