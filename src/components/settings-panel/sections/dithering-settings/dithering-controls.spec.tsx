@@ -219,3 +219,39 @@ describe('DitheringControls — contrast threshold', () => {
     expect(store.get(ditheringAtom).contrastThreshold).toBeUndefined()
   })
 })
+
+describe('DitheringControls — reset to the new project values', () => {
+  const RESET = { name: 'Réinitialiser à la valeur par défaut' }
+
+  it('shows no reset button on a new project', () => {
+    renderControls(seedStore(0))
+
+    expect(screen.queryByRole('button', RESET)).toBeNull()
+  })
+
+  it('sets the intensity back to the default of the mode', async () => {
+    const store = renderControls(
+      seedStore(0, { mode: 'bayer4x4', intensity: 0.6 })
+    )
+
+    await userEvent.click(screen.getByRole('button', RESET))
+
+    expect(store.get(ditheringAtom).intensity).toBe(0.25)
+  })
+
+  it('sets the edge attenuation back to its new project value', async () => {
+    const store = renderControls(seedStore(0, { edgeAttenuation: 0.9 }))
+
+    await userEvent.click(screen.getByRole('button', RESET))
+
+    expect(store.get(ditheringAtom).edgeAttenuation).toBe(0.5)
+  })
+
+  it('gives an old session without threshold the new project threshold', async () => {
+    const store = renderControls(seedStore(0, { contrastThreshold: undefined }))
+
+    await userEvent.click(screen.getByRole('button', RESET))
+
+    expect(store.get(ditheringAtom).contrastThreshold).toBe(0.3)
+  })
+})

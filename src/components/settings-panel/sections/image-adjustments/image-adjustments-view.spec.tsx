@@ -205,4 +205,28 @@ describe('ImageAdjustmentsView', () => {
 
     expect(mockOnReset).toHaveBeenCalledTimes(1)
   })
+  it('sets a changed adjustment back to its neutral value', async () => {
+    const mockOnValueChange = vi.fn()
+
+    renderWithProviders(
+      <ImageAdjustmentsView
+        disabled={false}
+        values={{ ...mockValues, gamma: 1.5 }}
+        onValueChange={mockOnValueChange}
+        onReset={vi.fn()}
+        activePresetId={null}
+        onApplyPreset={vi.fn()}
+      />
+    )
+
+    const exposureSection = screen.getByText('Exposition & Tonalité')
+    await userEvent.click(exposureSection.closest('button')!)
+    await userEvent.click(
+      screen.getByRole('button', {
+        name: 'Réinitialiser à la valeur par défaut'
+      })
+    )
+
+    expect(mockOnValueChange).toHaveBeenCalledWith('gamma', 1)
+  })
 })

@@ -8,6 +8,7 @@ import {
   ADJUSTMENT_PRESETS,
   type AdjustmentPresetId
 } from '@/app/store/config/adjustment-presets'
+import { defaultAdjustments } from '@/app/store/config/adjustments'
 import type { AdjustementKey } from '@/app/store/config/types'
 import { CollapsibleSection } from '@/components/ui/collapsible-section/collapsible-section'
 import { Header } from '@/components/ui/layout/header/header'
@@ -295,6 +296,8 @@ export function ImageAdjustmentsView({
         key={adj.key}
         disabled={disabled}
         value={value}
+        // The neutral preset is the defaults with nothing on top.
+        defaultValue={defaultAdjustments[adj.key]}
         min={adj.min}
         max={adj.max}
         step={adj.step}

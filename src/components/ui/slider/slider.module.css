@@ -14,9 +14,42 @@
 }
 
 .label {
+  /* Pushes the ↺ and ⓘ buttons to the right edge. */
+  flex: 1;
   color: var(--color-foreground);
   font-size: var(--font-size-sm);
   font-family: var(--font-family);
+}
+
+.resetButton {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+  line-height: 1;
+  color: var(--color-text-secondary);
+  padding: 0 var(--spacing-xs);
+  transition:
+    color 0.2s,
+    transform 0.2s;
+}
+
+.resetButton:hover:not(:disabled) {
+  color: var(--color-accent);
+  transform: rotate(-180deg);
+}
+
+.resetButton:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.resetButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
 }
 
 .infoIcon {

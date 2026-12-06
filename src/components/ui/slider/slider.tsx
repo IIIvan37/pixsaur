@@ -1,3 +1,5 @@
+import { msg } from '@lingui/core/macro'
+import { useLingui } from '@lingui/react'
 import * as Slider from '@radix-ui/react-slider'
 import clsx from 'clsx'
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
@@ -9,6 +11,8 @@ type PixsaurSliderProps = {
   readonly value: number
   readonly step?: number
   readonly onChange: (val: number) => void
+  /** Shows a ↺ button that sets this value back when the value differs. */
+  readonly defaultValue?: number
   readonly label?: ReactNode
   readonly description?: ReactNode
   readonly hideLabel?: boolean
@@ -22,12 +26,14 @@ export default function PixsaurSlider({
   value,
   step = 1,
   onChange,
+  defaultValue,
   label,
   description,
   hideLabel = false,
   disabled = false,
   showTooltip = true
 }: Readonly<PixsaurSliderProps>) {
+  const { _ } = useLingui()
   const labelId = useId()
   const labelled = !hideLabel && label
   const [tooltipVisible, setTooltipVisible] = useState(false)
@@ -84,6 +90,18 @@ export default function PixsaurSlider({
           <span id={labelId} className={styles.label}>
             {label}
           </span>
+          {defaultValue !== undefined && value !== defaultValue && (
+            <button
+              type='button'
+              className={styles.resetButton}
+              onClick={() => onChange(defaultValue)}
+              disabled={disabled}
+              aria-label={_(msg`Réinitialiser à la valeur par défaut`)}
+              title={_(msg`Réinitialiser à la valeur par défaut`)}
+            >
+              ↺
+            </button>
+          )}
           {description && (
             <button
               ref={infoIconRef}

@@ -11,7 +11,8 @@ import {
   denoiseAtom,
   ditheringAtom,
   effectiveModeConfigAtom,
-  egxEnabledAtom
+  egxEnabledAtom,
+  NEW_PROJECT_DITHERING
 } from '@/app/store/config/config'
 import { activeRenderingPathCapabilitiesAtom } from '@/app/store/preview/rendering-path'
 import { rasterEnabledAtom } from '@/app/store/raster/raster'
@@ -148,6 +149,11 @@ export function DitheringControls({
             min={0}
             max={Math.round(getMaxDitheringIntensity(cfg.mode) * 100)}
             value={Math.round(cfg.intensity * 100)}
+            defaultValue={
+              cfg.mode === 'none'
+                ? undefined
+                : toSliderValue(getDefaultDitheringIntensity(cfg.mode))
+            }
             onChange={(val) => setCfg({ ...cfg, intensity: val / 100 })}
             step={1}
             disabled={disabled || cfg.mode === 'ylioluma2'}
@@ -207,6 +213,9 @@ export function DitheringControls({
                 min={0}
                 max={100}
                 value={Math.round((cfg.edgeAttenuation ?? 0) * 100)}
+                defaultValue={toSliderValue(
+                  NEW_PROJECT_DITHERING.edgeAttenuation
+                )}
                 onChange={(val) =>
                   setCfg({ ...cfg, edgeAttenuation: val / 100 })
                 }
@@ -218,6 +227,9 @@ export function DitheringControls({
                 min={0}
                 max={100}
                 value={Math.round((cfg.contrastThreshold ?? 1) * 100)}
+                defaultValue={toSliderValue(
+                  NEW_PROJECT_DITHERING.contrastThreshold
+                )}
                 // The top of the slider means no threshold, as in an old session.
                 onChange={(val) =>
                   setCfg({
@@ -234,6 +246,10 @@ export function DitheringControls({
       </Flex>
     </>
   )
+}
+
+function toSliderValue(value: number | undefined): number | undefined {
+  return value === undefined ? undefined : Math.round(value * 100)
 }
 
 type SettingSwitchProps = Readonly<{

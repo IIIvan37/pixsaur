@@ -71,6 +71,7 @@ export {
 export {
   colorSpaceAtom,
   ditheringAtom,
+  NEW_PROJECT_DITHERING,
   setColorSpaceAtom,
   setDitheringAtom
 } from './dithering'

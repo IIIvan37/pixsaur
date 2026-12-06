@@ -1,6 +1,6 @@
 # PLAN — Un tramage de graphiste
 
-**Date** : 2026-12-01 · **Statut** : cadrage clos, D0, D1, D1b, D4 et D2 livrées, D3 en cours · **Branches** : une par tranche, `feat/dithering-d<n>`
+**Date** : 2026-12-01 · **Statut** : cadrage clos, D0, D1, D1b, D4, D2 et D3 livrées, bouton ↺ en cours · **Branches** : une par tranche, `feat/dithering-d<n>`
 
 > Le tramage actuel applique la même règle partout : même matrice, même
 > diffusion, que le pixel soit dans un aplat ou sur un contour, en mode 0 ou en
@@ -124,8 +124,8 @@
     tampon et applique l'intensité avant de borner l'erreur) : PR à part ;
   - Ostromoukhov écrit encore à la main son test de bord et son index
     (`idx3 - xStep * 3 + w3`) ; justes aujourd'hui, mais le même piège.
-- **D3 en cours** (D-Q19), branche `feat/dithering-d3`, partie de `main`
-  après la PR #361 :
+- **D3 livrée par la PR #362** (D-Q19, mergée le 2026-12-02), branche
+  `feat/dithering-d3`, partie de `main` après la PR #361 :
   - fait : `srgbToOklab` (`space/oklab.ts`), `oklabDistance` dans
     `getDistanceFn` ; `findTwoClosest` (`metric/find-closest.ts`), repris
     par Yliluoma 2 ; `contrastStrengths` (`map/contrast-strength.ts`,
@@ -173,16 +173,22 @@
     `map/attenuation.ts` ;
   - `oklabDistance` convertit les deux couleurs à chaque appel : à revoir
     avant de proposer la métrique à l'utilisateur.
-- **Prochaine action** : suivre la PR #362 (D3) jusqu'au merge, puis
-  commencer le bouton ↺ ci-dessous. Rapport : `docs/features/sessions/`.
-- **Après la PR D3, PR à part** (demande de l'utilisateur, 2026-12-02) : un
-  bouton ↺ qui remet un curseur à sa valeur par défaut, comme
-  `TuningSlider`. Prop optionnelle `defaultValue` sur `PixsaurSlider`, ↺ dans
-  la ligne du libellé, visible seulement hors défaut. Curseurs : Intensité,
-  Atténuation sur les contours, Seuil de contraste (défauts d'un nouveau
-  projet) et chaque réglage de l'image (préréglage Neutre). Pas de bouton
-  sur Ligne, dimensions personnalisées, RVB. Branche partie de
-  `feat/dithering-d3`.
+- **Bouton ↺ en cours** (demande de l'utilisateur, 2026-12-02), branche
+  `feat/slider-reset`, partie de `main` après la PR #362 :
+  - `PixsaurSlider` prend une prop optionnelle `defaultValue`. Le ↺ est
+    dans la ligne du libellé, visible seulement hors défaut, désactivé avec
+    le curseur. Libellé repris du catalogue : « Réinitialiser à la valeur
+    par défaut » ;
+  - Intensité → défaut du mode (`getDefaultDitheringIntensity`) ; contours
+    et seuil de contraste → `NEW_PROJECT_DITHERING` (`store/config/
+    dithering.ts`, la valeur initiale de `ditheringAtom`). Une session
+    ancienne sans seuil montre le ↺, qui pose le seuil 0,3 ;
+  - réglages de l'image → `defaultAdjustments` (le préréglage Neutre),
+    canaux Rouge / Vert / Bleu compris. « Pas de bouton sur RVB » vise le
+    `RgbSlider` de l'éditeur de palette, pas ces canaux ;
+  - pas de bouton sur Ligne ni sur les dimensions personnalisées.
+- **Prochaine action** : vérifier le ↺ à l'œil dans `pnpm dev`, puis
+  `code-review` et la PR.
 
 ## Constat de départ
 
