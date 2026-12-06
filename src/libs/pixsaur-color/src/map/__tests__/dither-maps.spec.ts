@@ -48,15 +48,16 @@ describe('cachedDitherMaps', () => {
       )
     })
 
+    // On this step both spacings give the same contours: compare identity.
     it('computes again for another horizontal spacing', () => {
       const maps = cachedDitherMaps()
-      maps.edges(sideBySide(0, 255), WIDTH, { horizontalSpacing: 1 })
+      const first = maps.edges(sideBySide(0, 255), WIDTH, {
+        horizontalSpacing: 1
+      })
 
       expect(
         maps.edges(sideBySide(0, 255), WIDTH, { horizontalSpacing: 2 })
-      ).toEqual(
-        edgeStrengths(sideBySide(0, 255), WIDTH, { horizontalSpacing: 2 })
-      )
+      ).not.toBe(first)
     })
 
     it('computes again when the caller wrote into the last buffer', () => {
@@ -118,6 +119,22 @@ describe('cachedDitherMaps', () => {
 
       expect(maps.gaps(source, WIDTH, 2, palettes, distFn)).toEqual(
         contrastGaps(source, WIDTH, 2, palettes, distFn)
+      )
+    })
+
+    it('computes again for other masks of the same length', () => {
+      const maps = cachedDitherMaps()
+      maps.gaps(
+        step(60, 200),
+        WIDTH,
+        2,
+        constantPalettes(linePalette(greys, () => 0b110)),
+        redmean
+      )
+      const lowPair = constantPalettes(linePalette(greys, () => 0b011))
+
+      expect(maps.gaps(step(60, 200), WIDTH, 2, lowPair, redmean)).toEqual(
+        contrastGaps(step(60, 200), WIDTH, 2, lowPair, redmean)
       )
     })
 
