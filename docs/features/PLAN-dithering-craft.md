@@ -218,13 +218,13 @@
   ligne remplace le `NO_MASK` par pixel, et `gapsKey` décrit une seule fois
   la forme de la clé. 160 × 200 : ≈ 3,7 → 1,7 Mo par cache (2,2 Mo avec
   masques). `code-review` et `simplify` faits.
-- **Atelier tileset supprimé**, PR #367 (décision d'Ivan, 2026-12-06).
-  Le plan validé par Ivan et le détail sont dans le rapport
-  `2026-12-06-remove-tileset-workshop.md`. `code-review` et `simplify`
-  faits : `useSessionPersistence` reprend sa forme d'avant le tileset,
-  `forgetTilesetDatabase` part une fois dans `main.tsx`, à retirer en
-  1.16.0. Contrôle visuel fait par Ivan.
-- **Prochaine action** : merger la PR #367 sur l'accord d'Ivan.
+- **Atelier tileset supprimé**, livré par la PR #367 (décision d'Ivan,
+  2026-12-06). Le détail est dans les rapports
+  `2026-12-06-remove-tileset-workshop*.md`. `useSessionPersistence` reprend
+  sa forme d'avant le tileset. `forgetTilesetDatabase` part une fois dans
+  `main.tsx`, à retirer en 1.16.0.
+- **Prochaine action** : choisir l'étape suivante avec Ivan. La seule suite
+  notée est la PR à part sur le ↺ de `TuningSlider` ci-dessous.
 - **Suite possible, PR à part** : `TuningSlider` garde son propre ↺ (sans
   `disabled` ni `aria-label`, titre anglais hors Lingui). Il pourrait
   reprendre celui de `PixsaurSlider` si ce dernier affiche le ↺ sans ligne
