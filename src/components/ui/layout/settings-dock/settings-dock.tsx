@@ -23,7 +23,6 @@ export interface SettingsDockProps {
   readonly open: boolean
   readonly onClose: () => void
   readonly title: ReactNode
-  readonly icon?: IconName
   /** Accessible name of the panel itself. */
   readonly label: string
   /** Accessible name of the tab list. */
@@ -36,7 +35,6 @@ export function SettingsDock({
   open,
   onClose,
   title,
-  icon = 'GearIcon',
   label,
   tabsLabel,
   closeLabel,
@@ -67,7 +65,7 @@ export function SettingsDock({
     <aside className={styles.panel} aria-label={label}>
       <div className={styles.panelHeader}>
         <span className={styles.panelTitle}>
-          <Icon name={icon} /> {title}
+          <Icon name='GearIcon' /> {title}
         </span>
         <button
           type='button'

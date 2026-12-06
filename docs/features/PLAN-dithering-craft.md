@@ -253,8 +253,8 @@ Relevé du 2026-12-01 sur `main` (`5afa10a`).
   matrice carrée. `cpcPixelAspect` existait, mais seul le tileset s'en
   servait (supprimé le 2026-12-06 avec l'atelier tileset).
 - **Contours** : le tileset sautait le tramage sur un masque binaire de
-  contours (supprimé le 2026-12-06 avec l'atelier tileset). Le Sobel de l'atelier image est un réglage
-  d'image appliqué avant le crop (`src/app/store/image/image.ts:67`) : il ne
+  contours (supprimé le 2026-12-06 avec l'atelier tileset). Le Sobel de
+  l'atelier image est un réglage d'image appliqué avant le crop (`src/app/store/image/image.ts:67`) : il ne
   peut pas servir de masque au moment du tramage.
 - **Erreur bornée** : l'interrupteur « Correction diffusion (anti-bavure) »
   borne déjà l'erreur à ±64 et ramène le pixel dans la boîte de la palette
@@ -271,9 +271,8 @@ Relevé du 2026-12-01 sur `main` (`5afa10a`).
 ## Décisions
 
 - **D-Q1 — Chemin standard d'abord.** Les trois gestes s'appliquent au chemin
-  `mapAndDither`. Le chemin raster masque déjà la diffusion d'erreur. EGX,
-  Mode R et le tileset gardent leurs propres tramages et restent hors
-  périmètre. L'atelier tileset est supprimé depuis le 2026-12-06.
+  `mapAndDither`. Le chemin raster masque déjà la diffusion d'erreur. EGX
+  et Mode R gardent leurs propres tramages et restent hors périmètre.
 - **D-Q2 — CPU seulement.** La diffusion d'erreur est séquentielle et ne se
   porte pas en shader. Le tramage reste dans `pixsaur-color`, sans nouvelle
   méthode sur `ImageProcessor`.

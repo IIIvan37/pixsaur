@@ -18,4 +18,13 @@ describe('forgetTilesetDatabase', () => {
 
     expect(() => forgetTilesetDatabase()).not.toThrow()
   })
+
+  it('does not throw where the browser refuses access to IndexedDB', () => {
+    const deleteDatabase = vi.fn(() => {
+      throw new DOMException('opaque origin', 'SecurityError')
+    })
+    vi.stubGlobal('indexedDB', { deleteDatabase })
+
+    expect(() => forgetTilesetDatabase()).not.toThrow()
+  })
 })

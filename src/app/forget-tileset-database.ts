@@ -4,8 +4,14 @@ const TILESET_DATABASE = 'pixsaur-tileset'
 /**
  * Deletes the project the removed tileset workshop left in the browser.
  * Deleting a database that does not exist succeeds, so every start can call
- * it. Remove this once the users have had a few releases to start the app.
+ * it. Remove this in release 1.16.0: three releases after the removal.
  */
 export function forgetTilesetDatabase(): void {
-  globalThis.indexedDB?.deleteDatabase(TILESET_DATABASE)
+  try {
+    globalThis.indexedDB?.deleteDatabase(TILESET_DATABASE)
+  } catch {
+    // An opaque origin or a private mode can refuse IndexedDB with a
+    // synchronous throw. Nothing above App catches it, and the cleanup is
+    // not worth the app.
+  }
 }
