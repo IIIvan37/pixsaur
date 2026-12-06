@@ -117,7 +117,7 @@ export function createRasterPreviewImageData(
  * @param rasterChanges - Raster changes defining per-line palette modifications (without IDs)
  * @param ditheringConfig - Dithering mode and intensity from user config
  * @param nColors - Number of colors in the palette (4 for Mode 1, 16 for Mode 0)
- * @param ditherMaps - Contour and contrast maps; give a cache to keep them between previews
+ * @param ditherMaps - Contour and contrast maps, `cachedDitherMaps()` to keep them between previews
  * @returns Index buffer where each pixel contains its ink index (0-nColors)
  */
 export function applyDitheringWithRaster(

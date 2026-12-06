@@ -15,7 +15,6 @@ export interface DitherRasterInput {
   dithering: DitheringConfig
   modeConfig: { nColors: number; scaleX: number; scaleY: number }
   denoise: boolean
-  /** Contour and contrast maps; a cache keeps them between previews. */
   ditherMaps?: DitherMaps
 }
 

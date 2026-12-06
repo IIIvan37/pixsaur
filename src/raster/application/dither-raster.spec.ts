@@ -72,9 +72,10 @@ describe('ditherRaster', () => {
   })
 
   it('reads the contours from the dither maps it is given', () => {
+    const pixels = baseInput().optimization.preprocessedImage.data.length / 4
     const allContour: DitherMaps = {
-      edges: () => new Float32Array(32).fill(1),
-      gaps: () => new Float32Array(32)
+      edges: () => new Float32Array(pixels).fill(1),
+      gaps: () => new Float32Array(pixels)
     }
     const input = baseInput({
       dithering: { mode: 'floydSteinberg', intensity: 1, edgeAttenuation: 1 },

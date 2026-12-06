@@ -25,7 +25,7 @@ One row per extracted use-case.
 |----------|----------|-----------------|--------|------------|
 | `optimizeRaster` ✅ | `autoOptimizeRasterAtom` orchestration in `app/store/raster/raster-optimizer.ts` | `{ sourceImage, exportPalette, modeConfig, hardware, ditheringIntensity, existingChanges, resetChanges, maxChangesPerLine }` | `{ optimizationResult, changes, changesCount, linesAffected }` (total) | `IdGenerator` |
 | `renderRasterPreview` ✅ | the two duplicated render branches in `rasterPreviewImageAtom` (`app/store/raster/raster-preview.ts`) | `{ indexBuffer, changes, modeConfig: { width, height } }` | `ImageData \| null` (total) | `RasterRenderer` |
-| `ditherRaster` ✅ | the dithering block of `rasterIndexBufferAtom` (`app/store/raster/raster-index-buffer.ts`) | `{ optimization, dithering, modeConfig: { nColors, scaleX, scaleY }, denoise }` | `Uint8Array` ink indices (total) | — (pure; shares `prepareDitherSource` (`@/domain/cpc`) with `ditherImage`) |
+| `ditherRaster` ✅ | the dithering block of `rasterIndexBufferAtom` (`app/store/raster/raster-index-buffer.ts`) | `{ optimization, dithering, modeConfig: { nColors, scaleX, scaleY }, denoise, ditherMaps? }` — the atom gives one `cachedDitherMaps()` per store | `Uint8Array` ink indices (total) | — (pure; shares `prepareDitherSource` (`@/domain/cpc`) with `ditherImage`) |
 
 > Status: `optimizeRaster` is the first raster use-case (seeds the folder). A
 > pure, **synchronous** function: it derives the fixed global palette (Mode 0
