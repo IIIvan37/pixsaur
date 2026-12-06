@@ -143,14 +143,7 @@ export function DitheringControls({
           </Select>
         </Flex>
 
-        {/* No gap: each slider already ends with a --spacing-md margin, and
-            SettingSwitch gets the same one, so every control is spaced alike. */}
-        <Flex
-          direction='column'
-          gap={0}
-          align='stretch'
-          style={{ minWidth: '200px', flex: 1 }}
-        >
+        <div style={{ minWidth: '200px', flex: 1 }}>
           <PixsaurSlider
             label={<Trans>Intensité</Trans>}
             min={0}
@@ -249,7 +242,7 @@ export function DitheringControls({
               />
             </>
           )}
-        </Flex>
+        </div>
       </Flex>
     </>
   )
@@ -278,6 +271,8 @@ function SettingSwitch({
       direction='row'
       gap='0.5rem'
       align='center'
+      // Same bottom margin as PixsaurSlider (slider.module.css), so a switch
+      // and a slider are spaced alike in the column.
       style={{ marginBottom: 'var(--spacing-md)' }}
     >
       <Switch
