@@ -247,8 +247,9 @@ describe('PixsaurSlider', () => {
     const sliderThumb = document.querySelector(`.${styles.sliderThumb}`)
     expect(sliderThumb).toBeInTheDocument()
   })
+
   describe('reset to default', () => {
-    const resetName = 'Réinitialiser à la valeur par défaut'
+    const resetName = /réinitialiser à la valeur par défaut/i
 
     it('shows no reset button without a default value', () => {
       render(

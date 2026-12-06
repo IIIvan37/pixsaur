@@ -148,7 +148,7 @@ export function DitheringControls({
             label={<Trans>Intensité</Trans>}
             min={0}
             max={Math.round(getMaxDitheringIntensity(cfg.mode) * 100)}
-            value={Math.round(cfg.intensity * 100)}
+            value={toSliderValue(cfg.intensity)}
             defaultValue={
               cfg.mode === 'none'
                 ? undefined
@@ -212,7 +212,7 @@ export function DitheringControls({
                 label={<Trans>Atténuation sur les contours</Trans>}
                 min={0}
                 max={100}
-                value={Math.round((cfg.edgeAttenuation ?? 0) * 100)}
+                value={toSliderValue(cfg.edgeAttenuation ?? 0)}
                 defaultValue={toSliderValue(
                   NEW_PROJECT_DITHERING.edgeAttenuation
                 )}
@@ -226,7 +226,7 @@ export function DitheringControls({
                 label={<Trans>Seuil de contraste</Trans>}
                 min={0}
                 max={100}
-                value={Math.round((cfg.contrastThreshold ?? 1) * 100)}
+                value={toSliderValue(cfg.contrastThreshold ?? 1)}
                 defaultValue={toSliderValue(
                   NEW_PROJECT_DITHERING.contrastThreshold
                 )}
@@ -248,6 +248,8 @@ export function DitheringControls({
   )
 }
 
+function toSliderValue(value: number): number
+function toSliderValue(value: number | undefined): number | undefined
 function toSliderValue(value: number | undefined): number | undefined {
   return value === undefined ? undefined : Math.round(value * 100)
 }

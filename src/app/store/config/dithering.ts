@@ -23,8 +23,7 @@ export const colorSpaceAtom = atom<ColorSpace>('RGB')
 /**
  * Dithering of a new project: wide pixels (D1), applied in mode 0 only,
  * keeps the hue (D4), halves the dithering on edges (D2) and spares pixels
- * whose two closest colours are far apart (D3). The ↺ of the sliders sets
- * these values back.
+ * whose two closest colours are far apart (D3).
  */
 export const NEW_PROJECT_DITHERING: DitheringConfig = {
   ...DEFAULT_DITHERING_CONFIG,

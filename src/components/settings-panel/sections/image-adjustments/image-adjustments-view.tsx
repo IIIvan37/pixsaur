@@ -296,7 +296,7 @@ export function ImageAdjustmentsView({
         key={adj.key}
         disabled={disabled}
         value={value}
-        // The neutral preset is the defaults with nothing on top.
+        // The neutral preset adds nothing to these defaults.
         defaultValue={defaultAdjustments[adj.key]}
         min={adj.min}
         max={adj.max}

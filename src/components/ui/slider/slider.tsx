@@ -34,6 +34,7 @@ export default function PixsaurSlider({
   showTooltip = true
 }: Readonly<PixsaurSliderProps>) {
   const { _ } = useLingui()
+  const resetLabel = _(msg`Réinitialiser à la valeur par défaut`)
   const labelId = useId()
   const labelled = !hideLabel && label
   const [tooltipVisible, setTooltipVisible] = useState(false)
@@ -96,8 +97,8 @@ export default function PixsaurSlider({
               className={styles.resetButton}
               onClick={() => onChange(defaultValue)}
               disabled={disabled}
-              aria-label={_(msg`Réinitialiser à la valeur par défaut`)}
-              title={_(msg`Réinitialiser à la valeur par défaut`)}
+              aria-label={resetLabel}
+              title={resetLabel}
             >
               ↺
             </button>

@@ -221,7 +221,7 @@ describe('DitheringControls — contrast threshold', () => {
 })
 
 describe('DitheringControls — reset to the new project values', () => {
-  const RESET = { name: 'Réinitialiser à la valeur par défaut' }
+  const RESET = { name: /réinitialiser à la valeur par défaut/i }
 
   it('shows no reset button on a new project', () => {
     renderControls(seedStore(0))
