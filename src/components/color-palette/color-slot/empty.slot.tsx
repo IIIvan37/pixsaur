@@ -20,8 +20,7 @@ export type EmptySlotButtonProps = {
   readonly colorOptionRefs: React.RefObject<(HTMLButtonElement | null)[]>
   readonly locked: boolean
   readonly onToggleLock: (idx: number) => void
-  /** Which CPC picks the colour — passed down, not read from an atom, so the
-      slot follows the workshop that renders it. */
+  /** Which CPC picks the colour. */
   readonly hardware: CPCHardware
 }
 

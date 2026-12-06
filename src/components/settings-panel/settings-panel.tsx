@@ -1,5 +1,5 @@
 /**
- * The image workshop's settings: its six tabs, poured into the shared dock.
+ * The settings: six tabs, placed in the dock.
  *
  * The dock (size, sticky behaviour, overlay below the lg breakpoint) lives in
  * `components/ui/layout/settings-dock`; this file only says what goes in it.

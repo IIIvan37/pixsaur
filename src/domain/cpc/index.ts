@@ -51,7 +51,6 @@ export {
   type CpcModeConfig,
   type CpcModeKey,
   type CustomDimensions,
-  cpcPixelAspect,
   type DimensionPreset,
   hasWidePixels,
   type PixelMode,

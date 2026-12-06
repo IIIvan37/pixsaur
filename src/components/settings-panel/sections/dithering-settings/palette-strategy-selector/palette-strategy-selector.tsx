@@ -15,11 +15,8 @@ import {
   PaletteStrategySelectorView
 } from './palette-strategy-selector-view'
 
-/**
- * The 12 strategies, labelled once. Exported because the tileset workshop
- * offers the same list (Q33) and a second transcription would drift.
- */
-export const getPaletteStrategies = (
+/** The 12 strategies, labelled once. */
+const getPaletteStrategies = (
   _: (message: { id: string; message?: string }) => string
 ): readonly PaletteStrategyOption[] =>
   [

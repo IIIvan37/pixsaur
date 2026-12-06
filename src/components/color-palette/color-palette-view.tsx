@@ -37,8 +37,7 @@ function vectorToCPCColor(vector: Vector, index: number): CPCColor {
  *   slot is never empty; the button is then not offered.
  * @property fullPalette - Array of all available colors
  * @property hardware - Which CPC picks the colours: the classic 27-colour grid
- *   or the Plus RGB sliders. A prop, not an atom, so a second workshop can pass
- *   its own machine rather than the image workshop's.
+ *   or the Plus RGB sliders.
  */
 export type ColorPaletteViewProps = {
   readonly slots: PaletteSlot[]

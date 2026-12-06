@@ -213,13 +213,18 @@
   dérivé sans dépendance). `ditherRaster` et `applyDitheringWithRaster`
   exigent `ditherMaps`. 160 × 200, FS, 16 couleurs, 50 changements raster,
   contours et seuil : 17,5 → 10,5 ms par aperçu (médiane sur 20).
-- **Mémoire des clés**, branche `perf/dither-map-key-memory` (empilée sur
-  #365) : clé en deux parts, pixels en `Float32Array` (copie exacte) et
-  reste en `Float64Array`. Un drapeau par ligne remplace le `NO_MASK` par
-  pixel. 160 × 200 : ≈ 3,7 → 1,7 Mo par cache (2,2 Mo avec masques).
-  `code-review` lancé, `simplify` non lancé, PR non ouverte.
-- **Prochaine action** : merge de #365 (CI verte requise), puis rebase de
-  `perf/dither-map-key-memory` sur `main`, `simplify`, gate, PR.
+- **Mémoire des clés**, PR #366 : clé en deux parts, pixels en
+  `Float32Array` (copie exacte) et reste en `Float64Array`. Un drapeau par
+  ligne remplace le `NO_MASK` par pixel, et `gapsKey` décrit une seule fois
+  la forme de la clé. 160 × 200 : ≈ 3,7 → 1,7 Mo par cache (2,2 Mo avec
+  masques). `code-review` et `simplify` faits.
+- **Atelier tileset supprimé**, PR #367 (décision d'Ivan, 2026-12-06).
+  Le plan validé par Ivan et le détail sont dans le rapport
+  `2026-12-06-remove-tileset-workshop.md`. `code-review` et `simplify`
+  faits : `useSessionPersistence` reprend sa forme d'avant le tileset,
+  `forgetTilesetDatabase` part une fois dans `main.tsx`, à retirer en
+  1.16.0. Contrôle visuel fait par Ivan.
+- **Prochaine action** : merger la PR #367 sur l'accord d'Ivan.
 - **Suite possible, PR à part** : `TuningSlider` garde son propre ↺ (sans
   `disabled` ni `aria-label`, titre anglais hors Lingui). Il pourrait
   reprendre celui de `PixsaurSlider` si ce dernier affiche le ↺ sans ligne
@@ -244,12 +249,11 @@ Relevé du 2026-12-01 sur `main` (`5afa10a`).
   (`dither-image.ts:33`).
 - **Le mode 0 n'est connu d'aucun tramage.** Les matrices Bayer sont carrées
   (`map-and-dither.ts:7-57`) et `applyBayerDither` (`:480`) suppose une
-  matrice carrée. `cpcPixelAspect` existe (`src/domain/cpc/mode-config.ts:155`)
-  mais seul le tileset s'en sert.
-- **Contours** : le tileset saute déjà le tramage sur un masque binaire de
-  contours (`src/libs/pixsaur-tileset/src/edge-mask.ts:20`, utilisé à
-  `convert-tileset.ts:488`). Le Sobel de l'atelier image est un réglage
-  d'image appliqué avant le crop (`src/app/store/image/image.ts:67`) : il ne
+  matrice carrée. `cpcPixelAspect` existait, mais seul le tileset s'en
+  servait (supprimé le 2026-12-06 avec l'atelier tileset).
+- **Contours** : le tileset sautait le tramage sur un masque binaire de
+  contours (supprimé le 2026-12-06 avec l'atelier tileset). Le Sobel de
+  l'atelier image est un réglage d'image appliqué avant le crop (`src/app/store/image/image.ts:67`) : il ne
   peut pas servir de masque au moment du tramage.
 - **Erreur bornée** : l'interrupteur « Correction diffusion (anti-bavure) »
   borne déjà l'erreur à ±64 et ramène le pixel dans la boîte de la palette
@@ -266,9 +270,8 @@ Relevé du 2026-12-01 sur `main` (`5afa10a`).
 ## Décisions
 
 - **D-Q1 — Chemin standard d'abord.** Les trois gestes s'appliquent au chemin
-  `mapAndDither`. Le chemin raster masque déjà la diffusion d'erreur. EGX,
-  Mode R et le tileset gardent leurs propres tramages et restent hors
-  périmètre.
+  `mapAndDither`. Le chemin raster masque déjà la diffusion d'erreur. EGX
+  et Mode R gardent leurs propres tramages et restent hors périmètre.
 - **D-Q2 — CPU seulement.** La diffusion d'erreur est séquentielle et ne se
   porte pas en shader. Le tramage reste dans `pixsaur-color`, sans nouvelle
   méthode sur `ImageProcessor`.

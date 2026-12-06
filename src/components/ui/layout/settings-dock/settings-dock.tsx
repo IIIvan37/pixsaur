@@ -1,11 +1,9 @@
 /**
- * The docked settings panel, as a shell both workshops fill.
+ * The docked settings panel.
  *
  * It sits in the layout flow next to the workspace so the live result stays
  * visible while settings are open, and becomes a full-height overlay below the
- * lg breakpoint (see `settings-dock.module.css`). What differs between the
- * image workshop and the tileset one is the tab list and the atom that opens
- * it — everything else, size and behaviour, is defined once here.
+ * lg breakpoint (see `settings-dock.module.css`).
  */
 
 import type { ComponentType, ReactNode } from 'react'
@@ -25,7 +23,6 @@ export interface SettingsDockProps {
   readonly open: boolean
   readonly onClose: () => void
   readonly title: ReactNode
-  readonly icon?: IconName
   /** Accessible name of the panel itself. */
   readonly label: string
   /** Accessible name of the tab list. */
@@ -38,7 +35,6 @@ export function SettingsDock({
   open,
   onClose,
   title,
-  icon = 'GearIcon',
   label,
   tabsLabel,
   closeLabel,
@@ -69,7 +65,7 @@ export function SettingsDock({
     <aside className={styles.panel} aria-label={label}>
       <div className={styles.panelHeader}>
         <span className={styles.panelTitle}>
-          <Icon name={icon} /> {title}
+          <Icon name='GearIcon' /> {title}
         </span>
         <button
           type='button'
