@@ -1,5 +1,6 @@
 import { buildWeightedHistogram } from '../histogram'
 import { mapAndDither } from '../map'
+import { cachedDitherMaps } from '../map/dither-maps'
 import {
   type DistanceFn,
   type DistanceMetric,
@@ -192,6 +193,10 @@ export function createQuantizer({
     return out.slice(0, limit)
   }
 
+  // The quantizer outlives the dithering settings: a slider move reuses the
+  // contour and contrast maps of the previous preview.
+  const ditherMaps = cachedDitherMaps()
+
   return {
     quantize: reducePalette,
     dither(
@@ -207,7 +212,8 @@ export function createQuantizer({
         reducedPalette,
         dithering,
         'RGB',
-        sourceColorMapping
+        sourceColorMapping,
+        ditherMaps
       )
     }
   }
