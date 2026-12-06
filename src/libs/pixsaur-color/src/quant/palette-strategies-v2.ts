@@ -1426,7 +1426,7 @@ function findBestCombinationV2(
  * Plafond de candidats d'une recherche combinatoire, jamais sous le nombre de
  * pens demandés : `kCombinationsV2(n, k)` ne rend aucune combinaison quand
  * `k > n`, et la stratégie renverrait une palette vide. Un mode 0 qui demande
- * 15 pens passe au-dessus des plafonds fixés ici — l'atelier tileset le fait.
+ * 15 pens passe au-dessus des plafonds fixés ici.
  */
 function combinatorialCap(cap: number, needed: number): number {
   return Math.max(cap, needed)

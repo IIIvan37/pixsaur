@@ -1,11 +1,9 @@
 /**
- * The docked settings panel, as a shell both workshops fill.
+ * The docked settings panel.
  *
  * It sits in the layout flow next to the workspace so the live result stays
  * visible while settings are open, and becomes a full-height overlay below the
- * lg breakpoint (see `settings-dock.module.css`). What differs between the
- * image workshop and the tileset one is the tab list and the atom that opens
- * it — everything else, size and behaviour, is defined once here.
+ * lg breakpoint (see `settings-dock.module.css`).
  */
 
 import type { ComponentType, ReactNode } from 'react'

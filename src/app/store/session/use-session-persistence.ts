@@ -1,10 +1,10 @@
-import { useDebouncedPersistence } from '@/app/store/workshop/use-debounced-persistence'
 import {
   captureSessionAtom,
   loadSnapshot,
   persistSnapshot,
   restoreSessionAtom
 } from './session'
+import { useDebouncedPersistence } from './use-debounced-persistence'
 
 const storage = { load: loadSnapshot, save: persistSnapshot }
 

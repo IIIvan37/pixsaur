@@ -16,7 +16,7 @@ function wrapperOf(atoms: ReturnType<typeof createStore>) {
 }
 
 describe('useDebouncedPersistence', () => {
-  it('reopens the workshop on what was saved', async () => {
+  it('reopens on what was saved', async () => {
     const atoms = createStore()
 
     renderHook(
@@ -32,27 +32,8 @@ describe('useDebouncedPersistence', () => {
     await waitFor(() => expect(atoms.get(stateAtom)).toBe('saved'))
   })
 
-  it('leaves alone what the user put there first', async () => {
-    const atoms = createStore()
-    atoms.set(stateAtom, 'theirs')
-
-    renderHook(
-      () =>
-        useDebouncedPersistence({
-          capture: stateAtom,
-          restore: restoreAtom,
-          storage: { load: () => 'saved', save: () => {} },
-          keepLiveState: true
-        }),
-      { wrapper: wrapperOf(atoms) }
-    )
-
-    await waitFor(() => expect(atoms.get(stateAtom)).toBe('theirs'))
-  })
-
-  // The image session's own shape: its capture is never null, so it takes back
-  // what was saved rather than protecting the default it starts on.
-  it('takes back what was saved when the workshop is never empty', async () => {
+  // The image session's own shape: its capture is never null.
+  it('takes back what was saved when the state is never empty', async () => {
     const atoms = createStore()
     const neverEmpty = atom('default')
     const putBack = atom(null, (_get, set, saved: string) =>
@@ -94,7 +75,7 @@ describe('useDebouncedPersistence', () => {
     })
   })
 
-  it('never writes back an empty workshop', async () => {
+  it('never writes back an empty state', async () => {
     const atoms = createStore()
     const save = vi.fn()
 

@@ -13,28 +13,10 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/components/color-palette/color-grid/color-grid-view.tsx:65
-#~ msgid "{0} (utilisée)"
-#~ msgstr "{0} (verwendet)"
-
 #. placeholder {0}: images.length
 #: src/components/dsk-workspace/dsk-workspace-view.tsx:166
 msgid "{0} image(s) ready to export"
 msgstr "{0} Bild(er) bereit zum Exportieren"
-
-#: src/components/dsk-workspace/dsk-workspace.tsx:213
-#~ msgid "{0} remaining"
-#~ msgstr "{0} verbleibend"
-
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:84
-#~ msgid "{0} tuiles uniques sur {1}, {2} pens"
-#~ msgstr "{0} einzigartige Kacheln von {1}, {2} Stifte"
-
-#. placeholder {0}: candidate.uniqueTiles
-#. placeholder {1}: percent(candidate.duplicateRate)
-#: src/app/components/tileset-workshop/tileset-grid-panel.tsx:124
-msgid "{0} tuiles uniques, {1} de doublons"
-msgstr "{0} einzigartige Kacheln, {1} Duplikate"
 
 #: src/components/manual-edits-warning/manual-edits-warning.tsx:44
 msgid "{editCount} pixel(s) modifié(s) manuellement. Modifier les paramètres peut affecter ces modifications."
@@ -64,10 +46,6 @@ msgstr "640×200, bis zu 4 Farben (INK 0-1 zwischen Modi geteilt)"
 msgid "A new version of Pixsaur is available. Click below to download and install it automatically."
 msgstr "Eine neue Version von Pixsaur ist verfügbar. Klicken Sie unten, um sie automatisch herunterzuladen und zu installieren."
 
-#: src/components/updater/updater.tsx:112
-#~ msgid "A new version of Pixsaur is available. Update now to get the latest features and improvements."
-#~ msgstr "Eine neue Version von Pixsaur ist verfügbar. Aktualisieren Sie jetzt, um die neuesten Funktionen und Verbesserungen zu erhalten."
-
 #: src/components/toaster/toaster.tsx:30
 msgid "Accélération GPU indisponible — basculement sur le processeur CPU (plus lent)."
 msgstr "GPU-Beschleunigung nicht verfügbar – Wechsel zum CPU-Prozessor (langsamer)."
@@ -76,16 +54,12 @@ msgstr "GPU-Beschleunigung nicht verfügbar – Wechsel zum CPU-Prozessor (langs
 msgid "Active le mode raster pour utiliser des palettes optimisées par ligne."
 msgstr "Aktivieren Sie den Raster-Modus, um linienoptimierte Paletten zu verwenden."
 
-#: src/components/raster-panel/raster-panel-view.tsx:265
-#~ msgid "Activer l'aperçu raster"
-#~ msgstr "Raster-Vorschau aktivieren"
-
 #: src/components/settings-panel/sections/dithering-settings/dithering-settings-view.tsx:235
 msgid "Activer le lissage horizontal"
 msgstr "Horizontale Glättung aktivieren"
 
 #. js-lingui-explicit-id
-#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:194
+#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:191
 msgid "palette.strategy.adaptive.label"
 msgstr "Adaptiv"
 
@@ -97,23 +71,7 @@ msgstr "Aktuelles konvertiertes Bild zum DSK-Arbeitsbereich hinzufügen"
 msgid "Add Current Image"
 msgstr "Aktuelles Bild hinzufügen"
 
-#: src/components/export-panel/dsk-files-manager.tsx:125
-#~ msgid "Add Empty"
-#~ msgstr "Leer hinzufügen"
-
-#: src/components/export-panel/dsk-files-manager.tsx:104
-#~ msgid "Additional DSK Files"
-#~ msgstr "Zusätzliche DSK-Dateien"
-
-#: src/app/components/main-content/main-content.tsx:12
-#~ msgid "Adjustments, Source & Preview"
-#~ msgstr "Anpassungen, Quelle & Vorschau"
-
-#: src/app/components/tileset-workshop/tileset-render-panel.tsx:82
-msgid "Adoucir les escaliers"
-msgstr "Treppen glätten"
-
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:243
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:244
 msgid "Adoucit l'image avec un flou gaussien (0 = off, 1 = maximum)"
 msgstr "Weichzeichnet das Bild mit Gaußscher Unschärfe (0 = aus, 1 = maximum)"
 
@@ -129,23 +87,19 @@ msgstr "Hilfe und Tastenkürzel"
 msgid "Ajouter un changement"
 msgstr "Änderung hinzufügen"
 
-#: src/components/raster-panel/raster-panel-view.tsx:318
-#~ msgid "Ajouter une plage"
-#~ msgstr "Bereich hinzufügen"
-
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:93
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:94
 msgid "Ajuste la clarté globale de l'image"
 msgstr "Passt die globale Helligkeit des Bildes an"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:102
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:103
 msgid "Ajuste la différence entre les tons clairs et foncés"
 msgstr "Passt den Unterschied zwischen hellen und dunklen Tönen an"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:192
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:193
 msgid "Ajuste uniquement les zones claires de l'image"
 msgstr "Passt nur die hellen Bereiche des Bildes an"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:200
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:201
 msgid "Ajuste uniquement les zones sombres de l'image"
 msgstr "Passt nur die dunklen Bereiche des Bildes an"
 
@@ -165,7 +119,6 @@ msgstr "Zeilenweise Moduswechsel. EGX1: 320×200 16 Farben. EGX2: 640×200 4 Far
 msgid "Annuler"
 msgstr "Abbrechen"
 
-#: src/app/components/tileset-workshop/tileset-edit-panel.tsx:174
 #: src/components/preview-editor/editor-toolbar/editor-toolbar-view.tsx:47
 msgid "Annuler (Ctrl+Z)"
 msgstr "Rückgängig (Strg+Z)"
@@ -173,10 +126,6 @@ msgstr "Rückgängig (Strg+Z)"
 #: src/components/preview-editor/help-button/help-button.tsx:59
 msgid "Annuler et fermer"
 msgstr "Abbrechen und schließen"
-
-#: src/components/image-controls/image-controls-view.tsx:119
-#~ msgid "Anti-Aliasing"
-#~ msgstr "Kantenglättung"
 
 #: src/components/settings-panel/sections/hardware-settings/mode-r-settings.tsx:131
 msgid "Anti-flicker"
@@ -194,10 +143,6 @@ msgstr "Wendet horizontale Glättung an, um Pixelartefakte zu reduzieren. Im Ras
 msgid "Appliquer"
 msgstr "Anwenden"
 
-#: src/app/components/tileset-workshop/tileset-grid-panel.tsx:110
-msgid "Appliquer ce décalage"
-msgstr "Diesen Versatz anwenden"
-
 #: src/components/preview-editor/help-button/help-button.tsx:57
 msgid "Appliquer les modifications"
 msgstr "Änderungen anwenden"
@@ -206,14 +151,9 @@ msgstr "Änderungen anwenden"
 msgid "Assemblez une image disque DSK multi-fichiers compatible avec les émulateurs et le matériel CPC réel."
 msgstr "Erstellen Sie ein DSK-Disk-Image mit mehreren Dateien, kompatibel mit Emulatoren und echter CPC-Hardware."
 
-#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:206
+#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:212
 msgid "Atténuation sur les contours"
 msgstr "Abschwächung an Konturen"
-
-#: src/app/components/tileset-workshop/tileset-edit-panel.tsx:121
-#: src/app/components/tileset-workshop/tileset-render-panel.tsx:58
-msgid "Aucun"
-msgstr "Keines"
 
 #: src/components/settings-panel/sections/raster-settings/raster-panel-view.tsx:369
 msgid "Aucun changement raster défini."
@@ -227,22 +167,6 @@ msgstr "Keine Raster-Änderungen generiert. Das Bild verwendet bereits optimale 
 msgid "Aucune image traitée"
 msgstr "Kein verarbeitetes Bild"
 
-#: src/components/raster-panel/raster-panel-view.tsx:330
-#~ msgid "Aucune plage raster définie."
-#~ msgstr "Keine Raster-Bereiche definiert."
-
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:29
-msgid "Aucune tuile entière n'entre dans la grille déclarée."
-msgstr "Keine ganze Kachel passt in das angegebene Raster."
-
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:154
-msgid "Aucune tuile ne perd de couleur."
-msgstr "Keine Kachel verliert eine Farbe."
-
-#: src/app/components/tileset-workshop/tileset-map-view.tsx:192
-msgid "Aucune tuile vide"
-msgstr "Keine leere Kachel"
-
 #: src/components/settings-panel/sections/resize-settings/resize-settings-view.tsx:68
 msgid "Auto (Smart CPC adapt)"
 msgstr "Auto (intelligente CPC-Anpassung)"
@@ -251,34 +175,30 @@ msgstr "Auto (intelligente CPC-Anpassung)"
 msgid "Auto: redimensionne pour que l'image tienne entièrement (recommandé). Cover: remplit les dimensions cibles en rognant l'excédent. Origin: conserve la taille originale (pixel-perfect)."
 msgstr "Auto: Skaliert das Bild vollständig (empfohlen). Cover: Füllt die Zielgröße und schneidet Überschuss ab. Origin: Behält Originalgröße bei (pixelgenau)."
 
-#: src/components/settings-panel/sections/resize-settings/resize-settings-view.tsx:40
-#~ msgid "Auto: redimensionnement intelligent avec correction du ratio CPC (recommandé). Origin: conserve la taille de sélection originale (pixel-perfect, pas de mise à l'échelle)."
-#~ msgstr "Auto: Intelligente Größenänderung mit CPC-Verhältniskorrektur (empfohlen). Origin: Behält die ursprüngliche Auswahlgröße bei (pixelgenau, keine Skalierung)."
-
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:146
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:147
 msgid "Balance bleu/orange (-100 = froid, +100 = chaud)"
 msgstr "Blau/Orange-Balance (-100 = kalt, +100 = warm)"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:156
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:157
 msgid "Balance vert/magenta pour corriger les dominantes de couleur"
 msgstr "Grün/Magenta-Balance zur Korrektur von Farbstichen"
 
 #. js-lingui-explicit-id
-#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:119
+#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:116
 msgid "palette.strategy.balanced-score-max.label"
 msgstr "Score Kontrast Max"
 
 #. js-lingui-explicit-id
-#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:95
+#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:92
 msgid "palette.strategy.frequency-max.desc"
 msgstr "Ausgewogene Frequenz (60%) und Vielfalt (40%)"
 
 #. js-lingui-explicit-id
-#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:104
+#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:101
 msgid "palette.strategy.balanced-score-balanced.label"
 msgstr "Ausgewogener Score"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:84
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:85
 #: src/components/ui/rgb-slider/rgb-slider.tsx:60
 msgid "Bleu"
 msgstr "Blau"
@@ -291,41 +211,9 @@ msgstr "Kontinuitätsbonus"
 msgid "Box"
 msgstr "Box"
 
-#: src/app/components/tileset-workshop/tileset-grid-panel.tsx:84
-msgid "Budget de tuiles"
-msgstr "Kachelbudget"
-
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:38
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:39
 msgid "Canaux RGB"
 msgstr "RGB-Kanäle"
-
-#: src/app/components/tileset-workshop/tileset-map-view.tsx:153
-msgid "Case survolée"
-msgstr "Überfahrene Zelle"
-
-#: src/app/components/tileset-workshop/tileset-map-view.tsx:158
-msgid "Case vide"
-msgstr "Leere Zelle"
-
-#: src/app/components/tileset-workshop/tileset-map-view.tsx:166
-msgid "cases"
-msgstr "Zellen"
-
-#: src/app/components/tileset-workshop/tileset-project-actions.tsx:18
-msgid "Ce fichier n'est pas un projet d'atelier."
-msgstr "Diese Datei ist kein Werkstatt-Projekt."
-
-#: src/app/components/tileset-workshop/tileset-project-actions.tsx:17
-msgid "Ce fichier ne se laisse pas lire."
-msgstr "Diese Datei lässt sich nicht lesen."
-
-#: src/app/components/tileset-workshop/tileset-project-actions.tsx:20
-msgid "Ce projet est incomplet : la planche ne se relit pas."
-msgstr "Dieses Projekt ist unvollständig: Die Vorlage lässt sich nicht mehr lesen."
-
-#: src/app/components/tileset-workshop/tileset-project-actions.tsx:19
-msgid "Ce projet vient d'une autre version de l'atelier."
-msgstr "Dieses Projekt stammt aus einer anderen Version der Werkstatt."
 
 #: src/components/settings-panel/sections/resize-settings/resize-settings-view.tsx:141
 msgid "Centrage de l'image"
@@ -350,10 +238,6 @@ msgstr "Raster-Änderungen"
 #: src/app/components/source-section.tsx:73
 msgid "Changer d'image"
 msgstr "Bild ändern"
-
-#: src/app/components/tileset-workshop/tileset-source-panel.tsx:40
-msgid "Changer de planche"
-msgstr "Blatt wechseln"
 
 #: src/components/settings-panel/sections/hardware-settings/egx-settings.tsx:188
 #: src/components/settings-panel/sections/hardware-settings/mode-r-settings.tsx:183
@@ -380,21 +264,9 @@ msgstr "Klassisch"
 msgid "Classique: ancien redimensionnement (espace gamma). Les autres rééchantillonnent en lumière linéaire — Lanczos-2: plus net; Tent: intermédiaire; Box: le plus doux."
 msgstr "Klassisch: alte Größenänderung (Gamma-Raum). Die anderen resampeln im linearen Licht — Lanczos-2: schärfer; Tent: dazwischen; Box: am weichsten."
 
-#: src/components/dsk-workspace/dsk-workspace.tsx:77
-#~ msgid "Clear"
-#~ msgstr "Leeren"
-
-#: src/components/dsk-workspace/dsk-workspace.tsx:75
-#~ msgid "Clear all images from workspace"
-#~ msgstr "Alle Bilder aus dem Arbeitsbereich entfernen"
-
 #: src/components/image-preview/image-preview.tsx:137
 msgid "Cliquer pour ouvrir dans un nouvel onglet"
 msgstr "Klicken Sie, um in einem neuen Tab zu öffnen"
-
-#: src/components/image-preview/image-preview.tsx:134
-#~ msgid "Cliquer pour ouvrir en plein écran dans un nouvel onglet"
-#~ msgstr "Klicken Sie hier, um in einem neuen Tab im Vollbildmodus zu öffnen"
 
 #: src/components/image-upload/image-upload-view.tsx:214
 msgid "Cliquez pour sélectionner une image"
@@ -408,14 +280,6 @@ msgstr "Horizontaler Fehlerkoeffizient"
 msgid "Coefficient d'erreur verticale"
 msgstr "Vertikaler Fehlerkoeffizient"
 
-#: src/app/components/tileset-workshop/tileset-render-panel.tsx:48
-msgid "Colonnes choisies une à une"
-msgstr "Spalten einzeln gewählt"
-
-#: src/components/dsk-workspace/dsk-workspace.tsx:187
-#~ msgid "Color {i}: {color}"
-#~ msgstr "Farbe {i}: {color}"
-
 #: src/components/dsk-workspace/dsk-workspace.tsx:83
 msgid "Color {index}: {color}"
 msgstr "Farbe {index}: {color}"
@@ -423,14 +287,6 @@ msgstr "Farbe {index}: {color}"
 #: src/components/settings-panel/sections/hardware-settings/egx-settings.tsx:112
 msgid "Combined"
 msgstr "Kombiniert"
-
-#: src/app/components/tileset-workshop/tileset-edit-panel.tsx:120
-msgid "Comme la planche"
-msgstr "Wie die Kachelkarte"
-
-#: src/app/components/tileset-workshop/tileset-map-view.tsx:128
-msgid "Comparer avec la source"
-msgstr "Mit der Quelle vergleichen"
 
 #: src/components/export-panel/export-config-dialog.tsx:98
 msgid "Configuration de l'export"
@@ -444,27 +300,27 @@ msgstr "Dithering-Konfiguration"
 msgid "Contenu du ZIP"
 msgstr "ZIP-Inhalt"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:253
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:254
 msgid "Contours"
 msgstr "Kanten"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:100
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:101
 msgid "Contraste"
 msgstr "Kontrast"
 
-#: src/app/app.tsx:161
+#: src/app/app.tsx:162
 msgid "Convertisseur d'images Amstrad CPC"
 msgstr "Amstrad CPC Bildkonverter"
 
-#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:163
+#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:169
 msgid "Correction diffusion (anti-bavure)"
 msgstr "Diffusionskorrektur (gegen Verschmieren)"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:168
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:169
 msgid "Correction non-linéaire de la luminosité (0.1-3.0, 1.0 = neutre)"
 msgstr "Nichtlineare Helligkeitskorrektur (0.1-3.0, 1.0 = neutral)"
 
-#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:175
+#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:181
 msgid "Correction ordonnée (amplitude adaptative + skip exact)"
 msgstr "Geordnete Korrektur (adaptive Amplitude + Exaktübereinstimmung überspringen)"
 
@@ -473,7 +329,7 @@ msgstr "Geordnete Korrektur (adaptive Amplitude + Exaktübereinstimmung überspr
 msgid "Couleur"
 msgstr "Farbe"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:43
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:44
 msgid "Couleur & Température"
 msgstr "Farbe & Temperatur"
 
@@ -490,7 +346,7 @@ msgid "Cover (Crop to fill)"
 msgstr "Cover (Zuschneiden zum Füllen)"
 
 #. js-lingui-explicit-id
-#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:44
+#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:41
 msgid "palette.strategy.coverage-aware.label"
 msgstr "Abdeckungsoptimiert"
 
@@ -506,34 +362,13 @@ msgstr "CPC-Hardware"
 msgid "CPC Pixel Mode"
 msgstr "CPC-Pixelmodus"
 
-#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:197
+#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:203
 msgid "Débruitage avant tramage"
 msgstr "Entrauschen vor dem Dithering"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:221
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:222
 msgid "Débruitage qui préserve les contours (0 = off, 1-3 = force)"
 msgstr "Rauschunterdrückung mit Kantenschutz (0 = aus, 1-3 = Stärke)"
-
-#: src/components/raster-panel/raster-panel-view.tsx:90
-#~ msgid "Début"
-#~ msgstr "Start"
-
-#: src/app/components/tileset-workshop/tileset-grid-panel.tsx:98
-msgid "Décalage suggéré"
-msgstr "Vorgeschlagener Versatz"
-
-#: src/app/components/tileset-workshop/tileset-grid-panel.tsx:79
-msgid "Décalage X"
-msgstr "Versatz X"
-
-#: src/app/components/tileset-workshop/tileset-grid-panel.tsx:80
-msgid "Décalage Y"
-msgstr "Versatz Y"
-
-#: src/app/components/tileset-workshop/tileset-geometry-panel.tsx:88
-#: src/app/components/tileset-workshop/tileset-geometry-panel.tsx:90
-msgid "Déformation"
-msgstr "Verzerrung"
 
 #: src/components/settings-panel/sections/hardware-settings/mode-r-settings.tsx:146
 msgid "Delta luminance max"
@@ -556,11 +391,7 @@ msgstr "Deaktiviert wenn Distinct-Mapping aktiv ist, um exakte Farben zu erhalte
 msgid "Détecte automatiquement les images avec peu de couleurs (C64, ZX Spectrum, etc.) et préserve toutes les couleurs distinctes."
 msgstr "Erkennt automatisch Bilder mit wenigen Farben (C64, ZX Spectrum usw.) und behält alle unterschiedlichen Farben bei."
 
-#: src/app/components/tileset-workshop/tileset-source-panel.tsx:57
-msgid "détectée."
-msgstr "erkannt."
-
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:255
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:256
 msgid "Détection des contours (0 = off, 1 = contours uniquement)"
 msgstr "Kantenerkennung (0 = aus, 1 = nur Kanten)"
 
@@ -573,16 +404,10 @@ msgstr "Entsperren"
 msgid "Différence de luminance maximale autorisée entre les couleurs alternées"
 msgstr "Maximal erlaubte Luminanzdifferenz zwischen abwechselnden Farben"
 
-#: src/app/components/tileset-workshop/tileset-edit-panel.tsx:124
-#: src/app/components/tileset-workshop/tileset-render-panel.tsx:61
-msgid "Diffusion d'erreur"
-msgstr "Fehlerdiffusion"
-
 #: src/components/settings-panel/sections/hardware-settings/hardware-settings-view.tsx:195
 msgid "Dimension Preset"
 msgstr "Dimensionsvoreinstellung"
 
-#: src/app/components/tileset-workshop/tileset-source-panel.tsx:46
 #: src/components/info-bar/info-bar.tsx:113
 #: src/components/settings-panel/sections/hardware-settings/hardware-settings-view.tsx:183
 msgid "Dimensions"
@@ -591,10 +416,6 @@ msgstr "Abmessungen"
 #: src/components/settings-panel/settings-panel.tsx:57
 msgid "Disque"
 msgstr "Diskette"
-
-#: src/components/export-panel/export-config-dialog.tsx:156
-#~ msgid "Disquette DSK (image écran)"
-#~ msgstr "DSK-Diskette (Bildschirmabbild)"
 
 #: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:267
 msgid "Distance de continuité"
@@ -605,21 +426,13 @@ msgid "Dithering"
 msgstr "Dithering"
 
 #. js-lingui-explicit-id
-#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:59
+#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:56
 msgid "palette.strategy.dithering-aware.label"
 msgstr "Dithering-Optimiert"
 
-#: src/components/settings-panel/sections/raster-settings/raster-tuning-panel.tsx:64
-#~ msgid "Dithering Error Propagation"
-#~ msgstr "Dithering-Fehlerverteilung"
-
-#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:123
+#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:124
 msgid "Dithering final"
 msgstr "Endgültiges Dithering"
-
-#: src/components/image-controls/dithering-selector/dithering-selector.tsx:181
-#~ msgid "Dithering horizontal 1D appliqué lors du prétraitement raster"
-#~ msgstr "Horizontales 1D-Dithering bei Raster-Vorverarbeitung"
 
 #: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:169
 msgid "Dithering raster"
@@ -635,12 +448,12 @@ msgid "Diversité des couleurs"
 msgstr "Farbvielfalt"
 
 #. js-lingui-explicit-id
-#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:164
+#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:161
 msgid "palette.strategy.diversity-first-balanced.label"
 msgstr "Vielfalt Ausgewogen"
 
 #. js-lingui-explicit-id
-#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:170
+#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:167
 msgid "palette.strategy.diversity-first-balanced.desc"
 msgstr "Dominante Vielfalt (90%) mit leichter Frequenz (10%)"
 
@@ -652,10 +465,6 @@ msgstr "Doppelpalette"
 msgid "Downloading..."
 msgstr "Herunterladen..."
 
-#: src/components/dsk-workspace/dsk-workspace-view.tsx:44
-#~ msgid "DSK Manager"
-#~ msgstr "DSK-Manager"
-
 #: src/components/settings-panel/tabs/dsk-tab.tsx:17
 msgid "DSK Workspace"
 msgstr "DSK-Workspace"
@@ -665,13 +474,9 @@ msgid "DSK workspace exported successfully!"
 msgstr "DSK-Workspace erfolgreich exportiert!"
 
 #. js-lingui-explicit-id
-#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:197
+#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:194
 msgid "palette.strategy.adaptive.desc"
 msgstr "Dynamische Strategie basierend auf dem Bild"
-
-#: src/app/components/tileset-workshop/tileset-map-view.tsx:224
-msgid "écart"
-msgstr "Abstand"
 
 #: src/app/components/preview-panel.tsx:36
 msgid "Éditer"
@@ -681,7 +486,7 @@ msgstr "Bearbeiten"
 msgid "Éditeur de Preview"
 msgstr "Vorschau-Editor"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:60
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:61
 msgid "Effets"
 msgstr "Effekte"
 
@@ -705,10 +510,6 @@ msgstr "EGX-Einstellungen"
 msgid "EGX Type"
 msgstr "EGX-Typ"
 
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:323
-#~ msgid "En Mode 0 CPC Plus, 12 couleurs sont fixes (indices 4-15) et 4 slots raster (indices 0-3) peuvent changer par ligne."
-#~ msgstr "Im Mode 0 CPC Plus sind 12 Farben fest (Index 4-15) und 4 Raster-Slots (Index 0-3) können pro Zeile wechseln."
-
 #: src/components/preview-editor/line-palette/line-palette-view.tsx:76
 #: src/components/preview-editor/pixel-info/pixel-info-view.tsx:48
 #: src/components/settings-panel/sections/raster-settings/raster-panel-view.tsx:148
@@ -727,75 +528,35 @@ msgstr "Vorherige Tinte"
 msgid "Encre suivante"
 msgstr "Nächste Tinte"
 
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:141
-msgid "Enregistrer le PNG"
-msgstr "PNG speichern"
-
-#: src/components/export-panel/dsk-files-manager.tsx:65
-#~ msgid "Error reading file: {0}"
-#~ msgstr "Fehler beim Lesen der Datei: {0}"
-
-#: src/app/components/tileset-workshop/tileset-grid-panel.tsx:78
-msgid "Espacement"
-msgstr "Abstand"
-
 #: src/components/image-upload/image-upload-view.tsx:313
 msgid "Essayer avec un exemple"
 msgstr "Beispiel ausprobieren"
 
-#: src/components/export-panel/dsk-files-manager.tsx:188
-#~ msgid "Exec"
-#~ msgstr "Exec"
-
 #. js-lingui-explicit-id
-#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:29
+#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:26
 msgid "palette.strategy.exhaustive-contrast.label"
 msgstr "Vollständiger Kontrast"
-
-#: src/components/settings-panel/settings-panel.tsx:68
-#~ msgid "Export"
-#~ msgstr "Export"
 
 #: src/components/dsk-workspace/dsk-workspace-view.tsx:163
 msgid "Export DSK"
 msgstr "DSK exportieren"
-
-#: src/components/settings-panel/sections/export-settings/export-settings-view.tsx:15
-#~ msgid "Export Options"
-#~ msgstr "Exportoptionen"
-
-#: src/components/settings-panel/sections/export-settings/export-settings-view.tsx:18
-#~ msgid "Export your converted images to various formats compatible with CPC emulators and real hardware."
-#~ msgstr "Exportieren Sie Ihre konvertierten Bilder in verschiedene Formate, die mit CPC-Emulatoren und echter Hardware kompatibel sind."
 
 #: src/components/export-panel/export-config-dialog.tsx:108
 #: src/components/export-panel/export-panel-view.tsx:30
 msgid "Exporter"
 msgstr "Exportieren"
 
-#: src/app/components/tileset-workshop/tileset-project-actions.tsx:73
-msgid "Exporter le projet"
-msgstr "Projekt exportieren"
-
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:144
-msgid "Exporter pour Tiled"
-msgstr "Für Tiled exportieren"
-
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:178
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:179
 msgid "Exposition"
 msgstr "Belichtung"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:48
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:49
 msgid "Exposition & Tonalité"
 msgstr "Belichtung & Tonalität"
 
 #: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:257
 msgid "Extraction palette de base"
 msgstr "Basispaletten-Extraktion"
-
-#: src/components/export-panel/export-panel.tsx:272
-#~ msgid "Failed to open EGX in CPC Playground: {0}"
-#~ msgstr "Fehler beim Öffnen von EGX in CPC Playground: {0}"
 
 #: src/components/export-panel/use-export-actions.ts:282
 msgid "Failed to open EGX in CPC Playground: {error}"
@@ -810,10 +571,6 @@ msgstr "Fehler beim Öffnen in CPC Playground: {0}"
 msgid "Failed to open in CPC Playground: {error}"
 msgstr "Öffnen im CPC Playground fehlgeschlagen: {error}"
 
-#: src/components/export-panel/export-panel.tsx:223
-#~ msgid "Failed to open Mode R in CPC Playground: {0}"
-#~ msgstr "Fehler beim Öffnen von Mode R in CPC Playground: {0}"
-
 #: src/components/export-panel/use-export-actions.ts:280
 msgid "Failed to open Mode R in CPC Playground: {error}"
 msgstr "Mode R konnte nicht im CPC Playground geöffnet werden: {error}"
@@ -822,35 +579,15 @@ msgstr "Mode R konnte nicht im CPC Playground geöffnet werden: {error}"
 msgid "Fermer les paramètres"
 msgstr "Einstellungen schließen"
 
-#: src/app/components/tileset-workshop/tileset-settings-dock.tsx:64
-msgid "Fermer les réglages"
-msgstr "Einstellungen schließen"
-
-#: src/components/export-panel/dsk-files-manager.tsx:39
-#~ msgid "File {0} is too large (max 64KB). File skipped."
-#~ msgstr "Datei {0} ist zu groß (max. 64 KB). Datei übersprungen."
-
 #: src/components/export-panel/use-export-actions.ts:151
 msgid "File exported successfully!"
 msgstr "Datei erfolgreich exportiert!"
-
-#: src/components/settings-panel/sections/resize-settings/resize-settings-view.tsx:93
-#~ msgid "Filtre de réduction (Mode 0)"
-#~ msgstr "Reduktionsfilter (Modus 0)"
-
-#: src/components/settings-panel/sections/resize-settings/resize-settings-view.tsx:96
-#~ msgid "Filtre de rééchantillonnage pour la réduction horizontale 2:1 en lumière linéaire. Lanczos-2: plus net. Tent: intermédiaire. Box: le plus doux."
-#~ msgstr "Resampling-Filter für die horizontale 2:1-Reduktion im linearen Licht. Lanczos-2: schärfer. Tent: dazwischen. Box: am weichsten."
-
-#: src/components/raster-panel/raster-panel-view.tsx:105
-#~ msgid "Fin"
-#~ msgstr "Ende"
 
 #: src/components/settings-panel/sections/hardware-settings/egx-settings.tsx:149
 msgid "First Line Mode"
 msgstr "Erste-Zeile-Modus"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:241
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:242
 msgid "Flou"
 msgstr "Unschärfe"
 
@@ -859,39 +596,27 @@ msgid "Formats supportés: PNG, JPEG, GIF, BMP, WEBP, SVG"
 msgstr "Unterstützte Formate: PNG, JPEG, GIF, BMP, WEBP, SVG"
 
 #. js-lingui-explicit-id
-#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:74
+#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:71
 msgid "palette.strategy.frequency-balanced.label"
 msgstr "Frequenz Ausgewogen"
 
 #. js-lingui-explicit-id
-#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:89
+#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:86
 msgid "palette.strategy.frequency-max.label"
 msgstr "Frequenz Kontrast"
 
 #. js-lingui-explicit-id
-#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:80
+#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:77
 msgid "palette.strategy.frequency-balanced.desc"
 msgstr "Frequenzpriorität (80%) mit mäßiger Vielfalt"
 
-#: src/app/components/tileset-workshop/tileset-map-view.tsx:213
-msgid "Fusions, les plus lointaines en tête"
-msgstr "Zusammenführungen, die weitesten zuerst"
-
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:166
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:167
 msgid "Gamma"
 msgstr "Gamma"
 
-#: src/app/components/tileset-workshop/tileset-map-view.tsx:228
-msgid "Garder à part"
-msgstr "Getrennt halten"
-
-#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:203
+#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:209
 msgid "Garder la teinte"
 msgstr "Farbton bewahren"
-
-#: src/app/components/tileset-workshop/tileset-palette-panel.tsx:123
-msgid "Geler la palette"
-msgstr "Palette einfrieren"
 
 #: src/components/export-panel/export-config-dialog.tsx:149
 msgid "Génère un fichier snapshot (.SNA) avec le code d'affichage intégré"
@@ -909,17 +634,9 @@ msgstr "Verwaltung der Tintenänderungen pro Zeile (automatisch generiert oder m
 msgid "Glissez & déposez une image ici"
 msgstr "Ziehen Sie ein Bild hierher"
 
-#: src/app/components/tileset-workshop/tileset-settings-dock.tsx:29
-msgid "Grille"
-msgstr "Raster"
-
 #: src/components/preview-editor/editor-toolbar/editor-toolbar-view.tsx:89
 msgid "Grille (H)"
 msgstr "Raster (H)"
-
-#: src/app/components/tileset-workshop/tileset-grid-panel.tsx:53
-msgid "Grille source"
-msgstr "Quellraster"
 
 #: src/components/settings-panel/settings-panel.tsx:39
 msgid "Hardware"
@@ -929,21 +646,13 @@ msgstr "Hardware"
 msgid "Hardware CPC"
 msgstr "CPC-Hardware"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:191
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:192
 msgid "Hautes lumières"
 msgstr "Lichter"
 
 #: src/components/settings-panel/sections/hardware-settings/custom-dimensions-input/custom-dimensions-input-view.tsx:57
 msgid "Hauteur"
 msgstr "Höhe"
-
-#: src/app/components/tileset-workshop/tileset-geometry-panel.tsx:77
-msgid "Hauteur cible"
-msgstr "Zielhöhe"
-
-#: src/app/components/tileset-workshop/tileset-grid-panel.tsx:74
-msgid "Hauteur de tuile"
-msgstr "Kachelhöhe"
 
 #: src/components/settings-panel/sections/hardware-settings/egx-settings.tsx:108
 msgid "High Res first"
@@ -952,18 +661,6 @@ msgstr "Hohe Auflösung zuerst"
 #: src/components/settings-panel/sections/hardware-settings/egx-settings.tsx:114
 msgid "High Res Lines"
 msgstr "Hochauflösende Zeilen"
-
-#: src/components/dsk-workspace/dsk-workspace.tsx:77
-#~ msgid "ℹ️ Standard CPC palette only. Plus palette support coming soon."
-#~ msgstr "ℹ️ Nur Standard-CPC-Palette. Plus-Palettenunterstützung kommt bald."
-
-#: src/app/components/workshop-tabs/workshop-tabs.tsx:37
-msgid "Image"
-msgstr "Bild"
-
-#: src/app/components/tileset-workshop/tileset-source-panel.tsx:55
-msgid "Image agrandie"
-msgstr "Vergrößertes Bild"
 
 #: src/app/components/source-section.tsx:72
 msgid "Image source"
@@ -981,66 +678,21 @@ msgstr "Bild zu groß (maximal {MAX_FILE_SIZE_MB} MB). Bitte wählen Sie eine kl
 msgid "Images retro (low-color)"
 msgstr "Retro-Bilder (wenig Farben)"
 
-#: src/app/components/tileset-workshop/tileset-project-actions.tsx:81
-msgid "Importer un projet"
-msgstr "Projekt importieren"
-
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:354
-#~ msgid "Influence du nombre de lignes où la couleur apparaît (plus haut = favorise les couleurs globales)"
-#~ msgstr "Einfluss der Zeilenanzahl, in der die Farbe erscheint (höher = bevorzugt globale Farben)"
-
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:339
-#~ msgid "Influence du nombre total de pixels sur la sélection des 12 couleurs fixes"
-#~ msgstr "Einfluss der Gesamtpixelzahl auf die Auswahl der 12 festen Farben"
-
 #: src/components/updater/updater-view.tsx:121
 msgid "Install Update"
 msgstr "Update installieren"
 
-#: src/components/updater/updater.tsx:138
-#~ msgid "Installing..."
-#~ msgstr "Wird installiert..."
-
-#: src/app/components/tileset-workshop/tileset-edit-panel.tsx:103
-#: src/app/components/tileset-workshop/tileset-edit-panel.tsx:105
-msgid "Instances"
-msgstr "Instanzen"
-
-#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:147
+#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:148
 msgid "Intensité"
 msgstr "Intensität"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:112
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:113
 msgid "Intensité des couleurs (0 = noir et blanc, 2 = très saturé)"
 msgstr "Farbintensität (0 = Schwarzweiß, 2 = sehr gesättigt)"
 
 #: src/components/error-boundary/error-fallback.tsx:26
 msgid "L'application a rencontré un problème. Vous pouvez réessayer ; si le problème persiste, rechargez la page."
 msgstr "Die Anwendung ist auf ein Problem gestoßen. Sie können es erneut versuchen; wenn es weiterhin besteht, laden Sie die Seite neu."
-
-#: src/app/components/tileset-workshop/tileset-source-panel.tsx:66
-msgid "L'image porte trop de couleurs : elle semble filtrée ou compressée. L'extraction exacte des tuiles peut échouer."
-msgstr "Das Bild enthält zu viele Farben: Es scheint gefiltert oder komprimiert zu sein. Die exakte Extraktion der Kacheln kann fehlschlagen."
-
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:135
-msgid "La map garde plus de tuiles que son budget."
-msgstr "Die Karte enthält mehr Kacheln als ihr Budget."
-
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:32
-msgid "La palette gelée dépasse ce que le mode peut tenir."
-msgstr "Die eingefrorene Palette ist breiter als der Modus fassen kann."
-
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:33
-msgid "La palette gelée ne commence pas par le pen de transparence."
-msgstr "Die eingefrorene Palette beginnt nicht mit dem Transparenzstift."
-
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:31
-msgid "La réservation ne laisse aucun pen au tileset."
-msgstr "Die Reservierung lässt dem Tileset keinen Stift."
-
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:30
-msgid "La tuile de destination doit mesurer au moins un pixel de côté."
-msgstr "Die Zielkachel muss auf jeder Seite mindestens ein Pixel messen."
 
 #: src/components/export-panel/export-config-dialog.tsx:199
 msgid "Label de la palette"
@@ -1058,33 +710,13 @@ msgstr "Lanczos-2"
 msgid "Largeur"
 msgstr "Breite"
 
-#: src/app/components/tileset-workshop/tileset-geometry-panel.tsx:67
-msgid "Largeur cible"
-msgstr "Zielbreite"
-
-#: src/app/components/tileset-workshop/tileset-grid-panel.tsx:69
-msgid "Largeur de tuile"
-msgstr "Kachelbreite"
-
 #: src/components/updater/updater-view.tsx:102
 msgid "Later"
 msgstr "Später"
 
-#: src/components/export-panel/export-config-dialog.tsx:162
-#~ msgid "Le format DSK nécessite des dimensions standard (160x200, 320x200 ou 640x200)"
-#~ msgstr "Das DSK-Format erfordert Standardabmessungen (160x200, 320x200 oder 640x200)"
-
-#: src/components/export-panel/export-config-dialog.tsx:125
-#~ msgid "Le format SCR nécessite des dimensions standard (160x200, 320x200 ou 640x200)"
-#~ msgstr "SCR-Format erfordert Standardabmessungen (160x200, 320x200 oder 640x200)"
-
 #: src/components/export-panel/export-config-dialog.tsx:127
 msgid "Le format SCR nécessite des dimensions tenant dans 16 Ko de mémoire écran CPC (sans overscan)"
 msgstr "Das SCR-Format erfordert Abmessungen, die in 16 KB CPC-Bildschirmspeicher passen (ohne Overscan)"
-
-#: src/components/export-panel/export-config-dialog.tsx:153
-#~ msgid "Le format SCR nécessite une taille <= 16 Ko (taille actuelle: {0} Ko)"
-#~ msgstr "SCR-Format erfordert Größe <= 16 KB (aktuelle Größe: {0} KB)"
 
 #: src/components/export-panel/export-config-dialog.tsx:152
 msgid "Le format SNA n'est disponible que pour les tailles standard ou overscan"
@@ -1115,17 +747,9 @@ msgstr "Zeile 0 im Hochauflösungsmodus (mehr Details)"
 msgid "Linear ASM (séquentiel)"
 msgstr "Linear ASM (sequenziell)"
 
-#: src/app/components/preview-panel.tsx:34
-#~ msgid "Lissage"
-#~ msgstr "Glättung"
-
 #: src/components/settings-panel/sections/dithering-settings/dithering-settings-view.tsx:209
 msgid "Lissage horizontal"
 msgstr "Horizontale Glättung"
-
-#: src/components/export-panel/dsk-files-manager.tsx:164
-#~ msgid "Load"
-#~ msgstr "Load"
 
 #: src/components/settings-panel/sections/hardware-settings/egx-settings.tsx:107
 msgid "Low Res first"
@@ -1136,68 +760,38 @@ msgid "Low Res Lines"
 msgstr "Niedrigauflösende Zeilen"
 
 #. js-lingui-explicit-id
-#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:155
+#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:152
 msgid "palette.strategy.perceptual-max.desc"
 msgstr "Luminanz-Bins mit Vielfaltspriorität"
 
 #. js-lingui-explicit-id
-#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:140
+#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:137
 msgid "palette.strategy.perceptual-balanced.desc"
 msgstr "Luminanz-Bins mit Frequenzpriorität"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:92
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:93
 msgid "Luminosité"
 msgstr "Helligkeit"
-
-#: src/app/components/tileset-workshop/tileset-palette-panel.tsx:68
-msgid "Machine CPC"
-msgstr "CPC-Maschine"
-
-#: src/app/components/tileset-workshop/tileset-geometry-panel.tsx:54
-msgid "Machine source"
-msgstr "Quellmaschine"
-
-#: src/app/components/tileset-workshop/tileset-grid-panel.tsx:60
-#: src/app/components/tileset-workshop/tileset-map-view.tsx:115
-msgid "Map"
-msgstr "Karte"
-
-#: src/app/components/tileset-workshop/tileset-map-view.tsx:136
-msgid "Map convertie"
-msgstr "Konvertierte Karte"
-
-#: src/app/components/tileset-workshop/tileset-map-view.tsx:136
-#: src/app/components/tileset-workshop/tileset-source-panel.tsx:35
-msgid "Map source"
-msgstr "Quellkarte"
 
 #: src/components/settings-panel/sections/dithering-settings/dithering-settings-view.tsx:198
 msgid "Mapping distinct automatique"
 msgstr "Automatische Farbzuordnung"
-
-#: src/app/components/tileset-workshop/tileset-grid-panel.tsx:77
-msgid "Marge"
-msgstr "Rand"
-
-#: src/app/components/tileset-workshop/tileset-render-panel.tsx:66
-msgid "Matrice de Bayer"
-msgstr "Bayer-Matrix"
 
 #: src/components/settings-panel/sections/raster-settings/raster-panel-view.tsx:363
 msgid "Max {maxChangesPerLine} changement(s) par ligne"
 msgstr "Max. {maxChangesPerLine} Änderung(en) pro Zeile"
 
 #. js-lingui-explicit-id
-#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:50
+#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:47
 msgid "palette.strategy.coverage-aware.desc"
 msgstr "Maximiert Pixelabdeckung (minimiert Gesamtfehler)"
 
 #. js-lingui-explicit-id
-#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:185
+#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:182
 msgid "palette.strategy.diversity-first-max.desc"
 msgstr "Maximale Vielfalt (100%), Frequenz ignoriert"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:219
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:220
 msgid "Médian"
 msgstr "Median"
 
@@ -1205,24 +799,13 @@ msgstr "Median"
 msgid "Mémoire"
 msgstr "Speicher"
 
-#: src/app/components/tileset-workshop/tileset-info-bar.tsx:26
-#: src/app/components/tileset-workshop/tileset-info-bar.tsx:28
-#: src/app/components/tileset-workshop/tileset-palette-panel.tsx:56
 #: src/components/info-bar/info-bar.tsx:81
 msgid "Mode"
 msgstr "Modus"
 
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:320
-#~ msgid "Mode 0 CPC Plus (12+4)"
-#~ msgstr "Mode 0 CPC Plus (12+4)"
-
 #: src/components/settings-panel/sections/hardware-settings/hardware-settings-view.tsx:156
 msgid "Mode 0: 160 pixels de large, Mode 1: 320 pixels, Mode 2: 640 pixels"
 msgstr "Modus 0: 160 Pixel breit, Modus 1: 320 Pixel, Modus 2: 640 Pixel"
-
-#: src/components/image-controls/dithering-selector/dithering-selector.tsx:169
-#~ msgid "Mode de dithering"
-#~ msgstr "Dithering-Modus"
 
 #: src/components/settings-panel/sections/resize-settings/resize-settings-view.tsx:44
 msgid "Mode de redimensionnement"
@@ -1253,24 +836,24 @@ msgid "Montez la valeur pour des images riches en teintes variées ; baissez-la 
 msgstr "Erhöhen Sie den Wert für Bilder mit vielen verschiedenen Farbtönen; verringern Sie ihn, um Verläufe und ähnliche Töne besser zu erhalten."
 
 #. js-lingui-explicit-id
-#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:110
+#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:107
 msgid "palette.strategy.balanced-score-balanced.desc"
 msgstr "Multi-Kriterien ausgewogen (50% Freq, 25% Div, 25% Lum)"
 
 #. js-lingui-explicit-id
-#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:125
+#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:122
 msgid "palette.strategy.balanced-score-max.desc"
 msgstr "Multi-Kriterien mit Kontrast (30% Freq, 35% Div, 35% Lum)"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:85
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:86
 msgid "Multiplie le canal bleu (0-2x)"
 msgstr "Multipliziert den Blaukanal (0-2x)"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:69
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:70
 msgid "Multiplie le canal rouge (0-2x)"
 msgstr "Multipliziert den Rotkanal (0-2x)"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:77
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:78
 msgid "Multiplie le canal vert (0-2x)"
 msgstr "Multipliziert den Grünkanal (0-2x)"
 
@@ -1278,17 +861,13 @@ msgstr "Multipliziert den Grünkanal (0-2x)"
 msgid "Navigation"
 msgstr "Navigation"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:229
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:230
 msgid "Netteté"
 msgstr "Schärfe"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:283
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:284
 msgid "Neutre"
 msgstr "Neutral"
-
-#: src/components/export-panel/dsk-files-manager.tsx:134
-#~ msgid "No additional files. Upload or add files to include them in the DSK."
-#~ msgstr "Keine zusätzlichen Dateien. Laden Sie Dateien hoch oder fügen Sie sie hinzu, um sie in das DSK einzufügen."
 
 #: src/components/dsk-workspace/dsk-workspace.tsx:75
 msgid "No image to add"
@@ -1315,14 +894,8 @@ msgstr "Nein"
 msgid "Non disponible : l'image source a plus de 16 couleurs uniques ({0}+)."
 msgstr "Nicht verfügbar: Quellbild hat mehr als 16 einzigartige Farben ({0}+)."
 
-#: src/components/settings-panel/sections/hardware-settings/hardware-settings-view.tsx:101
-#: src/components/settings-panel/sections/hardware-settings/hardware-settings-view.tsx:133
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:133
-#~ msgid "Non disponible : le mappage distinct est actif."
-#~ msgstr "Nicht verfügbar: Distinkte Zuordnung ist aktiv."
-
 #. js-lingui-explicit-id
-#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:250
+#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:247
 msgid "palette.strategy.disabled.raster"
 msgstr "Deaktiviert (Raster-Modus)"
 
@@ -1335,17 +908,9 @@ msgstr "Nicht genügend Speicherplatz auf DSK"
 msgid "color.diversity.description"
 msgstr "Ähnliche Nuancen (0) ◄► Unterschiedliche Farbtöne (100)"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:199
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:200
 msgid "Ombres"
 msgstr "Schatten"
-
-#: src/app/components/tileset-workshop/tileset-edit-panel.tsx:185
-msgid "On peint un pen, jamais une couleur : les retouches sont rejouées après chaque conversion et atteignent toutes les instances de la tuile."
-msgstr "Gemalt wird ein Pen, nie eine Farbe: die Retuschen werden nach jeder Konvertierung erneut angewendet und erreichen alle Instanzen der Kachel."
-
-#: src/app/components/tileset-workshop/tileset-settings-dock.tsx:63
-msgid "Onglets de réglages du tileset"
-msgstr "Tabs der Tileset-Einstellungen"
 
 #: src/components/export-panel/export-panel-view.tsx:43
 msgid "Open in CPC Playground"
@@ -1366,11 +931,6 @@ msgstr "Optimierung..."
 #: src/components/color-palette/color-grid/color-grid-view.tsx:40
 msgid "Options de couleur"
 msgstr "Farboptionen"
-
-#: src/app/components/tileset-workshop/tileset-edit-panel.tsx:122
-#: src/app/components/tileset-workshop/tileset-render-panel.tsx:59
-msgid "Ordonné (Bayer)"
-msgstr "Geordnet (Bayer)"
 
 #: src/components/settings-panel/sections/resize-settings/resize-settings-view.tsx:82
 msgid "Origin (No Scale)"
@@ -1393,10 +953,6 @@ msgstr "Ja ({0})"
 msgid "Ouvrir le panneau des paramètres"
 msgstr "Einstellungsbereich öffnen"
 
-#: src/components/settings-panel/settings-button.tsx:20
-#~ msgid "Ouvrir les paramètres"
-#~ msgstr "Einstellungen öffnen"
-
 #: src/components/settings-panel/settings-button.tsx:35
 msgid "Ouvrir les paramètres (⌘,)"
 msgstr "Einstellungen öffnen (⌘,)"
@@ -1409,20 +965,10 @@ msgstr "Paare"
 msgid "Paires uniques"
 msgstr "Einzigartige Paare"
 
-#: src/app/components/tileset-workshop/tileset-palette-panel.tsx:52
-#: src/app/components/tileset-workshop/tileset-settings-dock.tsx:41
 #: src/components/preview-editor/line-palette/line-palette-view.tsx:36
 #: src/components/settings-panel/sections/hardware-settings/egx-settings.tsx:182
 msgid "Palette"
 msgstr "Palette"
-
-#: src/app/components/tileset-workshop/tileset-color-palette.tsx:39
-msgid "Palette du tileset"
-msgstr "Tileset-Palette"
-
-#: src/components/settings-panel/sections/raster-settings/raster-tuning-panel.tsx:93
-#~ msgid "Palette Selection"
-#~ msgstr "Palettenauswahl"
 
 #: src/components/settings-panel/sections/hardware-settings/mode-r-settings.tsx:177
 msgid "Palettes"
@@ -1453,94 +999,43 @@ msgstr "Raster-Parameter"
 msgid "Peindre au curseur"
 msgstr "Am Cursor malen"
 
-#: src/app/components/tileset-workshop/tileset-edit-panel.tsx:140
-msgid "Pen"
-msgstr "Pen"
-
-#: src/app/components/tileset-workshop/tileset-info-bar.tsx:49
-#: src/app/components/tileset-workshop/tileset-info-bar.tsx:51
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:119
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:121
-msgid "Pens"
-msgstr "Stifte"
-
-#: src/app/components/tileset-workshop/tileset-palette-panel.tsx:93
-msgid "Pens réservés"
-msgstr "Reservierte Stifte"
-
 #. js-lingui-explicit-id
-#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:134
+#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:131
 msgid "palette.strategy.perceptual-balanced.label"
 msgstr "Perzeptuell Ausgewogen"
 
 #. js-lingui-explicit-id
-#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:149
+#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:146
 msgid "palette.strategy.perceptual-max.label"
 msgstr "Perzeptuell Kontrast"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:336
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:339
 msgid "Personnalisé"
 msgstr "Benutzerdefiniert"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:285
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:286
 msgid "Photo sombre"
 msgstr "Dunkles Foto"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:284
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:285
 msgid "Photo vive"
 msgstr "Lebendiges Foto"
-
-#: src/app/components/tileset-workshop/tileset-edit-panel.tsx:163
-msgid "Pixel"
-msgstr "Pixel"
 
 #: src/components/settings-panel/sections/hardware-settings/hardware-settings-view.tsx:153
 msgid "Pixel Mode"
 msgstr "Pixelmodus"
 
-#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:187
+#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:193
 msgid "Pixels larges"
 msgstr "Breite Pixel"
-
-#: src/app/components/tileset-workshop/tileset-grid-panel.tsx:59
-msgid "Planche"
-msgstr "Blatt"
-
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:107
-msgid "Planche convertie"
-msgstr "Konvertiertes Blatt"
-
-#: src/app/components/tileset-workshop/tileset-source-panel.tsx:32
-#~ msgid "Planche de {0} x {1} pixels"
-#~ msgstr "Blatt mit {0} x {1} Pixeln"
-
-#: src/app/components/tileset-workshop/tileset-source-panel.tsx:37
-msgid "Planche source"
-msgstr "Quellblatt"
-
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:264
-#~ msgid "Plus bas = plus de changements de palette, plus haut = plus de stabilité"
-#~ msgstr "Niedriger = mehr Palettenwechsel, höher = mehr Stabilität"
 
 #: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:276
 msgid "Plus bas = plus de variété, plus haut = plus de cohérence entre lignes"
 msgstr "Niedriger = mehr Vielfalt, höher = mehr Kohärenz zwischen Zeilen"
 
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:278
-#~ msgid "Plus haut = préférence plus forte pour les couleurs de la palette précédente"
-#~ msgstr "Höher = stärkere Präferenz für Farben der vorherigen Palette"
-
 #: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:290
 msgid "Plus haut = préférence pour les couleurs similaires aux lignes précédentes"
 msgstr "Höher = Präferenz für ähnliche Farben zu vorherigen Zeilen"
-
-#: src/app/components/tileset-workshop/tileset-render-panel.tsx:50
-msgid "Plus proche voisin"
-msgstr "Nächster Nachbar"
-
-#: src/components/export-panel/export-config-dialog.tsx:97
-#~ msgid "PNG (aperçu)"
-#~ msgstr "PNG (Vorschau)"
 
 #: src/components/export-panel/export-config-dialog.tsx:166
 msgid "PNG (aspect ratio CPC correct)"
@@ -1550,27 +1045,19 @@ msgstr "PNG (korrektes CPC-Seitenverhältnis)"
 msgid "PNG (pixels carrés)"
 msgstr "PNG (quadratische Pixel)"
 
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:345
-#~ msgid "Poids couverture lignes"
-#~ msgstr "Zeilenabdeckungs-Gewicht"
-
 #: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:296
 msgid "Poids de fréquence"
 msgstr "Frequenzgewicht"
-
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:330
-#~ msgid "Poids fréquence pixels"
-#~ msgstr "Pixel-Frequenz-Gewicht"
 
 #: src/components/preview-editor/pixel-info/pixel-info-view.tsx:39
 msgid "Position"
 msgstr "Position"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:286
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:287
 msgid "Poster"
 msgstr "Poster"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:207
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:208
 msgid "Posterisation"
 msgstr "Posterisierung"
 
@@ -1578,7 +1065,7 @@ msgstr "Posterisierung"
 msgid "Pré-traitement dithering 1D appliqué à l'image avant extraction des palettes"
 msgstr "1D-Dithering-Vorverarbeitung, die auf das Bild vor der Palettenextraktion angewendet wird"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:318
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:321
 msgid "Préréglage"
 msgstr "Voreinstellung"
 
@@ -1594,10 +1081,6 @@ msgstr "Vorschau-Modus"
 msgid "Processeur"
 msgstr "Prozessor"
 
-#: src/app/components/tileset-workshop/tileset-project-panel.tsx:54
-#~ msgid "Projet"
-#~ msgstr "Projekt"
-
 #: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:217
 msgid "Propagation d'erreur de dithering"
 msgstr "Dithering-Fehlerpropagierung"
@@ -1611,7 +1094,7 @@ msgid "Propagation verticale des erreurs de quantification (lower = moins de ban
 msgstr "Vertikale Propagierung von Quantisierungsfehlern (niedriger = weniger Banding)"
 
 #. js-lingui-explicit-id
-#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:179
+#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:176
 msgid "palette.strategy.diversity-first-max.label"
 msgstr "Reine Vielfalt"
 
@@ -1622,14 +1105,6 @@ msgstr "Tastenkürzel"
 #: src/components/settings-panel/settings-panel.tsx:51
 msgid "Raster"
 msgstr "Raster"
-
-#: src/components/settings-panel/sections/raster-settings/raster-tuning-panel.tsx:56
-#~ msgid "Raster Tuning"
-#~ msgstr "Raster-Optimierung"
-
-#: src/components/raster-panel/raster-panel-view.tsx:336
-#~ msgid "Raster: changements d'encre par ligne"
-#~ msgstr "Raster: Tintenänderungen pro Zeile"
 
 #: src/components/info-bar/info-bar.tsx:122
 msgid "Rasters"
@@ -1647,37 +1122,9 @@ msgstr "Generierte Raster"
 msgid "Recharger la page"
 msgstr "Seite neu laden"
 
-#: src/app/components/tileset-workshop/tileset-render-panel.tsx:92
-msgid "Recherche approchée : la planche dépasse le budget exhaustif, les lignes ont été retirées une à une."
-msgstr "Näherungssuche: Das Blatt übersteigt das Budget, die Zeilen wurden einzeln entfernt."
-
-#: src/app/components/tileset-workshop/tileset-render-panel.tsx:97
-msgid "Recherche exhaustive : toutes les combinaisons de lignes ont été évaluées."
-msgstr "Vollständige Suche: Jede Kombination von Zeilen wurde bewertet."
-
-#: src/components/source-selector/source-selector-view.tsx:112
-#~ msgid "Redimensionner"
-#~ msgstr "Größe ändern"
-
-#: src/app/components/tileset-workshop/tileset-render-panel.tsx:41
-msgid "Réduction"
-msgstr "Verkleinerung"
-
-#: src/app/components/tileset-workshop/tileset-source-panel.tsx:60
-msgid "Réduire à la taille d'origine"
-msgstr "Auf Originalgröße verkleinern"
-
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:209
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:210
 msgid "Réduit le nombre de niveaux de couleur pour un effet d'affiche"
 msgstr "Reduziert die Anzahl der Farbstufen für einen Postereffekt"
-
-#: src/app/components/adjustements/adjustement.view.tsx:155
-#~ msgid "Réduit le nombre de niveaux de couleur pour un effet d'affiche (2-256)"
-#~ msgstr "Reduziert die Anzahl der Farbstufen für einen Postereffekt (2-256)"
-
-#: src/app/components/adjustements/adjustement.view.tsx:154
-#~ msgid "Réduit le nombre de niveaux de couleur pour un effet d'affiche (256=normal, 128=léger, 64=modéré, 32=fort, 16=très fort, 8=extrême, 4=monochrome, 2=binaire)"
-#~ msgstr "Reduziert die Anzahl der Farbstufen für einen Postereffekt (256=normal, 128=leicht, 64=mäßig, 32=stark, 16=sehr stark, 8=extrem, 4=monochrom, 2=binär)"
 
 #: src/components/settings-panel/sections/hardware-settings/mode-r-settings.tsx:140
 msgid "Réduit le scintillement en favorisant les couleurs similaires entre les frames"
@@ -1691,21 +1138,11 @@ msgstr "Erneut versuchen"
 msgid "Refaire"
 msgstr "Wiederholen"
 
-#: src/app/components/tileset-workshop/tileset-edit-panel.tsx:180
 #: src/components/preview-editor/editor-toolbar/editor-toolbar-view.tsx:57
 msgid "Refaire (Ctrl+Y)"
 msgstr "Wiederholen (Strg+Y)"
 
-#: src/app/components/tileset-workshop/tileset-settings-dock.tsx:61
-#: src/app/components/tileset-workshop/tileset-settings-dock.tsx:82
-msgid "Réglages"
-msgstr "Einstellungen"
-
-#: src/app/components/tileset-workshop/tileset-settings-dock.tsx:62
-msgid "Réglages du tileset"
-msgstr "Tileset-Einstellungen"
-
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:312
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:315
 msgid "Réinitialiser"
 msgstr "Zurücksetzen"
 
@@ -1723,25 +1160,15 @@ msgstr "Auf 50 zurücksetzen"
 #: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:278
 #: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:292
 #: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:306
-#: src/components/ui/slider/slider.tsx:99
-#: src/components/ui/slider/slider.tsx:100
+#: src/components/ui/slider/slider.tsx:37
 msgid "Réinitialiser à la valeur par défaut"
 msgstr "Auf Standardwert zurücksetzen"
-
-#: src/components/export-panel/dsk-files-manager.tsx:214
-#~ msgid "Remove file"
-#~ msgstr "Datei entfernen"
 
 #: src/components/dsk-workspace/dsk-workspace.tsx:85
 msgid "Remove image from workspace"
 msgstr "Bild aus dem Arbeitsbereich entfernen"
 
-#: src/app/components/tileset-workshop/tileset-render-panel.tsx:36
-#: src/app/components/tileset-workshop/tileset-settings-dock.tsx:47
-msgid "Rendu"
-msgstr "Rendering"
-
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:231
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:232
 msgid "Renforce les contours pour une image plus nette (0 = off, 1 = fort)"
 msgstr "Schärft die Kanten für ein klareres Bild (0 = aus, 1 = stark)"
 
@@ -1753,29 +1180,20 @@ msgstr "Größe ändern"
 msgid "Résolution horizontale doublée (Mode 0 uniquement). Utilise 2 images alternées à 50Hz."
 msgstr "Verdoppelte horizontale Auflösung (nur Mode 0). Verwendet 2 abwechselnde Bilder bei 50Hz."
 
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:83
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:97
-msgid "Résultat"
-msgstr "Ergebnis"
-
-#: src/app/components/tileset-workshop/tileset-edit-panel.tsx:88
-msgid "Retouche"
-msgstr "Retusche"
-
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:122
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:123
 msgid "Rotation des couleurs sur le cercle chromatique (-180° à +180°)"
 msgstr "Farbrotation auf dem Farbkreis (-180° bis +180°)"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:68
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:69
 #: src/components/ui/rgb-slider/rgb-slider.tsx:58
 msgid "Rouge"
 msgstr "Rot"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:110
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:111
 msgid "Saturation"
 msgstr "Sättigung"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:134
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:135
 msgid "Saturation intelligente qui booste les couleurs ternes sans sur-saturer"
 msgstr "Intelligente Sättigung, die matte Farben verstärkt ohne zu übersättigen"
 
@@ -1787,14 +1205,6 @@ msgstr "SCR ASM (verschachteltes CPC-Format)"
 msgid "Sélection"
 msgstr "Auswahl"
 
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:251
-#~ msgid "Sélection de palette"
-#~ msgstr "Palettenauswahl"
-
-#: src/components/raster-panel/raster-panel-view.tsx:111
-#~ msgid "Sélectionner une couleur"
-#~ msgstr "Farbe auswählen"
-
 #: src/components/settings-panel/sections/dithering-settings/dithering-settings-view.tsx:149
 msgid "Sélectionnez l'algorithme de dithering et ajustez les paramètres pour optimiser le rendu final."
 msgstr "Wählen Sie den Dithering-Algorithmus und passen Sie die Parameter an, um das endgültige Rendering zu optimieren."
@@ -1804,7 +1214,7 @@ msgid "Sélectionnez les fichiers à inclure dans l'archive ZIP"
 msgstr "Wählen Sie die Dateien für das ZIP-Archiv"
 
 #. js-lingui-explicit-id
-#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:65
+#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:62
 msgid "palette.strategy.dithering-aware.desc"
 msgstr "Wählt Farben die gut beim Dithering mischen"
 
@@ -1812,15 +1222,11 @@ msgstr "Wählt Farben die gut beim Dithering mischen"
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:217
+#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:226
 msgid "Seuil de contraste"
 msgstr "Kontrastschwelle"
 
-#: src/app/components/tileset-workshop/tileset-map-view.tsx:201
-msgid "Seuil de fusion"
-msgstr "Zusammenführungsschwelle"
-
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:180
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:181
 msgid "Simule les stops photographiques (-3 à +3, ±1 = double/moitié de lumière)"
 msgstr "Simuliert Blendenstufen (-3 bis +3, ±1 = doppelt/halb Licht)"
 
@@ -1836,14 +1242,9 @@ msgstr "Quelle"
 msgid "Standard: dimensions CPC standards. Overscan: utilise toute la zone affichable. Custom: dimensions personnalisées."
 msgstr "Standard: Standard-CPC-Abmessungen. Overscan: Nutzt den gesamten anzeigbaren Bereich. Custom: Benutzerdefinierte Abmessungen."
 
-#: src/app/components/tileset-workshop/tileset-palette-panel.tsx:78
 #: src/components/settings-panel/sections/dithering-settings/dithering-settings-view.tsx:61
 msgid "Stratégie de palette"
 msgstr "Palettenstrategie"
-
-#: src/components/image-controls/palette-strategy-selector/palette-strategy-selector.tsx:234
-#~ msgid "Stratégie de palette non utilisée en mode raster"
-#~ msgstr "Palettenstrategie wird im Raster-Modus nicht verwendet"
 
 #: src/components/settings-panel/sections/resize-settings/resize-settings-view.tsx:93
 msgid "Stratégie de redimensionnement"
@@ -1853,35 +1254,19 @@ msgstr "Größenänderungsstrategie"
 msgid "Supports both CPC Classic and CPC Plus formats. The loader auto-detects the hardware type."
 msgstr "Unterstützt CPC Classic und CPC Plus Formate. Der Lader erkennt automatisch den Hardware-Typ."
 
-#: src/components/raster-panel/raster-panel-view.tsx:261
-#~ msgid "Supprimer la plage"
-#~ msgstr "Bereich entfernen"
-
 #: src/components/settings-panel/sections/raster-settings/raster-panel-view.tsx:289
 msgid "Supprimer le changement"
 msgstr "Änderung entfernen"
 
-#: src/app/components/tileset-workshop/tileset-map-view.tsx:151
-msgid "Survolez une case pour voir où sa tuile revient."
-msgstr "Fahren Sie über eine Zelle, um zu sehen, wo ihre Kachel wiederkehrt."
-
-#: src/app/components/tileset-workshop/tileset-grid-panel.tsx:117
-msgid "Tailles de tuile, la moins coûteuse en tête"
-msgstr "Kachelgrößen, günstigste zuerst"
-
-#: src/app/components/tileset-workshop/tileset-geometry-panel.tsx:96
-msgid "Tailles entières, la moins déformée en tête"
-msgstr "Ganze Größen, am wenigsten verzerrt zuerst"
-
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:120
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:121
 msgid "Teinte"
 msgstr "Farbton"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:154
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:155
 msgid "Teinte colorée"
 msgstr "Farbstich"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:144
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:145
 msgid "Température"
 msgstr "Temperatur"
 
@@ -1890,18 +1275,9 @@ msgid "Tent"
 msgstr "Tent"
 
 #. js-lingui-explicit-id
-#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:35
+#: src/components/settings-panel/sections/dithering-settings/palette-strategy-selector/palette-strategy-selector.tsx:32
 msgid "palette.strategy.exhaustive-contrast.desc"
 msgstr "Testet alle Kombinationen, maximiert Kontrast (beste Qualität)"
-
-#: src/app/components/tileset-workshop/tileset-map-view.tsx:118
-#: src/app/components/workshop-tabs/workshop-tabs.tsx:40
-msgid "Tileset"
-msgstr "Tileset"
-
-#: src/app/components/tileset-workshop/tileset-map-view.tsx:242
-msgid "Tileset de la map"
-msgstr "Tileset der Karte"
 
 #: src/components/settings-panel/sections/hardware-settings/egx-settings.tsx:63
 msgid "Total"
@@ -1911,72 +1287,9 @@ msgstr "Gesamt"
 msgid "Tout supprimer"
 msgstr "Alle entfernen"
 
-#: src/app/components/tileset-workshop/tileset-render-panel.tsx:54
-msgid "Tramage"
-msgstr "Dithering"
-
-#: src/app/components/tileset-workshop/tileset-edit-panel.tsx:111
-msgid "Tramage de la tuile"
-msgstr "Kachel-Dithering"
-
-#: src/app/components/tileset-workshop/tileset-palette-panel.tsx:104
-msgid "Transparence"
-msgstr "Transparenz"
-
-#: src/app/components/tileset-workshop/tileset-palette-panel.tsx:115
-msgid "Trous aplatis sur le fond"
-msgstr "Löcher auf den Hintergrund gelegt"
-
-#: src/app/components/tileset-workshop/tileset-edit-panel.tsx:93
-#: src/app/components/tileset-workshop/tileset-map-view.tsx:161
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:165
-#: src/app/components/tileset-workshop/tileset-settings-dock.tsx:35
-msgid "Tuile"
-msgstr "Kachel"
-
-#: src/app/components/tileset-workshop/tileset-geometry-panel.tsx:50
-msgid "Tuile de destination"
-msgstr "Zielkachel"
-
-#: src/app/components/tileset-workshop/tileset-map-view.tsx:185
-msgid "Tuile vide automatique"
-msgstr "Automatische leere Kachel"
-
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:126
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:128
-msgid "Tuiles de la map"
-msgstr "Kacheln der Karte"
-
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:150
-msgid "Tuiles les plus malmenées par la palette"
-msgstr "Von der Palette am schlechtesten behandelte Kacheln"
-
-#: src/app/components/tileset-workshop/tileset-grid-panel.tsx:102
-msgid "tuiles uniques"
-msgstr "einzigartige Kacheln"
-
-#: src/app/components/tileset-workshop/tileset-info-bar.tsx:35
-#: src/app/components/tileset-workshop/tileset-info-bar.tsx:41
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:113
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:115
-msgid "Tuiles uniques"
-msgstr "Einzigartige Kacheln"
-
-#: src/app/components/tileset-workshop/tileset-palette-panel.tsx:112
-msgid "Un pen dépensé pour les trous"
-msgstr "Ein Stift für die Löcher"
-
-#: src/app/components/tileset-workshop/tileset-result-panel.tsx:34
-msgid "Un pen épinglé n'a pas de place dans ce mode."
-msgstr "Ein angehefteter Pen hat in diesem Modus keinen Platz."
-
 #: src/components/error-boundary/error-fallback.tsx:23
 msgid "Une erreur inattendue s'est produite"
 msgstr "Ein unerwarteter Fehler ist aufgetreten"
-
-#: src/app/components/tileset-workshop/tileset-palette-panel.tsx:130
-msgid "Une palette gelée est utilisée telle quelle : les retouches sont des index de pen, elles survivent à un changement de réglage."
-msgstr "Eine eingefrorene Palette wird unverändert benutzt: Korrekturen sind Stiftindizes und überstehen eine Änderung der Einstellungen."
 
 #: src/components/updater/updater-view.tsx:61
 msgid "Update Available"
@@ -1986,21 +1299,9 @@ msgstr "Update verfügbar"
 msgid "Update available: version {updateVersion}"
 msgstr "Update verfügbar: Version {updateVersion}"
 
-#: src/components/updater/updater.tsx:143
-#~ msgid "Update Now"
-#~ msgstr "Jetzt aktualisieren"
-
-#: src/components/export-panel/dsk-files-manager.tsx:109
-#~ msgid "Upload Files"
-#~ msgstr "Dateien hochladen"
-
 #: src/components/settings-panel/sections/hardware-settings/mode-r-settings.tsx:125
 msgid "Utilise une palette différente pour chaque frame (plus de couleurs, plus de scintillement)"
 msgstr "Verwendet eine andere Palette für jeden Frame (mehr Farben, mehr Flimmern)"
-
-#: src/components/color-palette/color-grid/color-grid-view.tsx:65
-#~ msgid "utilisée"
-#~ msgstr "verwendet"
 
 #: src/components/export-panel/export-config-dialog.tsx:184
 msgid "Utiliser des labels personnalisés"
@@ -2019,16 +1320,12 @@ msgstr "Sperren"
 msgid "Version"
 msgstr "Version"
 
-#: src/components/updater/updater.tsx:178
-#~ msgid "Version {updateVersion}"
-#~ msgstr "Version {updateVersion}"
-
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:76
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:77
 #: src/components/ui/rgb-slider/rgb-slider.tsx:59
 msgid "Vert"
 msgstr "Grün"
 
-#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:132
+#: src/components/settings-panel/sections/image-adjustments/image-adjustments-view.tsx:133
 msgid "Vibrance"
 msgstr "Lebendigkeit"
 
@@ -2036,14 +1333,6 @@ msgstr "Lebendigkeit"
 #: src/components/ui/color-picker-popup/color-picker-popup.tsx:118
 msgid "Vider"
 msgstr "Leeren"
-
-#: src/app/components/tileset-workshop/tileset-map-view.tsx:178
-msgid "Vider la tuile de la case sélectionnée"
-msgstr "Kachel der ausgewählten Zelle leeren"
-
-#: src/app/components/tileset-workshop/tileset-map-view.tsx:113
-msgid "Vues de la map"
-msgstr "Kartenansichten"
 
 #: src/components/source-selector/source-selector-view.tsx:79
 msgid "Zone de sélection"
