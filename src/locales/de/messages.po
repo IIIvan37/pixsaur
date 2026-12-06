@@ -30,7 +30,7 @@ msgstr "{remainingSpace} verbleibend"
 msgid "{uniqueColorsCount} couleur(s) unique(s)"
 msgstr "{uniqueColorsCount} einzigartige Farbe(n)"
 
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:304
+#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:298
 msgid "0 = diversité pure, 0.5 = équilibré, 1 = préférer les couleurs fréquentes"
 msgstr "0 = reine Vielfalt, 0.5 = ausgewogen, 1 = häufige Farben bevorzugen"
 
@@ -151,7 +151,7 @@ msgstr "Änderungen anwenden"
 msgid "Assemblez une image disque DSK multi-fichiers compatible avec les émulateurs et le matériel CPC réel."
 msgstr "Erstellen Sie ein DSK-Disk-Image mit mehreren Dateien, kompatibel mit Emulatoren und echter CPC-Hardware."
 
-#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:212
+#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:217
 msgid "Atténuation sur les contours"
 msgstr "Abschwächung an Konturen"
 
@@ -159,7 +159,7 @@ msgstr "Abschwächung an Konturen"
 msgid "Aucun changement raster défini."
 msgstr "Keine Raster-Änderungen definiert."
 
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:205
+#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:203
 msgid "Aucun changement raster généré. L'image utilise déjà des couleurs optimales pour la palette actuelle."
 msgstr "Keine Raster-Änderungen generiert. Das Bild verwendet bereits optimale Farben für die aktuelle Palette."
 
@@ -203,7 +203,7 @@ msgstr "Ausgewogener Score"
 msgid "Bleu"
 msgstr "Blau"
 
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:282
+#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:277
 msgid "Bonus de continuité"
 msgstr "Kontinuitätsbonus"
 
@@ -231,7 +231,7 @@ msgstr "Bild zentrieren"
 msgid "Changements par ligne"
 msgstr "Änderungen pro Zeile"
 
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:316
+#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:309
 msgid "Changements Raster"
 msgstr "Raster-Änderungen"
 
@@ -240,7 +240,7 @@ msgid "Changer d'image"
 msgstr "Bild ändern"
 
 #: src/components/settings-panel/sections/hardware-settings/egx-settings.tsx:188
-#: src/components/settings-panel/sections/hardware-settings/mode-r-settings.tsx:183
+#: src/components/settings-panel/sections/hardware-settings/mode-r-settings.tsx:181
 msgid "Chargement..."
 msgstr "Laden..."
 
@@ -272,11 +272,11 @@ msgstr "Klicken Sie, um in einem neuen Tab zu öffnen"
 msgid "Cliquez pour sélectionner une image"
 msgstr "Klicken Sie, um ein Bild auszuwählen"
 
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:235
+#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:232
 msgid "Coefficient d'erreur horizontale"
 msgstr "Horizontaler Fehlerkoeffizient"
 
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:221
+#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:219
 msgid "Coefficient d'erreur verticale"
 msgstr "Vertikaler Fehlerkoeffizient"
 
@@ -308,11 +308,11 @@ msgstr "Kanten"
 msgid "Contraste"
 msgstr "Kontrast"
 
-#: src/app/app.tsx:162
+#: src/app/app.tsx:159
 msgid "Convertisseur d'images Amstrad CPC"
 msgstr "Amstrad CPC Bildkonverter"
 
-#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:169
+#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:174
 msgid "Correction diffusion (anti-bavure)"
 msgstr "Diffusionskorrektur (gegen Verschmieren)"
 
@@ -320,7 +320,7 @@ msgstr "Diffusionskorrektur (gegen Verschmieren)"
 msgid "Correction non-linéaire de la luminosité (0.1-3.0, 1.0 = neutre)"
 msgstr "Nichtlineare Helligkeitskorrektur (0.1-3.0, 1.0 = neutral)"
 
-#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:181
+#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:186
 msgid "Correction ordonnée (amplitude adaptative + skip exact)"
 msgstr "Geordnete Korrektur (adaptive Amplitude + Exaktübereinstimmung überspringen)"
 
@@ -362,7 +362,7 @@ msgstr "CPC-Hardware"
 msgid "CPC Pixel Mode"
 msgstr "CPC-Pixelmodus"
 
-#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:203
+#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:208
 msgid "Débruitage avant tramage"
 msgstr "Entrauschen vor dem Dithering"
 
@@ -370,7 +370,7 @@ msgstr "Entrauschen vor dem Dithering"
 msgid "Débruitage qui préserve les contours (0 = off, 1-3 = force)"
 msgstr "Rauschunterdrückung mit Kantenschutz (0 = aus, 1-3 = Stärke)"
 
-#: src/components/settings-panel/sections/hardware-settings/mode-r-settings.tsx:146
+#: src/components/settings-panel/sections/hardware-settings/mode-r-settings.tsx:145
 msgid "Delta luminance max"
 msgstr "Max. Luminanzdelta"
 
@@ -400,7 +400,7 @@ msgstr "Kantenerkennung (0 = aus, 1 = nur Kanten)"
 msgid "Déverrouiller"
 msgstr "Entsperren"
 
-#: src/components/settings-panel/sections/hardware-settings/mode-r-settings.tsx:155
+#: src/components/settings-panel/sections/hardware-settings/mode-r-settings.tsx:154
 msgid "Différence de luminance maximale autorisée entre les couleurs alternées"
 msgstr "Maximal erlaubte Luminanzdifferenz zwischen abwechselnden Farben"
 
@@ -417,7 +417,7 @@ msgstr "Abmessungen"
 msgid "Disque"
 msgstr "Diskette"
 
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:267
+#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:263
 msgid "Distance de continuité"
 msgstr "Kontinuitätsabstand"
 
@@ -434,7 +434,7 @@ msgstr "Dithering-Optimiert"
 msgid "Dithering final"
 msgstr "Endgültiges Dithering"
 
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:169
+#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:168
 msgid "Dithering raster"
 msgstr "Raster-Dithering"
 
@@ -554,7 +554,7 @@ msgstr "Belichtung"
 msgid "Exposition & Tonalité"
 msgstr "Belichtung & Tonalität"
 
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:257
+#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:253
 msgid "Extraction palette de base"
 msgstr "Basispaletten-Extraktion"
 
@@ -614,7 +614,7 @@ msgstr "Frequenzpriorität (80%) mit mäßiger Vielfalt"
 msgid "Gamma"
 msgstr "Gamma"
 
-#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:209
+#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:214
 msgid "Garder la teinte"
 msgstr "Farbton bewahren"
 
@@ -622,11 +622,11 @@ msgstr "Farbton bewahren"
 msgid "Génère un fichier snapshot (.SNA) avec le code d'affichage intégré"
 msgstr "Erzeugt eine Snapshot-Datei (.SNA) mit integriertem Anzeigecode"
 
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:188
+#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:186
 msgid "Générer les rasters"
 msgstr "Raster generieren"
 
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:319
+#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:312
 msgid "Gestion des changements d'encre par ligne (générés automatiquement ou manuels)"
 msgstr "Verwaltung der Tintenänderungen pro Zeile (automatisch generiert oder manuell)"
 
@@ -682,7 +682,7 @@ msgstr "Retro-Bilder (wenig Farben)"
 msgid "Install Update"
 msgstr "Update installieren"
 
-#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:148
+#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:153
 msgid "Intensité"
 msgstr "Intensität"
 
@@ -924,7 +924,7 @@ msgstr "In CPC Playground geöffnet!"
 msgid "Opening..."
 msgstr "Öffnen..."
 
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:186
+#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:184
 msgid "Optimisation..."
 msgstr "Optimierung..."
 
@@ -970,7 +970,7 @@ msgstr "Einzigartige Paare"
 msgid "Palette"
 msgstr "Palette"
 
-#: src/components/settings-panel/sections/hardware-settings/mode-r-settings.tsx:177
+#: src/components/settings-panel/sections/hardware-settings/mode-r-settings.tsx:175
 msgid "Palettes"
 msgstr "Paletten"
 
@@ -986,7 +986,7 @@ msgstr "Einstellungsfenster"
 msgid "Paramètres"
 msgstr "Einstellungen"
 
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:260
+#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:256
 msgid "Paramètres pour l'extraction de la palette initiale depuis l'image source."
 msgstr "Parameter für die Extraktion der Anfangspalette aus dem Quellbild."
 
@@ -1025,15 +1025,15 @@ msgstr "Lebendiges Foto"
 msgid "Pixel Mode"
 msgstr "Pixelmodus"
 
-#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:193
+#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:198
 msgid "Pixels larges"
 msgstr "Breite Pixel"
 
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:276
+#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:272
 msgid "Plus bas = plus de variété, plus haut = plus de cohérence entre lignes"
 msgstr "Niedriger = mehr Vielfalt, höher = mehr Kohärenz zwischen Zeilen"
 
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:290
+#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:285
 msgid "Plus haut = préférence pour les couleurs similaires aux lignes précédentes"
 msgstr "Höher = Präferenz für ähnliche Farben zu vorherigen Zeilen"
 
@@ -1045,7 +1045,7 @@ msgstr "PNG (korrektes CPC-Seitenverhältnis)"
 msgid "PNG (pixels carrés)"
 msgstr "PNG (quadratische Pixel)"
 
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:296
+#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:290
 msgid "Poids de fréquence"
 msgstr "Frequenzgewicht"
 
@@ -1061,7 +1061,7 @@ msgstr "Poster"
 msgid "Posterisation"
 msgstr "Posterisierung"
 
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:178
+#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:177
 msgid "Pré-traitement dithering 1D appliqué à l'image avant extraction des palettes"
 msgstr "1D-Dithering-Vorverarbeitung, die auf das Bild vor der Palettenextraktion angewendet wird"
 
@@ -1069,7 +1069,7 @@ msgstr "1D-Dithering-Vorverarbeitung, die auf das Bild vor der Palettenextraktio
 msgid "Préréglage"
 msgstr "Voreinstellung"
 
-#: src/components/settings-panel/sections/hardware-settings/mode-r-settings.tsx:163
+#: src/components/settings-panel/sections/hardware-settings/mode-r-settings.tsx:161
 msgid "Preview mode"
 msgstr "Vorschau-Modus"
 
@@ -1081,15 +1081,15 @@ msgstr "Vorschau-Modus"
 msgid "Processeur"
 msgstr "Prozessor"
 
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:217
+#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:215
 msgid "Propagation d'erreur de dithering"
 msgstr "Dithering-Fehlerpropagierung"
 
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:243
+#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:240
 msgid "Propagation horizontale des erreurs de quantification entre pixels"
 msgstr "Horizontale Propagierung von Quantisierungsfehlern zwischen Pixeln"
 
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:229
+#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:227
 msgid "Propagation verticale des erreurs de quantification (lower = moins de banding)"
 msgstr "Vertikale Propagierung von Quantisierungsfehlern (niedriger = weniger Banding)"
 
@@ -1114,7 +1114,7 @@ msgstr "Rasters"
 msgid "Rasters (données ASM)"
 msgstr "Rasters (ASM-Daten)"
 
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:187
+#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:185
 msgid "Rasters générés"
 msgstr "Generierte Raster"
 
@@ -1151,16 +1151,7 @@ msgstr "Zurücksetzen"
 msgid "color.diversity.reset"
 msgstr "Auf 50 zurücksetzen"
 
-#: src/components/settings-panel/sections/hardware-settings/mode-r-settings.tsx:142
-#: src/components/settings-panel/sections/hardware-settings/mode-r-settings.tsx:157
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:165
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:180
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:231
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:245
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:278
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:292
-#: src/components/settings-panel/sections/raster-settings/raster-settings-view.tsx:306
-#: src/components/ui/slider/slider.tsx:37
+#: src/components/ui/slider/slider-reset-button.tsx:24
 msgid "Réinitialiser à la valeur par défaut"
 msgstr "Auf Standardwert zurücksetzen"
 
@@ -1222,7 +1213,7 @@ msgstr "Wählt Farben die gut beim Dithering mischen"
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:226
+#: src/components/settings-panel/sections/dithering-settings/dithering-controls.tsx:231
 msgid "Seuil de contraste"
 msgstr "Kontrastschwelle"
 

@@ -223,12 +223,14 @@
   `2026-12-06-remove-tileset-workshop*.md`. `useSessionPersistence` reprend
   sa forme d'avant le tileset. `forgetTilesetDatabase` part une fois dans
   `main.tsx`, à retirer en 1.16.0.
-- **Prochaine action** : choisir l'étape suivante avec Ivan. La seule suite
-  notée est la PR à part sur le ↺ de `TuningSlider` ci-dessous.
-- **Suite possible, PR à part** : `TuningSlider` garde son propre ↺ (sans
-  `disabled` ni `aria-label`, titre anglais hors Lingui). Il pourrait
-  reprendre celui de `PixsaurSlider` si ce dernier affiche le ↺ sans ligne
-  de libellé.
+- **↺ partagé et espacement du panneau Dithering** (2026-12-06) :
+  `SliderResetButton` (`ui/slider`) sert à `PixsaurSlider` et à
+  `TuningSlider` (`disabled`, `aria-label` Lingui). La colonne de
+  l'intensité de `dithering-controls.tsx` reçoit un `gap`. Détail dans le
+  rapport `2026-12-06-slider-reset-spacing.md`.
+- **Prochaine action** : appliquer les constats de `code-review` listés
+  dans le rapport (d'abord l'espacement inégal), puis `simplify`, contrôle
+  visuel d'Ivan, push, PR.
 
 ## Constat de départ
 

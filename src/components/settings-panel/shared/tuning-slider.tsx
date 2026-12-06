@@ -1,9 +1,4 @@
-/**
- * Reusable slider component for tuning parameters with reset button
- */
-
-import PixsaurSlider from '@/components/ui/slider/slider'
-import sliderStyles from '@/components/ui/slider/slider.module.css'
+import PixsaurSlider, { SliderResetButton } from '@/components/ui/slider'
 import styles from '../tabs/tab.module.css'
 
 interface TuningSliderProps {
@@ -29,7 +24,7 @@ export function TuningSlider({
   defaultValue,
   format = (v) => v.toFixed(2),
   description,
-  resetTitle = 'Reset to default'
+  resetTitle
 }: TuningSliderProps) {
   return (
     <div className={styles.tuningRow}>
@@ -37,16 +32,12 @@ export function TuningSlider({
         <span className={styles.tuningLabel}>{label}</span>
         <div className={styles.tuningValue}>
           <span className={styles.currentValue}>{format(value)}</span>
-          {value !== defaultValue && (
-            <button
-              type='button'
-              className={sliderStyles.resetButton}
-              onClick={() => onChange(defaultValue)}
-              title={resetTitle}
-            >
-              ↺
-            </button>
-          )}
+          <SliderResetButton
+            value={value}
+            defaultValue={defaultValue}
+            onReset={onChange}
+            label={resetTitle}
+          />
         </div>
       </div>
       <PixsaurSlider

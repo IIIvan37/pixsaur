@@ -139,7 +139,6 @@ export function ModeRSettings() {
         description={_(
           msg`Réduit le scintillement en favorisant les couleurs similaires entre les frames`
         )}
-        resetTitle={_(msg`Réinitialiser à la valeur par défaut`)}
       />
 
       <TuningSlider
@@ -154,7 +153,6 @@ export function ModeRSettings() {
         description={_(
           msg`Différence de luminance maximale autorisée entre les couleurs alternées`
         )}
-        resetTitle={_(msg`Réinitialiser à la valeur par défaut`)}
       />
 
       <div className={styles.tuningRow}>

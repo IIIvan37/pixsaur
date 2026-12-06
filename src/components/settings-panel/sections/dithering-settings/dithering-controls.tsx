@@ -267,7 +267,14 @@ function SettingSwitch({
 }: SettingSwitchProps) {
   const id = useId()
   return (
-    <Flex direction='row' gap='0.5rem' align='center'>
+    <Flex
+      direction='row'
+      gap='0.5rem'
+      align='center'
+      // Same bottom margin as PixsaurSlider (slider.module.css), so a switch
+      // and a slider are spaced alike in the column.
+      style={{ marginBottom: 'var(--spacing-md)' }}
+    >
       <Switch
         checked={checked}
         onCheckedChange={onCheckedChange}
