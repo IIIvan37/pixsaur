@@ -143,7 +143,12 @@ export function DitheringControls({
           </Select>
         </Flex>
 
-        <div style={{ minWidth: '200px', flex: 1 }}>
+        <Flex
+          direction='column'
+          gap='var(--spacing-sm)'
+          align='stretch'
+          style={{ minWidth: '200px', flex: 1 }}
+        >
           <PixsaurSlider
             label={<Trans>Intensité</Trans>}
             min={0}
@@ -242,7 +247,7 @@ export function DitheringControls({
               />
             </>
           )}
-        </div>
+        </Flex>
       </Flex>
     </>
   )
