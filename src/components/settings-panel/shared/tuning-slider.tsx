@@ -3,6 +3,7 @@
  */
 
 import PixsaurSlider from '@/components/ui/slider/slider'
+import sliderStyles from '@/components/ui/slider/slider.module.css'
 import styles from '../tabs/tab.module.css'
 
 interface TuningSliderProps {
@@ -39,7 +40,7 @@ export function TuningSlider({
           {value !== defaultValue && (
             <button
               type='button'
-              className={styles.resetButton}
+              className={sliderStyles.resetButton}
               onClick={() => onChange(defaultValue)}
               title={resetTitle}
             >
