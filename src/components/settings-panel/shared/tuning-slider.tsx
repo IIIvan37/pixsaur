@@ -1,8 +1,3 @@
-/**
- * Slider for a tuning parameter: label, current value and ↺ on one header
- * line, with an optional description below.
- */
-
 import PixsaurSlider, { SliderResetButton } from '@/components/ui/slider'
 import styles from '../tabs/tab.module.css'
 
@@ -16,7 +11,6 @@ interface TuningSliderProps {
   readonly defaultValue: number
   readonly format?: (value: number) => string
   readonly description?: string
-  /** Accessible name of the ↺; the generic reset message when omitted. */
   readonly resetTitle?: string
 }
 

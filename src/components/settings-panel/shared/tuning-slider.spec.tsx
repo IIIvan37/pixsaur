@@ -1,13 +1,13 @@
-import { render, screen } from '@testing-library/react'
+import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { vi } from 'vitest'
+import { renderWithI18n } from '@/test-utils'
 import { TuningSlider } from './tuning-slider'
 
 const resetName = /réinitialiser à la valeur par défaut/i
 
 function renderSlider(props: { value: number; resetTitle?: string }) {
   const onChange = vi.fn()
-  render(
+  renderWithI18n(
     <TuningSlider
       label='Diversité'
       min={0}
@@ -32,7 +32,7 @@ describe('TuningSlider', () => {
     renderSlider({ value: 20, resetTitle: 'Réinitialiser à 50' })
 
     expect(
-      screen.getByRole('button', { name: 'Réinitialiser à 50' })
+      screen.getByRole('button', { name: /réinitialiser à 50/i })
     ).toBeVisible()
   })
 
