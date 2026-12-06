@@ -11,20 +11,37 @@ export const CONTRAST_RAMP = 0.2
 
 /**
  * How strongly each pixel must not be dithered because the two colours it
- * would mix are too far apart (D-Q19), from 0 to 1. The pair is the two
- * colours of the pixel's line closest to the source pixel, among those the
- * line allows it; their gap is measured in OKLab. Read `bufCS` before any
- * ditherer writes into it.
+ * would mix are too far apart (D-Q19), from 0 to 1. A new array: `gaps` may
+ * come from a cache.
  */
-export function contrastStrengths(
+export function strengthsFromGaps(
+  gaps: Float32Array,
+  threshold: number
+): Float32Array {
+  const strengths = new Float32Array(gaps.length)
+  for (let i = 0; i < gaps.length; i++) {
+    strengths[i] = Math.min(
+      1,
+      Math.max(0, (gaps[i] - threshold) / CONTRAST_RAMP)
+    )
+  }
+  return strengths
+}
+
+/**
+ * The OKLab gap between the two colours each pixel would mix: the two colours
+ * of its line closest to the source pixel, among those the line allows it.
+ * `-Infinity` when the line allows only one colour. The costly part of the
+ * contrast map, and independent of the threshold.
+ */
+export function contrastGaps(
   bufCS: Float32Array,
   width: number,
   height: number,
   palettes: LinePalettes,
-  distFn: DistanceFn,
-  { threshold }: { threshold: number }
+  distFn: DistanceFn
 ): Float32Array {
-  const strengths = new Float32Array(width * height)
+  const gaps = new Float32Array(width * height).fill(Number.NEGATIVE_INFINITY)
   // Keyed by the colours: keep-hue builds a new line object per row.
   const oklabOf = new Map<LinePalette['paletteCS'], Oklab[]>()
   const pixel = new Float32Array(3)
@@ -44,9 +61,8 @@ export function contrastStrengths(
       pixel[2] = bufCS[i * 3 + 2]
       findTwoClosest(pixel, line.paletteCS, distFn, line.allowedAt?.(x), pair)
       if (pair.second < 0) continue
-      const gap = oklabGap(oklab[pair.best], oklab[pair.second])
-      strengths[i] = Math.min(1, Math.max(0, (gap - threshold) / CONTRAST_RAMP))
+      gaps[i] = oklabGap(oklab[pair.best], oklab[pair.second])
     }
   }
-  return strengths
+  return gaps
 }

@@ -8,6 +8,7 @@ import {
   mapAndDither,
   mapAndDitherWithDynamicPalette
 } from '../map-and-dither'
+import { greyImage } from './dithering-fixtures'
 
 // Mock logger to avoid console output in tests
 vi.mock('@/core', async (importOriginal) => {
@@ -48,22 +49,6 @@ const rgbPalette: Vector[] = [
   [0, 255, 0],
   [0, 0, 255]
 ]
-
-/** Build a width*height RGBA image filled with a single gray level. */
-function makeGrayImage(
-  width: number,
-  height: number,
-  value: number
-): Uint8ClampedArray {
-  const img = new Uint8ClampedArray(width * height * 4)
-  for (let i = 0; i < img.length; i += 4) {
-    img[i] = value
-    img[i + 1] = value
-    img[i + 2] = value
-    img[i + 3] = 255
-  }
-  return img
-}
 
 /** True if every RGB pixel in `out` is one of the colors in `palette`. */
 function allPixelsInPalette(
@@ -217,7 +202,7 @@ describe('applyOstromoukhovDither (direct)', () => {
 
 describe('mapAndDither — blueNoise & ostromoukhov routing', () => {
   it('routes blueNoise mode through the dispatch table', () => {
-    const img = makeGrayImage(4, 4, 130)
+    const img = greyImage(4, 4, 130)
     const result = mapAndDither(
       img,
       4,
@@ -233,7 +218,7 @@ describe('mapAndDither — blueNoise & ostromoukhov routing', () => {
   })
 
   it('routes ostromoukhov mode through the dispatch table', () => {
-    const img = makeGrayImage(4, 4, 130)
+    const img = greyImage(4, 4, 130)
     const result = mapAndDither(
       img,
       4,
@@ -249,7 +234,7 @@ describe('mapAndDither — blueNoise & ostromoukhov routing', () => {
   })
 
   it('honors useOrderedCorrection: false for blueNoise', () => {
-    const img = makeGrayImage(3, 3, 100)
+    const img = greyImage(3, 3, 100)
     const result = mapAndDither(
       img,
       3,
@@ -264,7 +249,7 @@ describe('mapAndDither — blueNoise & ostromoukhov routing', () => {
   })
 
   it('honors useDiffusionCorrection: false for ostromoukhov', () => {
-    const img = makeGrayImage(3, 3, 100)
+    const img = greyImage(3, 3, 100)
     const result = mapAndDither(
       img,
       3,
@@ -281,7 +266,7 @@ describe('mapAndDither — blueNoise & ostromoukhov routing', () => {
 
 describe('mapAndDitherWithDynamicPalette — blueNoise variant', () => {
   it('applies blue-noise dithering with a per-line palette', () => {
-    const img = makeGrayImage(4, 4, 128)
+    const img = greyImage(4, 4, 128)
     const result = mapAndDitherWithDynamicPalette(
       img,
       4,
@@ -298,7 +283,7 @@ describe('mapAndDitherWithDynamicPalette — blueNoise variant', () => {
 
   it('picks the right palette per line (blueNoise dynamic)', () => {
     // 4x2 gray image; line 0 -> black/red, line 1 -> black/blue.
-    const img = makeGrayImage(4, 2, 128)
+    const img = greyImage(4, 2, 128)
     const getPaletteForLine = (y: number): Vector[] =>
       y === 0
         ? [
@@ -341,7 +326,7 @@ describe('mapAndDitherWithDynamicPalette — blueNoise variant', () => {
   })
 
   it('honors useOrderedCorrection: false for blueNoise dynamic palette', () => {
-    const img = makeGrayImage(3, 3, 100)
+    const img = greyImage(3, 3, 100)
     const result = mapAndDitherWithDynamicPalette(
       img,
       3,
@@ -360,7 +345,7 @@ describe('intensity affects ordered-dither output', () => {
   it('different intensities yield different blue-noise results on a midtone image', () => {
     // A flat midtone field is sensitive to threshold amplitude: changing
     // intensity must change at least one pixel decision.
-    const img = makeGrayImage(8, 8, 128)
+    const img = greyImage(8, 8, 128)
     const low = mapAndDither(
       img,
       8,

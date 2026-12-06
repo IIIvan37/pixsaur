@@ -225,7 +225,8 @@ describe('quantize.ts', () => {
           reducedPalette,
           dithering,
           'RGB',
-          undefined // pas de mapping distinct-mapping
+          undefined, // pas de mapping distinct-mapping
+          expect.anything() // cartes de tramage : voir le test de réutilisation
         )
         expect(result).toBe(mockResult)
       })
@@ -263,8 +264,39 @@ describe('quantize.ts', () => {
           reducedPalette,
           dithering,
           'RGB',
-          sourceColorMapping
+          sourceColorMapping,
+          expect.anything()
         )
+      })
+
+      it("garde les mêmes cartes de tramage d'un aperçu à l'autre", () => {
+        const quantizer = createQuantizer({
+          buf: new Uint8ClampedArray([255, 0, 0, 255]),
+          basePalette: [[255, 0, 0]] as any[],
+          preselected: [] as any[],
+          quantConfig: { distanceMetric: 'euclidean' as const }
+        })
+        const imageData = new ImageData(
+          new Uint8ClampedArray([255, 0, 0, 255]),
+          1,
+          1
+        )
+        const palette = [[255, 0, 0]] as any[]
+        mockMapAndDither.mockReturnValue(new Uint8ClampedArray(4))
+
+        quantizer.dither(imageData, palette, {
+          mode: 'floydSteinberg',
+          intensity: 0.5
+        })
+        quantizer.dither(imageData, palette, {
+          mode: 'floydSteinberg',
+          intensity: 0.8
+        })
+
+        const [first, second] = mockMapAndDither.mock.calls.map(
+          (call) => call[7]
+        )
+        expect(second).toBe(first)
       })
     })
   })

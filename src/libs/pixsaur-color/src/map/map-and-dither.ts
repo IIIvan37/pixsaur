@@ -844,8 +844,9 @@ import {
 } from '../metric/find-closest'
 import type { DitheringConfig } from '../quant'
 import type { ColorSpace, Vector } from '../type'
-import { contrastStrengths } from './contrast-strength'
-import { edgeStrengths, errorPassing, thresholdKept } from './edge-strength'
+import { strengthsFromGaps } from './contrast-strength'
+import { type DitherMaps, uncachedDitherMaps } from './dither-maps'
+import { errorPassing, thresholdKept } from './edge-strength'
 import { hueKeepingPalettes } from './keep-hue'
 import {
   constantPalettes,
@@ -1189,7 +1190,8 @@ export function mapAndDither(
   palette: Vector[],
   config: DitheringConfig,
   colorSpace: ColorSpace,
-  sourceColorMapping?: SourceColorMapping | null
+  sourceColorMapping?: SourceColorMapping | null,
+  maps: DitherMaps = uncachedDitherMaps
 ): Uint8ClampedArray {
   const { mode } = config
   const N = width * height
@@ -1216,7 +1218,7 @@ export function mapAndDither(
     )
   }
 
-  return runDither(mode, bufCS, width, height, palettes, config, distFn)
+  return runDither(mode, bufCS, width, height, palettes, config, distFn, maps)
 }
 
 /** Whether the config dithers at all, rather than only mapping. */
@@ -1247,7 +1249,8 @@ function runDither(
   height: number,
   palettes: LinePalettes,
   config: DitheringConfig,
-  distFn: DistanceFn
+  distFn: DistanceFn,
+  maps: DitherMaps
 ): Uint8ClampedArray {
   const ditherFn = DITHER_MODES[mode]
   if (!ditherFn) {
@@ -1264,7 +1267,7 @@ function runDither(
     linePalettes,
     config,
     distFn,
-    attenuationMap(bufCS, width, height, linePalettes, config, distFn)
+    attenuationMap(bufCS, width, height, linePalettes, config, distFn, maps)
   )
 }
 
@@ -1279,15 +1282,17 @@ function attenuationMap(
   height: number,
   palettes: LinePalettes,
   config: DitheringConfig,
-  distFn: DistanceFn
+  distFn: DistanceFn,
+  maps: DitherMaps
 ): Float32Array | undefined {
   if (!isDitheringActive(config)) return undefined
-  const contours = contourStrengths(bufCS, width, config)
+  const contours = contourStrengths(bufCS, width, config, maps)
   const threshold = config.contrastThreshold
   if (threshold === undefined) return contours
-  const contrast = contrastStrengths(bufCS, width, height, palettes, distFn, {
+  const contrast = strengthsFromGaps(
+    maps.gaps(bufCS, width, height, palettes, distFn),
     threshold
-  })
+  )
   if (contours) {
     for (let i = 0; i < contrast.length; i++) {
       contrast[i] = Math.max(contrast[i], contours[i])
@@ -1296,19 +1301,22 @@ function attenuationMap(
   return contrast
 }
 
-/** Contour strength per pixel scaled by the slider; undefined at 0. */
+/**
+ * Contour strength per pixel scaled by the slider; undefined at 0. A new
+ * array: the edges may come from a cache.
+ */
 function contourStrengths(
   bufCS: Float32Array,
   width: number,
-  config: DitheringConfig
+  config: DitheringConfig,
+  maps: DitherMaps
 ): Float32Array | undefined {
   const slider = config.edgeAttenuation ?? 0
   if (slider <= 0) return undefined
-  const strengths = edgeStrengths(bufCS, width, {
+  const edges = maps.edges(bufCS, width, {
     horizontalSpacing: horizontalSpacing(config.widePixels)
   })
-  for (let i = 0; i < strengths.length; i++) strengths[i] *= slider
-  return strengths
+  return edges.map((strength) => strength * slider)
 }
 
 /**
@@ -1347,7 +1355,8 @@ export function mapAndDitherWithDynamicPalette(
     height,
     perLinePalettes(getPaletteForLine),
     config,
-    distFn
+    distFn,
+    uncachedDitherMaps
   )
 }
 
